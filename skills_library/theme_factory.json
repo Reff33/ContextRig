@@ -1,0 +1,164 @@
+{
+  "id": "theme_factory",
+  "name": "theme-factory",
+  "description": "Toolkit for styling artifacts with a theme. These artifacts can be slides, docs, reportings, HTML landing pages, etc. There are 10 pre-set themes with colors/fonts that you can apply to any artifact that has been creating, or can generate a new theme on-the-fly.",
+  "category": "workflow",
+  "token_saver": true,
+  "origin": "upstream",
+  "author": "anthropics",
+  "repo": "anthropics/skills",
+  "url": "https://github.com/anthropics/skills",
+  "license": "see upstream",
+  "upstream_skill": "skills/theme-factory/SKILL.md",
+  "upstream_skill_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/theme-factory/SKILL.md",
+  "refresh_instructions": true,
+  "upstream_base": "https://raw.githubusercontent.com/anthropics/skills/main/skills/theme-factory/",
+  "upstream_sha": "366ee55d92407128fd5f05871d9a6135bfe6fad2146ec2652edf99fc0b0d177b",
+  "upstream_files": [
+    {
+      "source": "scripts/theme_factory/SKILL.md",
+      "rel": "SKILL.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/theme-factory/SKILL.md"
+    },
+    {
+      "source": "scripts/theme_factory/LICENSE.txt",
+      "rel": "LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/theme-factory/LICENSE.txt"
+    },
+    {
+      "source": "scripts/theme_factory/theme-showcase.pdf",
+      "rel": "theme-showcase.pdf",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/theme-factory/theme-showcase.pdf"
+    },
+    {
+      "source": "scripts/theme_factory/themes/arctic-frost.md",
+      "rel": "themes/arctic-frost.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/theme-factory/themes/arctic-frost.md"
+    },
+    {
+      "source": "scripts/theme_factory/themes/botanical-garden.md",
+      "rel": "themes/botanical-garden.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/theme-factory/themes/botanical-garden.md"
+    },
+    {
+      "source": "scripts/theme_factory/themes/desert-rose.md",
+      "rel": "themes/desert-rose.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/theme-factory/themes/desert-rose.md"
+    },
+    {
+      "source": "scripts/theme_factory/themes/forest-canopy.md",
+      "rel": "themes/forest-canopy.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/theme-factory/themes/forest-canopy.md"
+    },
+    {
+      "source": "scripts/theme_factory/themes/golden-hour.md",
+      "rel": "themes/golden-hour.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/theme-factory/themes/golden-hour.md"
+    },
+    {
+      "source": "scripts/theme_factory/themes/midnight-galaxy.md",
+      "rel": "themes/midnight-galaxy.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/theme-factory/themes/midnight-galaxy.md"
+    },
+    {
+      "source": "scripts/theme_factory/themes/modern-minimalist.md",
+      "rel": "themes/modern-minimalist.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/theme-factory/themes/modern-minimalist.md"
+    },
+    {
+      "source": "scripts/theme_factory/themes/ocean-depths.md",
+      "rel": "themes/ocean-depths.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/theme-factory/themes/ocean-depths.md"
+    },
+    {
+      "source": "scripts/theme_factory/themes/sunset-boulevard.md",
+      "rel": "themes/sunset-boulevard.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/theme-factory/themes/sunset-boulevard.md"
+    },
+    {
+      "source": "scripts/theme_factory/themes/tech-innovation.md",
+      "rel": "themes/tech-innovation.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/theme-factory/themes/tech-innovation.md"
+    }
+  ],
+  "ai_instructions": "# Theme Factory Skill\n\nThis skill provides a curated collection of professional font and color themes themes, each with carefully selected color palettes and font pairings. Once a theme is chosen, it can be applied to any artifact.\n\n**Purpose**\n\nTo apply consistent, professional styling to presentation slide decks, use this skill. Each theme includes:\n- A cohesive color palette with hex codes\n- Complementary font pairings for headers and body text\n- A distinct visual identity suitable for different contexts and audiences\n\n**Usage Instructions**\n\nTo apply styling to a slide deck or other artifact:\n\n1. **Show the theme showcase**: Display the `theme-showcase.pdf` file to allow users to see all available themes visually. Do not make any modifications to it; simply show the file for viewing.\n2. **Ask for their choice**: Ask which theme to apply to the deck\n3. **Wait for selection**: Get explicit confirmation about the chosen theme\n4. **Apply the theme**: Once a theme has been chosen, apply the selected theme's colors and fonts to the deck/artifact\n\n**Themes Available**\n\nThe following 10 themes are available, each showcased in `theme-showcase.pdf`:\n\n1. **Ocean Depths** - Professional and calming maritime theme\n2. **Sunset Boulevard** - Warm and vibrant sunset colors\n3. **Forest Canopy** - Natural and grounded earth tones\n4. **Modern Minimalist** - Clean and contemporary grayscale\n5. **Golden Hour** - Rich and warm autumnal palette\n6. **Arctic Frost** - Cool and crisp winter-inspired theme\n7. **Desert Rose** - Soft and sophisticated dusty tones\n8. **Tech Innovation** - Bold and modern tech aesthetic\n9. **Botanical Garden** - Fresh and organic garden colors\n10. **Midnight Galaxy** - Dramatic and cosmic deep tones\n\n**Theme Details**\n\nEach theme is defined in the `themes/` directory with complete specifications including:\n- Cohesive color palette with hex codes\n- Complementary font pairings for headers and body text\n- Distinct visual identity suitable for different contexts and audiences\n\n**Application Process**\n\nAfter a preferred theme is selected:\n1. Read the corresponding theme file from the `themes/` directory\n2. Apply the specified colors and fonts consistently throughout the deck\n3. Ensure proper contrast and readability\n4. Maintain the theme's visual identity across all slides\n\n**Create your Own Theme**\nTo handle cases where none of the existing themes work for an artifact, create a custom theme. Based on provided inputs, generate a new theme similar to the ones above. Give the theme a similar name describing what the font/color combinations represent. Use any basic description provided to choose appropriate colors/fonts. After generating the theme, show it for review and verification. Following that, apply the theme as described above.",
+  "claude_command": {
+    "name": "theme-factory",
+    "content": "# /theme-factory\n\n# Theme Factory Skill\n\nThis skill provides a curated collection of professional font and color themes themes, each with carefully selected color palettes and font pairings. Once a theme is chosen, it can be applied to any artifact.\n\n**Purpose**\n\nTo apply consistent, professional styling to presentation slide decks, use this skill. Each theme includes:\n- A cohesive color palette with hex codes\n- Complementary font pairings for headers and body text\n- A distinct visual identity suitable for different contexts and audiences\n\n**Usage Instructions**\n\nTo apply styling to a slide deck or other artifact:\n\n1. **Show the theme showcase**: Display the `theme-showcase.pdf` file to allow users to see all available themes visually. Do not make any modifications to it; simply show the file for viewing.\n2. **Ask for their choice**: Ask which theme to apply to the deck\n3. **Wait for selection**: Get explicit confirmation about the chosen theme\n4. **Apply the theme**: Once a theme has been chosen, apply the selected theme's colors and fonts to the deck/artifact\n\n**Themes Available**\n\nThe following 10 themes are available, each showcased in `theme-showcase.pdf`:\n\n1. **Ocean Depths** - Professional and calming maritime theme\n2. **Sunset Boulevard** - Warm and vibrant sunset colors\n3. **Forest Canopy** - Natural and grounded earth tones\n4. **Modern Minimalist** - Clean and contemporary grayscale\n5. **Golden Hour** - Rich and warm autumnal palette\n6. **Arctic Frost** - Cool and crisp winter-inspired theme\n7. **Desert Rose** - Soft and sophisticated dusty tones\n8. **Tech Innovation** - Bold and modern tech aesthetic\n9. **Botanical Garden** - Fresh and organic garden colors\n10. **Midnight Galaxy** - Dramatic and cosmic deep tones\n\n**Theme Details**\n\nEach theme is defined in the `themes/` directory with complete specifications including:\n- Cohesive color palette with hex codes\n- Complementary font pairings for headers and body text\n- Distinct visual identity suitable for different contexts and audiences\n\n**Application Process**\n\nAfter a preferred theme is selected:\n1. Read the corresponding theme file from the `themes/` directory\n2. Apply the specified colors and fonts consistently throughout the deck\n3. Ensure proper contrast and readability\n4. Maintain the theme's visual identity across all slides\n\n**Create your Own Theme**\nTo handle cases where none of the existing themes work for an artifact, create a custom theme. Based on provided inputs, generate a new theme similar to the ones above. Give the theme a similar name describing what the font/color combinations represent. Use any basic description provided to choose appropriate colors/fonts. After generating the theme, show it for review and verification. Following that, apply the theme as described above."
+  },
+  "dependencies": {
+    "npm": [],
+    "pip": []
+  },
+  "mcp_servers": [],
+  "gitignore": [
+    "rigtools/"
+  ],
+  "files_to_copy": [
+    {
+      "source": "scripts/theme_factory/SKILL.md",
+      "destination": "rigtools/theme_factory/SKILL.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/theme-factory/SKILL.md"
+    },
+    {
+      "source": "scripts/theme_factory/LICENSE.txt",
+      "destination": "rigtools/theme_factory/LICENSE.txt",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/theme-factory/LICENSE.txt"
+    },
+    {
+      "source": "scripts/theme_factory/theme-showcase.pdf",
+      "destination": "rigtools/theme_factory/theme-showcase.pdf",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/theme-factory/theme-showcase.pdf"
+    },
+    {
+      "source": "scripts/theme_factory/themes/arctic-frost.md",
+      "destination": "rigtools/theme_factory/themes/arctic-frost.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/theme-factory/themes/arctic-frost.md"
+    },
+    {
+      "source": "scripts/theme_factory/themes/botanical-garden.md",
+      "destination": "rigtools/theme_factory/themes/botanical-garden.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/theme-factory/themes/botanical-garden.md"
+    },
+    {
+      "source": "scripts/theme_factory/themes/desert-rose.md",
+      "destination": "rigtools/theme_factory/themes/desert-rose.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/theme-factory/themes/desert-rose.md"
+    },
+    {
+      "source": "scripts/theme_factory/themes/forest-canopy.md",
+      "destination": "rigtools/theme_factory/themes/forest-canopy.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/theme-factory/themes/forest-canopy.md"
+    },
+    {
+      "source": "scripts/theme_factory/themes/golden-hour.md",
+      "destination": "rigtools/theme_factory/themes/golden-hour.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/theme-factory/themes/golden-hour.md"
+    },
+    {
+      "source": "scripts/theme_factory/themes/midnight-galaxy.md",
+      "destination": "rigtools/theme_factory/themes/midnight-galaxy.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/theme-factory/themes/midnight-galaxy.md"
+    },
+    {
+      "source": "scripts/theme_factory/themes/modern-minimalist.md",
+      "destination": "rigtools/theme_factory/themes/modern-minimalist.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/theme-factory/themes/modern-minimalist.md"
+    },
+    {
+      "source": "scripts/theme_factory/themes/ocean-depths.md",
+      "destination": "rigtools/theme_factory/themes/ocean-depths.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/theme-factory/themes/ocean-depths.md"
+    },
+    {
+      "source": "scripts/theme_factory/themes/sunset-boulevard.md",
+      "destination": "rigtools/theme_factory/themes/sunset-boulevard.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/theme-factory/themes/sunset-boulevard.md"
+    },
+    {
+      "source": "scripts/theme_factory/themes/tech-innovation.md",
+      "destination": "rigtools/theme_factory/themes/tech-innovation.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/theme-factory/themes/tech-innovation.md"
+    }
+  ]
+}

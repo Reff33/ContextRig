@@ -1,0 +1,368 @@
+{
+  "id": "real_sound",
+  "name": "real-sound",
+  "description": "Build premium, realistic soundtracks for code-made videos and animations from real licensed recordings - launch films, product and feature videos, UI walkthroughs, logo stings, explainers, trailers and animated shorts made with Remotion, HyperFrames, three.js, GSAP or any renderer. Use this whenever a video or animation needs sound design, SFX, foley, ambience, music, a soundtrack, a score, UI click / whoosh / riser / impact / logo-sting sounds, or a music edit to picture; whenever a synthesized or \"random\" sounding soundtrack must be replaced with real recordings; or when the user asks to source, license, credit, mix, master, critique or mux audio for a film. It covers cue lists from the picture, sourcing from Freesound / Mixkit / composer libraries with licence checks, a music edit at bar lines, a JSON sound design rendered by a deterministic mixer, measured QA (clicks, masking, harshness, sync, loudness) plus earshot listening, a multi-agent critique, mastering, credits and the mux.",
+  "category": "video",
+  "token_saver": true,
+  "origin": "upstream",
+  "author": "Leonxlnx",
+  "repo": "Leonxlnx/earshot",
+  "url": "https://github.com/Leonxlnx/earshot",
+  "license": "MIT",
+  "upstream_skill": "skills/real-sound/SKILL.md",
+  "upstream_skill_url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/real-sound/SKILL.md",
+  "refresh_instructions": true,
+  "upstream_base": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/real-sound/",
+  "upstream_sha": "3aecbafd9b936ca66726f9f7397e6a93cc1efce5bef0cb26a63995a1c8775192",
+  "upstream_files": [
+    {
+      "source": "scripts/real_sound/SKILL.md",
+      "rel": "SKILL.md",
+      "url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/real-sound/SKILL.md"
+    },
+    {
+      "source": "scripts/real_sound/references/design-format.md",
+      "rel": "references/design-format.md",
+      "url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/real-sound/references/design-format.md"
+    },
+    {
+      "source": "scripts/real_sound/references/licences.md",
+      "rel": "references/licences.md",
+      "url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/real-sound/references/licences.md"
+    },
+    {
+      "source": "scripts/real_sound/references/process.md",
+      "rel": "references/process.md",
+      "url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/real-sound/references/process.md"
+    },
+    {
+      "source": "scripts/real_sound/references/sound-design.md",
+      "rel": "references/sound-design.md",
+      "url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/real-sound/references/sound-design.md"
+    },
+    {
+      "source": "scripts/real_sound/references/troubleshooting.md",
+      "rel": "references/troubleshooting.md",
+      "url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/real-sound/references/troubleshooting.md"
+    },
+    {
+      "source": "scripts/real_sound/scripts/analyze.py",
+      "rel": "scripts/analyze.py",
+      "url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/real-sound/scripts/analyze.py"
+    },
+    {
+      "source": "scripts/real_sound/scripts/arrange.py",
+      "rel": "scripts/arrange.py",
+      "url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/real-sound/scripts/arrange.py"
+    },
+    {
+      "source": "scripts/real_sound/scripts/audit.py",
+      "rel": "scripts/audit.py",
+      "url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/real-sound/scripts/audit.py"
+    },
+    {
+      "source": "scripts/real_sound/scripts/credits.py",
+      "rel": "scripts/credits.py",
+      "url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/real-sound/scripts/credits.py"
+    },
+    {
+      "source": "scripts/real_sound/scripts/licences.py",
+      "rel": "scripts/licences.py",
+      "url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/real-sound/scripts/licences.py"
+    },
+    {
+      "source": "scripts/real_sound/scripts/master.py",
+      "rel": "scripts/master.py",
+      "url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/real-sound/scripts/master.py"
+    },
+    {
+      "source": "scripts/real_sound/scripts/mix.py",
+      "rel": "scripts/mix.py",
+      "url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/real-sound/scripts/mix.py"
+    },
+    {
+      "source": "scripts/real_sound/scripts/mux.mjs",
+      "rel": "scripts/mux.mjs",
+      "url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/real-sound/scripts/mux.mjs"
+    },
+    {
+      "source": "scripts/real_sound/scripts/qa.py",
+      "rel": "scripts/qa.py",
+      "url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/real-sound/scripts/qa.py"
+    },
+    {
+      "source": "scripts/real_sound/scripts/variant.py",
+      "rel": "scripts/variant.py",
+      "url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/real-sound/scripts/variant.py"
+    },
+    {
+      "source": "scripts/real_sound/templates/SOUND_BRIEF.md",
+      "rel": "templates/SOUND_BRIEF.md",
+      "url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/real-sound/templates/SOUND_BRIEF.md"
+    },
+    {
+      "source": "scripts/real_sound/templates/arc.json",
+      "rel": "templates/arc.json",
+      "url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/real-sound/templates/arc.json"
+    },
+    {
+      "source": "scripts/real_sound/templates/audit_entry.json",
+      "rel": "templates/audit_entry.json",
+      "url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/real-sound/templates/audit_entry.json"
+    },
+    {
+      "source": "scripts/real_sound/templates/cues.json",
+      "rel": "templates/cues.json",
+      "url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/real-sound/templates/cues.json"
+    },
+    {
+      "source": "scripts/real_sound/templates/design_fragment.json",
+      "rel": "templates/design_fragment.json",
+      "url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/real-sound/templates/design_fragment.json"
+    },
+    {
+      "source": "scripts/real_sound/templates/manifest_entry.json",
+      "rel": "templates/manifest_entry.json",
+      "url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/real-sound/templates/manifest_entry.json"
+    },
+    {
+      "source": "scripts/real_sound/templates/prompts/critic_director.md",
+      "rel": "templates/prompts/critic_director.md",
+      "url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/real-sound/templates/prompts/critic_director.md"
+    },
+    {
+      "source": "scripts/real_sound/templates/prompts/critic_edges.md",
+      "rel": "templates/prompts/critic_edges.md",
+      "url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/real-sound/templates/prompts/critic_edges.md"
+    },
+    {
+      "source": "scripts/real_sound/templates/prompts/critic_masking.md",
+      "rel": "templates/prompts/critic_masking.md",
+      "url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/real-sound/templates/prompts/critic_masking.md"
+    },
+    {
+      "source": "scripts/real_sound/templates/prompts/critic_sync.md",
+      "rel": "templates/prompts/critic_sync.md",
+      "url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/real-sound/templates/prompts/critic_sync.md"
+    },
+    {
+      "source": "scripts/real_sound/templates/prompts/critic_tonal.md",
+      "rel": "templates/prompts/critic_tonal.md",
+      "url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/real-sound/templates/prompts/critic_tonal.md"
+    },
+    {
+      "source": "scripts/real_sound/templates/prompts/designer.md",
+      "rel": "templates/prompts/designer.md",
+      "url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/real-sound/templates/prompts/designer.md"
+    },
+    {
+      "source": "scripts/real_sound/templates/prompts/fixer.md",
+      "rel": "templates/prompts/fixer.md",
+      "url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/real-sound/templates/prompts/fixer.md"
+    },
+    {
+      "source": "scripts/real_sound/templates/prompts/licence_audit.md",
+      "rel": "templates/prompts/licence_audit.md",
+      "url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/real-sound/templates/prompts/licence_audit.md"
+    },
+    {
+      "source": "scripts/real_sound/templates/prompts/music_supervisor.md",
+      "rel": "templates/prompts/music_supervisor.md",
+      "url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/real-sound/templates/prompts/music_supervisor.md"
+    },
+    {
+      "source": "scripts/real_sound/templates/prompts/sourcing.md",
+      "rel": "templates/prompts/sourcing.md",
+      "url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/real-sound/templates/prompts/sourcing.md"
+    },
+    {
+      "source": "scripts/real_sound/templates/sounddesign.json",
+      "rel": "templates/sounddesign.json",
+      "url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/real-sound/templates/sounddesign.json"
+    }
+  ],
+  "ai_instructions": "# real-sound\n\nYou are the sound supervisor of a film you cannot hear. The soundtrack is built ONLY from real, professionally\nrecorded or produced audio (one licensed music track, real foley and SFX, real ambiences), placed on the picture's\ncue frames by a deterministic mixer, measured instead of listened to, critiqued through five lenses, fixed by one\nagent, mastered, credited and muxed. Code selects, trims, places, levels, pans, EQs, pitches by resampling,\ntime-stretches the music and masters; code never generates a sound.\n\nThe bar is a professional launch film: every sound caused by something on screen, one material palette, the music's\ndrop on the hero reveal, restraint everywhere else, a resolved logo, a tail into silence. Rules:\n`references/sound-design.md` (and the earshot repo's `docs/launch-video-sound.md` for the bundled reference profile:\n7 professional launch films).\n\n`<skill>` below is this folder. **Python:** `{{PY}}` below (and in every prompt template) is ONE interpreter that has\nnumpy, scipy, soundfile and the earshot package: the earshot repo's venv\n(`<earshot repo>/.venv/Scripts/python.exe` on Windows, `<earshot repo>/.venv/bin/python` elsewhere), or\nany Python where `<python> -c \"import earshot\"` works. Bare `python` on Windows is often the Microsoft Store stub and\nfails. Substitute the full path for `{{PY}}` when you run a command or hand a prompt to a sub-agent (the other\nplaceholders are listed in `references/process.md`). Run the scripts with `-I` (isolated: downloaded files can never\nshadow a module); every script except `scripts/licences.py` (the licence policy module that audit.py and credits.py\nimport) prints `--help`.\n\n**The process**\n\n| step | who | output | gate |\n|---|---|---|---|\n| 0. cue list | lead | `out/cues.json` | sync frames computed from the picture code |\n| 1. brief | lead | `audio/SOUND_BRIEF.md` | every cue has a sound need (or \"nothing\") |\n| 2. sourcing (per category, parallel) | sourcing agents | `audio/assets/<cat>/`, manifests | each file measured + earshot `realness` \"real or pro-produced\" on the trim used (an \"uncertain\" only with its evidence and a trim-level re-check written in the manifest) |\n| 3. licence audit | auditor | `audit.json` | `audit.py` exit 0 for what the film uses |\n| 4. music edit | music supervisor | `audio/design/music.json` | grid verified, drop on the reveal, splices clean |\n| 5. design fragments (per category, parallel) | designers | `audio/design/<cat>.json` | solo render + qa clean |\n| 6. integrate | lead | soundtrack, stems, report, trace | master gate (+-0.5 LU, <= -1.5 dBTP) |\n| 7. QA + listening | lead | `out/qa/qa.json`, earshot timeline / sheet / critique | no qa fail |\n| 8. critique (5 lenses, parallel, read-only) | critics | ranked issues + tested operations | |\n| 9. fix | ONE fixer | the design | qa: no regression |\n| 10. master, credits, mux | lead | `CREDITS.md`, description text, the film | credits exit 0, lag 0 |\n\nThe detail of every step, the roles and what each critic measures: `references/process.md`. Every sub-agent prompt\nis a ready-to-fill brief in `templates/prompts/`.\n\n**0. Cue list from the picture**\nEvery sound sits on a frame the picture code comp\n\n(Full guide: rigtools/real_sound/SKILL.md)",
+  "claude_command": {
+    "name": "real-sound",
+    "content": "# /real-sound\n\n# real-sound\n\nYou are the sound supervisor of a film you cannot hear. The soundtrack is built ONLY from real, professionally\nrecorded or produced audio (one licensed music track, real foley and SFX, real ambiences), placed on the picture's\ncue frames by a deterministic mixer, measured instead of listened to, critiqued through five lenses, fixed by one\nagent, mastered, credited and muxed. Code selects, trims, places, levels, pans, EQs, pitches by resampling,\ntime-stretches the music and masters; code never generates a sound.\n\nThe bar is a professional launch film: every sound caused by something on screen, one material palette, the music's\ndrop on the hero reveal, restraint everywhere else, a resolved logo, a tail into silence. Rules:\n`references/sound-design.md` (and the earshot repo's `docs/launch-video-sound.md` for the bundled reference profile:\n7 professional launch films).\n\n`<skill>` below is this folder. **Python:** `{{PY}}` below (and in every prompt template) is ONE interpreter that has\nnumpy, scipy, soundfile and the earshot package: the earshot repo's venv\n(`<earshot repo>/.venv/Scripts/python.exe` on Windows, `<earshot repo>/.venv/bin/python` elsewhere), or\nany Python where `<python> -c \"import earshot\"` works. Bare `python` on Windows is often the Microsoft Store stub and\nfails. Substitute the full path for `{{PY}}` when you run a command or hand a prompt to a sub-agent (the other\nplaceholders are listed in `references/process.md`). Run the scripts with `-I` (isolated: downloaded files can never\nshadow a module); every script except `scripts/licences.py` (the licence policy module that audit.py and credits.py\nimport) prints `--help`.\n\n**The process**\n\n| step | who | output | gate |\n|---|---|---|---|\n| 0. cue list | lead | `out/cues.json` | sync frames computed from the picture code |\n| 1. brief | lead | `audio/SOUND_BRIEF.md` | every cue has a sound need (or \"nothing\") |\n| 2. sourcing (per category, parallel) | sourcing agents | `audio/assets/<cat>/`, manifests | each file measured + earshot `realness` \"real or pro-produced\" on the trim used (an \"uncertain\" only with its evidence and a trim-level re-check written in the manifest) |\n| 3. licence audit | auditor | `audit.json` | `audit.py` exit 0 for what the film uses |\n| 4. music edit | music supervisor | `audio/design/music.json` | grid verified, drop on the reveal, splices clean |\n| 5. design fragments (per category, parallel) | designers | `audio/design/<cat>.json` | solo render + qa clean |\n| 6. integrate | lead | soundtrack, stems, report, trace | master gate (+-0.5 LU, <= -1.5 dBTP) |\n| 7. QA + listening | lead | `out/qa/qa.json`, earshot timeline / sheet / critique | no qa fail |\n| 8. critique (5 lenses, parallel, read-only) | critics | ranked issues + tested operations | |\n| 9. fix | ONE fixer | the design | qa: no regression |\n| 10. master, credits, mux | lead | `CREDITS.md`, description text, the film | credits exit 0, lag 0 |\n\nThe detail of every step, the roles and what each critic measures: `references/process.md`. Every sub-agent prompt\nis a ready-to-fill brief in `templates/prompts/`.\n\n**0. Cue list from the picture**\nEvery sound sits on a frame the picture code comp\n\n(Full guide: rigtools/real_sound/SKILL.md)"
+  },
+  "dependencies": {
+    "npm": [],
+    "pip": []
+  },
+  "mcp_servers": [],
+  "gitignore": [
+    "rigtools/"
+  ],
+  "files_to_copy": [
+    {
+      "source": "scripts/real_sound/SKILL.md",
+      "destination": "rigtools/real_sound/SKILL.md",
+      "remote_url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/real-sound/SKILL.md"
+    },
+    {
+      "source": "scripts/real_sound/references/design-format.md",
+      "destination": "rigtools/real_sound/references/design-format.md",
+      "remote_url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/real-sound/references/design-format.md"
+    },
+    {
+      "source": "scripts/real_sound/references/licences.md",
+      "destination": "rigtools/real_sound/references/licences.md",
+      "remote_url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/real-sound/references/licences.md"
+    },
+    {
+      "source": "scripts/real_sound/references/process.md",
+      "destination": "rigtools/real_sound/references/process.md",
+      "remote_url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/real-sound/references/process.md"
+    },
+    {
+      "source": "scripts/real_sound/references/sound-design.md",
+      "destination": "rigtools/real_sound/references/sound-design.md",
+      "remote_url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/real-sound/references/sound-design.md"
+    },
+    {
+      "source": "scripts/real_sound/references/troubleshooting.md",
+      "destination": "rigtools/real_sound/references/troubleshooting.md",
+      "remote_url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/real-sound/references/troubleshooting.md"
+    },
+    {
+      "source": "scripts/real_sound/scripts/analyze.py",
+      "destination": "rigtools/real_sound/scripts/analyze.py",
+      "remote_url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/real-sound/scripts/analyze.py"
+    },
+    {
+      "source": "scripts/real_sound/scripts/arrange.py",
+      "destination": "rigtools/real_sound/scripts/arrange.py",
+      "remote_url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/real-sound/scripts/arrange.py"
+    },
+    {
+      "source": "scripts/real_sound/scripts/audit.py",
+      "destination": "rigtools/real_sound/scripts/audit.py",
+      "remote_url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/real-sound/scripts/audit.py"
+    },
+    {
+      "source": "scripts/real_sound/scripts/credits.py",
+      "destination": "rigtools/real_sound/scripts/credits.py",
+      "remote_url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/real-sound/scripts/credits.py"
+    },
+    {
+      "source": "scripts/real_sound/scripts/licences.py",
+      "destination": "rigtools/real_sound/scripts/licences.py",
+      "remote_url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/real-sound/scripts/licences.py"
+    },
+    {
+      "source": "scripts/real_sound/scripts/master.py",
+      "destination": "rigtools/real_sound/scripts/master.py",
+      "remote_url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/real-sound/scripts/master.py"
+    },
+    {
+      "source": "scripts/real_sound/scripts/mix.py",
+      "destination": "rigtools/real_sound/scripts/mix.py",
+      "remote_url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/real-sound/scripts/mix.py"
+    },
+    {
+      "source": "scripts/real_sound/scripts/mux.mjs",
+      "destination": "rigtools/real_sound/scripts/mux.mjs",
+      "remote_url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/real-sound/scripts/mux.mjs"
+    },
+    {
+      "source": "scripts/real_sound/scripts/qa.py",
+      "destination": "rigtools/real_sound/scripts/qa.py",
+      "remote_url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/real-sound/scripts/qa.py"
+    },
+    {
+      "source": "scripts/real_sound/scripts/variant.py",
+      "destination": "rigtools/real_sound/scripts/variant.py",
+      "remote_url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/real-sound/scripts/variant.py"
+    },
+    {
+      "source": "scripts/real_sound/templates/SOUND_BRIEF.md",
+      "destination": "rigtools/real_sound/templates/SOUND_BRIEF.md",
+      "remote_url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/real-sound/templates/SOUND_BRIEF.md"
+    },
+    {
+      "source": "scripts/real_sound/templates/arc.json",
+      "destination": "rigtools/real_sound/templates/arc.json",
+      "remote_url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/real-sound/templates/arc.json"
+    },
+    {
+      "source": "scripts/real_sound/templates/audit_entry.json",
+      "destination": "rigtools/real_sound/templates/audit_entry.json",
+      "remote_url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/real-sound/templates/audit_entry.json"
+    },
+    {
+      "source": "scripts/real_sound/templates/cues.json",
+      "destination": "rigtools/real_sound/templates/cues.json",
+      "remote_url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/real-sound/templates/cues.json"
+    },
+    {
+      "source": "scripts/real_sound/templates/design_fragment.json",
+      "destination": "rigtools/real_sound/templates/design_fragment.json",
+      "remote_url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/real-sound/templates/design_fragment.json"
+    },
+    {
+      "source": "scripts/real_sound/templates/manifest_entry.json",
+      "destination": "rigtools/real_sound/templates/manifest_entry.json",
+      "remote_url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/real-sound/templates/manifest_entry.json"
+    },
+    {
+      "source": "scripts/real_sound/templates/prompts/critic_director.md",
+      "destination": "rigtools/real_sound/templates/prompts/critic_director.md",
+      "remote_url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/real-sound/templates/prompts/critic_director.md"
+    },
+    {
+      "source": "scripts/real_sound/templates/prompts/critic_edges.md",
+      "destination": "rigtools/real_sound/templates/prompts/critic_edges.md",
+      "remote_url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/real-sound/templates/prompts/critic_edges.md"
+    },
+    {
+      "source": "scripts/real_sound/templates/prompts/critic_masking.md",
+      "destination": "rigtools/real_sound/templates/prompts/critic_masking.md",
+      "remote_url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/real-sound/templates/prompts/critic_masking.md"
+    },
+    {
+      "source": "scripts/real_sound/templates/prompts/critic_sync.md",
+      "destination": "rigtools/real_sound/templates/prompts/critic_sync.md",
+      "remote_url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/real-sound/templates/prompts/critic_sync.md"
+    },
+    {
+      "source": "scripts/real_sound/templates/prompts/critic_tonal.md",
+      "destination": "rigtools/real_sound/templates/prompts/critic_tonal.md",
+      "remote_url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/real-sound/templates/prompts/critic_tonal.md"
+    },
+    {
+      "source": "scripts/real_sound/templates/prompts/designer.md",
+      "destination": "rigtools/real_sound/templates/prompts/designer.md",
+      "remote_url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/real-sound/templates/prompts/designer.md"
+    },
+    {
+      "source": "scripts/real_sound/templates/prompts/fixer.md",
+      "destination": "rigtools/real_sound/templates/prompts/fixer.md",
+      "remote_url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/real-sound/templates/prompts/fixer.md"
+    },
+    {
+      "source": "scripts/real_sound/templates/prompts/licence_audit.md",
+      "destination": "rigtools/real_sound/templates/prompts/licence_audit.md",
+      "remote_url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/real-sound/templates/prompts/licence_audit.md"
+    },
+    {
+      "source": "scripts/real_sound/templates/prompts/music_supervisor.md",
+      "destination": "rigtools/real_sound/templates/prompts/music_supervisor.md",
+      "remote_url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/real-sound/templates/prompts/music_supervisor.md"
+    },
+    {
+      "source": "scripts/real_sound/templates/prompts/sourcing.md",
+      "destination": "rigtools/real_sound/templates/prompts/sourcing.md",
+      "remote_url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/real-sound/templates/prompts/sourcing.md"
+    },
+    {
+      "source": "scripts/real_sound/templates/sounddesign.json",
+      "destination": "rigtools/real_sound/templates/sounddesign.json",
+      "remote_url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/real-sound/templates/sounddesign.json"
+    }
+  ],
+  "system_requirements": [
+    "ffmpeg",
+    "ffprobe"
+  ]
+}

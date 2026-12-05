@@ -1,0 +1,144 @@
+{
+  "id": "mcp_builder",
+  "name": "mcp-builder",
+  "description": "Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. Use when building MCP servers to integrate external APIs or services, whether in Python (FastMCP) or Node/TypeScript (MCP SDK).",
+  "category": "workflow",
+  "token_saver": true,
+  "origin": "upstream",
+  "author": "anthropics",
+  "repo": "anthropics/skills",
+  "url": "https://github.com/anthropics/skills",
+  "license": "see upstream",
+  "upstream_skill": "skills/mcp-builder/SKILL.md",
+  "upstream_skill_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/mcp-builder/SKILL.md",
+  "refresh_instructions": true,
+  "upstream_base": "https://raw.githubusercontent.com/anthropics/skills/main/skills/mcp-builder/",
+  "upstream_sha": "3b2ace9cadc148da1ed15d6458f81a1dea38c4df6fa4aee25a4f77ddc243dd08",
+  "upstream_files": [
+    {
+      "source": "scripts/mcp_builder/SKILL.md",
+      "rel": "SKILL.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/mcp-builder/SKILL.md"
+    },
+    {
+      "source": "scripts/mcp_builder/LICENSE.txt",
+      "rel": "LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/mcp-builder/LICENSE.txt"
+    },
+    {
+      "source": "scripts/mcp_builder/reference/evaluation.md",
+      "rel": "reference/evaluation.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/mcp-builder/reference/evaluation.md"
+    },
+    {
+      "source": "scripts/mcp_builder/reference/mcp_best_practices.md",
+      "rel": "reference/mcp_best_practices.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/mcp-builder/reference/mcp_best_practices.md"
+    },
+    {
+      "source": "scripts/mcp_builder/reference/node_mcp_server.md",
+      "rel": "reference/node_mcp_server.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/mcp-builder/reference/node_mcp_server.md"
+    },
+    {
+      "source": "scripts/mcp_builder/reference/node_mcp_server_v2.md",
+      "rel": "reference/node_mcp_server_v2.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/mcp-builder/reference/node_mcp_server_v2.md"
+    },
+    {
+      "source": "scripts/mcp_builder/reference/python_mcp_server.md",
+      "rel": "reference/python_mcp_server.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/mcp-builder/reference/python_mcp_server.md"
+    },
+    {
+      "source": "scripts/mcp_builder/scripts/connections.py",
+      "rel": "scripts/connections.py",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/mcp-builder/scripts/connections.py"
+    },
+    {
+      "source": "scripts/mcp_builder/scripts/evaluation.py",
+      "rel": "scripts/evaluation.py",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/mcp-builder/scripts/evaluation.py"
+    },
+    {
+      "source": "scripts/mcp_builder/scripts/example_evaluation.xml",
+      "rel": "scripts/example_evaluation.xml",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/mcp-builder/scripts/example_evaluation.xml"
+    },
+    {
+      "source": "scripts/mcp_builder/scripts/requirements.txt",
+      "rel": "scripts/requirements.txt",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/mcp-builder/scripts/requirements.txt"
+    }
+  ],
+  "ai_instructions": "# MCP Server Development Guide\n\n**Overview**\n\nCreate MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. The quality of an MCP server is measured by how well it enables LLMs to accomplish real-world tasks.\n\n---\n\n# Process\n\n**🚀 High-Level Workflow**\n\nCreating a high-quality MCP server involves four main phases:\n\n**Phase 1: Deep Research and Planning**\n\n**1.1 Understand Modern MCP Design**\n\n**API Coverage vs. Workflow Tools:**\nBalance comprehensive API endpoint coverage with specialized workflow tools. Workflow tools can be more convenient for specific tasks, while comprehensive coverage gives agents flexibility to compose operations. Performance varies by client—some clients benefit from code execution that combines basic tools, while others work better with higher-level workflows. When uncertain, prioritize comprehensive API coverage.\n\n**Tool Naming and Discoverability:**\nClear, descriptive tool names help agents find the right tools quickly. Use consistent prefixes (e.g., `github_create_issue`, `github_list_repos`) and action-oriented naming.\n\n**Context Management:**\nAgents benefit from concise tool descriptions and the ability to filter/paginate results. Design tools that return focused, relevant data. Some clients support code execution which can help agents filter and process data efficiently.\n\n**Actionable Error Messages:**\nError messages should guide agents toward solutions with specific suggestions and next steps.\n\n**1.2 Study MCP Protocol Documentation**\n\n**Navigate the MCP specification:**\n\nStart with the sitemap to find relevant pages: `https://modelcontextprotocol.io/sitemap.xml`\n\nThen fetch specific pages with `.md` suffix for markdown format (e.g., `https://modelcontextprotocol.io/specification/draft.md`).\n\nKey pages to review:\n- Specification overview and architecture\n- Transport mechanisms (streamable HTTP, stdio)\n- Tool, resource, and prompt definitions\n\n**1.3 Study Framework Documentation**\n\n**Recommended stack:**\n- **Language**: TypeScript (high-quality SDK support and good compatibility in many execution environments e.g. MCPB. Plus AI models are good at generating TypeScript code, benefiting from its broad usage, static typing and good linting tools)\n- **Transport**: Streamable HTTP for remote servers, using stateless JSON (simpler to scale and maintain, as opposed to stateful sessions and streaming responses). stdio for local servers.\n\n**Load framework documentation:**\n\n- **MCP Best Practices**: [📋 View Best Practices](./reference/mcp_best_practices.md) - Core guidelines\n\n**For TypeScript (recommended):**\n\nThe TypeScript SDK has two major versions. Pick one before writing code:\n- **v2** (`@modelcontextprotocol/server`): the current stable release. Use it for new servers.\n- **v1** (`@modelcontextprotocol/sdk`): receives bug and security fixes only. Use it only when the project's `package.json` already depends on `@modelcontextprotocol/sdk`, or migrate that project with `npx @modelcontextprotocol/codemod@latest v1-to-v2 .`\n\nIf the project already uses v1, tell the user once, in a sentence or two, that v2 (`@modelcontextprotocol/server`) is the current stab\n\n(Full guide: rigtools/mcp_builder/SKILL.md)",
+  "claude_command": {
+    "name": "mcp-builder",
+    "content": "# /mcp-builder\n\n# MCP Server Development Guide\n\n**Overview**\n\nCreate MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. The quality of an MCP server is measured by how well it enables LLMs to accomplish real-world tasks.\n\n---\n\n# Process\n\n**🚀 High-Level Workflow**\n\nCreating a high-quality MCP server involves four main phases:\n\n**Phase 1: Deep Research and Planning**\n\n**1.1 Understand Modern MCP Design**\n\n**API Coverage vs. Workflow Tools:**\nBalance comprehensive API endpoint coverage with specialized workflow tools. Workflow tools can be more convenient for specific tasks, while comprehensive coverage gives agents flexibility to compose operations. Performance varies by client—some clients benefit from code execution that combines basic tools, while others work better with higher-level workflows. When uncertain, prioritize comprehensive API coverage.\n\n**Tool Naming and Discoverability:**\nClear, descriptive tool names help agents find the right tools quickly. Use consistent prefixes (e.g., `github_create_issue`, `github_list_repos`) and action-oriented naming.\n\n**Context Management:**\nAgents benefit from concise tool descriptions and the ability to filter/paginate results. Design tools that return focused, relevant data. Some clients support code execution which can help agents filter and process data efficiently.\n\n**Actionable Error Messages:**\nError messages should guide agents toward solutions with specific suggestions and next steps.\n\n**1.2 Study MCP Protocol Documentation**\n\n**Navigate the MCP specification:**\n\nStart with the sitemap to find relevant pages: `https://modelcontextprotocol.io/sitemap.xml`\n\nThen fetch specific pages with `.md` suffix for markdown format (e.g., `https://modelcontextprotocol.io/specification/draft.md`).\n\nKey pages to review:\n- Specification overview and architecture\n- Transport mechanisms (streamable HTTP, stdio)\n- Tool, resource, and prompt definitions\n\n**1.3 Study Framework Documentation**\n\n**Recommended stack:**\n- **Language**: TypeScript (high-quality SDK support and good compatibility in many execution environments e.g. MCPB. Plus AI models are good at generating TypeScript code, benefiting from its broad usage, static typing and good linting tools)\n- **Transport**: Streamable HTTP for remote servers, using stateless JSON (simpler to scale and maintain, as opposed to stateful sessions and streaming responses). stdio for local servers.\n\n**Load framework documentation:**\n\n- **MCP Best Practices**: [📋 View Best Practices](./reference/mcp_best_practices.md) - Core guidelines\n\n**For TypeScript (recommended):**\n\nThe TypeScript SDK has two major versions. Pick one before writing code:\n- **v2** (`@modelcontextprotocol/server`): the current stable release. Use it for new servers.\n- **v1** (`@modelcontextprotocol/sdk`): receives bug and security fixes only. Use it only when the project's `package.json` already depends on `@modelcontextprotocol/sdk`, or migrate that project with `npx @modelcontextprotocol/codemod@latest v1-to-v2 .`\n\nIf the project already uses v1, tell the user once, in a sentence or two, that v2 (`@modelcontextprotocol/server`) is the current stab\n\n(Full guide: rigtools/mcp_builder/SKILL.md)"
+  },
+  "dependencies": {
+    "npm": [],
+    "pip": []
+  },
+  "mcp_servers": [],
+  "gitignore": [
+    "rigtools/"
+  ],
+  "files_to_copy": [
+    {
+      "source": "scripts/mcp_builder/SKILL.md",
+      "destination": "rigtools/mcp_builder/SKILL.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/mcp-builder/SKILL.md"
+    },
+    {
+      "source": "scripts/mcp_builder/LICENSE.txt",
+      "destination": "rigtools/mcp_builder/LICENSE.txt",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/mcp-builder/LICENSE.txt"
+    },
+    {
+      "source": "scripts/mcp_builder/reference/evaluation.md",
+      "destination": "rigtools/mcp_builder/reference/evaluation.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/mcp-builder/reference/evaluation.md"
+    },
+    {
+      "source": "scripts/mcp_builder/reference/mcp_best_practices.md",
+      "destination": "rigtools/mcp_builder/reference/mcp_best_practices.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/mcp-builder/reference/mcp_best_practices.md"
+    },
+    {
+      "source": "scripts/mcp_builder/reference/node_mcp_server.md",
+      "destination": "rigtools/mcp_builder/reference/node_mcp_server.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/mcp-builder/reference/node_mcp_server.md"
+    },
+    {
+      "source": "scripts/mcp_builder/reference/node_mcp_server_v2.md",
+      "destination": "rigtools/mcp_builder/reference/node_mcp_server_v2.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/mcp-builder/reference/node_mcp_server_v2.md"
+    },
+    {
+      "source": "scripts/mcp_builder/reference/python_mcp_server.md",
+      "destination": "rigtools/mcp_builder/reference/python_mcp_server.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/mcp-builder/reference/python_mcp_server.md"
+    },
+    {
+      "source": "scripts/mcp_builder/scripts/connections.py",
+      "destination": "rigtools/mcp_builder/scripts/connections.py",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/mcp-builder/scripts/connections.py"
+    },
+    {
+      "source": "scripts/mcp_builder/scripts/evaluation.py",
+      "destination": "rigtools/mcp_builder/scripts/evaluation.py",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/mcp-builder/scripts/evaluation.py"
+    },
+    {
+      "source": "scripts/mcp_builder/scripts/example_evaluation.xml",
+      "destination": "rigtools/mcp_builder/scripts/example_evaluation.xml",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/mcp-builder/scripts/example_evaluation.xml"
+    },
+    {
+      "source": "scripts/mcp_builder/scripts/requirements.txt",
+      "destination": "rigtools/mcp_builder/scripts/requirements.txt",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/mcp-builder/scripts/requirements.txt"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "id": "threejs_lighting",
+  "name": "threejs-lighting",
+  "description": "Light types and physical units, shadow maps, HDR environment lighting, light probes, and lighting performance, on WebGL or with WebGPU and TSL. Use when adding or tuning lights, fixing shadow acne, setting up image-based lighting, or dimming an environment map.",
+  "category": "video",
+  "token_saver": true,
+  "origin": "upstream",
+  "author": "CloudAI-X",
+  "repo": "CloudAI-X/threejs-skills",
+  "url": "https://github.com/CloudAI-X/threejs-skills",
+  "license": "MIT",
+  "upstream_skill": "skills/threejs-lighting/SKILL.md",
+  "upstream_skill_url": "https://raw.githubusercontent.com/CloudAI-X/threejs-skills/main/skills/threejs-lighting/SKILL.md",
+  "refresh_instructions": true,
+  "upstream_base": "https://raw.githubusercontent.com/CloudAI-X/threejs-skills/main/skills/threejs-lighting/",
+  "upstream_sha": "601e5ad4e5e46b047f5fd7bdba7a5313668d95b0d4cfcf8f99bef112d85cce7d",
+  "upstream_files": [
+    {
+      "source": "scripts/threejs_lighting/SKILL.md",
+      "rel": "SKILL.md",
+      "url": "https://raw.githubusercontent.com/CloudAI-X/threejs-skills/main/skills/threejs-lighting/SKILL.md"
+    }
+  ],
+  "ai_instructions": "# Three.js Lighting\n\nTargets three.js r186. Examples use WebGLRenderer; the WebGPU and TSL section uses WebGPURenderer.\n\n**Quick Start**\n\n```javascript\nimport * as THREE from \"three\";\n\nconst renderer = new THREE.WebGLRenderer({ antialias: true });\nrenderer.setPixelRatio(window.devicePixelRatio);\nrenderer.setSize(window.innerWidth, window.innerHeight);\ndocument.body.appendChild(renderer.domElement);\n\nconst scene = new THREE.Scene();\n\nconst camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 100);\ncamera.position.set(4, 3, 8);\n\n// A single directional light: intensity is a plain multiplier, no distance falloff\nconst dirLight = new THREE.DirectionalLight(0xffffff, 3);\ndirLight.position.set(5, 10, 5);\nscene.add(dirLight);\n\nconst floor = new THREE.Mesh(\n  new THREE.PlaneGeometry(20, 20),\n  new THREE.MeshStandardMaterial({ color: 0x808080 })\n);\nfloor.rotation.x = -Math.PI / 2;\nscene.add(floor);\n\nconst mesh = new THREE.Mesh(\n  new THREE.BoxGeometry(1, 1, 1),\n  new THREE.MeshStandardMaterial({ color: 0x3a76c4 })\n);\nscene.add(mesh);\n\n// Shadows need three switches: renderer, light, and the meshes that cast and receive\nrenderer.shadowMap.enabled = true;\ndirLight.castShadow = true;\nmesh.castShadow = true;\nfloor.receiveShadow = true;\n\nfunction animate() {\n  renderer.render(scene, camera);\n}\n\nrenderer.setAnimationLoop(animate);\n```\n\n**Light Types and Units**\n\n| Light | Shadows | Intensity | Notes |\n|---|---|---|---|\n| AmbientLight | no | multiplier | Flat fill from every direction |\n| HemisphereLight | no | multiplier | Sky color from above, ground color from below |\n| DirectionalLight | yes | multiplier | Parallel rays (sun); shines at its target |\n| SunLight (addon) | yes, cascaded | multiplier | Shadow frustum fitted to the view automatically |\n| PointLight | yes, six faces | candela | Inverse-square falloff (decay 2) |\n| SpotLight | yes | candela | Cone; inverse-square falloff (decay 2) |\n| RectAreaLight | no | nits | Only MeshStandardMaterial and MeshPhysicalMaterial |\n| LightProbe | no | multiplier | Spherical-harmonics ambient, usually baked |\n\nPointLight and SpotLight intensity is candela with inverse-square falloff (`decay` 2 by default): a 1-candela light 5 units away contributes 1/25, so useful values depend on distance and typically run to the hundreds (the official docs' examples use 80 to 1000). `light.power` sets the same thing in lumens. `light.distance` is a smooth cutoff range (0 means no limit). Directional, ambient and hemisphere intensities are plain multipliers with no unit. RectAreaLight intensity is nits (candela per square metre).\n\n**Ambient and Hemisphere**\n\n```javascript\n// AmbientLight(color, intensity) — a flat multiplier on every lit material\nconst ambient = new THREE.AmbientLight(0x404040, 0.5);\nscene.add(ambient);\n\n// HemisphereLight(skyColor, groundColor, intensity)\nconst hemi = new THREE.HemisphereLight(0x87ceeb, 0x8b6f47, 0.6);\nscene.add(hemi);\n```\n\n**DirectionalLight**\n\n```javascript\n// DirectionalLight(color, intensity): parallel rays from position towards target; the distance only matters to the shadow camera\nconst dirLight = new THREE.DirectionalLight(0xffffff, 3);\ndirLight.position.set(\n\n(Full guide: rigtools/threejs_lighting/SKILL.md)",
+  "claude_command": {
+    "name": "threejs-lighting",
+    "content": "# /threejs-lighting\n\n# Three.js Lighting\n\nTargets three.js r186. Examples use WebGLRenderer; the WebGPU and TSL section uses WebGPURenderer.\n\n**Quick Start**\n\n```javascript\nimport * as THREE from \"three\";\n\nconst renderer = new THREE.WebGLRenderer({ antialias: true });\nrenderer.setPixelRatio(window.devicePixelRatio);\nrenderer.setSize(window.innerWidth, window.innerHeight);\ndocument.body.appendChild(renderer.domElement);\n\nconst scene = new THREE.Scene();\n\nconst camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 100);\ncamera.position.set(4, 3, 8);\n\n// A single directional light: intensity is a plain multiplier, no distance falloff\nconst dirLight = new THREE.DirectionalLight(0xffffff, 3);\ndirLight.position.set(5, 10, 5);\nscene.add(dirLight);\n\nconst floor = new THREE.Mesh(\n  new THREE.PlaneGeometry(20, 20),\n  new THREE.MeshStandardMaterial({ color: 0x808080 })\n);\nfloor.rotation.x = -Math.PI / 2;\nscene.add(floor);\n\nconst mesh = new THREE.Mesh(\n  new THREE.BoxGeometry(1, 1, 1),\n  new THREE.MeshStandardMaterial({ color: 0x3a76c4 })\n);\nscene.add(mesh);\n\n// Shadows need three switches: renderer, light, and the meshes that cast and receive\nrenderer.shadowMap.enabled = true;\ndirLight.castShadow = true;\nmesh.castShadow = true;\nfloor.receiveShadow = true;\n\nfunction animate() {\n  renderer.render(scene, camera);\n}\n\nrenderer.setAnimationLoop(animate);\n```\n\n**Light Types and Units**\n\n| Light | Shadows | Intensity | Notes |\n|---|---|---|---|\n| AmbientLight | no | multiplier | Flat fill from every direction |\n| HemisphereLight | no | multiplier | Sky color from above, ground color from below |\n| DirectionalLight | yes | multiplier | Parallel rays (sun); shines at its target |\n| SunLight (addon) | yes, cascaded | multiplier | Shadow frustum fitted to the view automatically |\n| PointLight | yes, six faces | candela | Inverse-square falloff (decay 2) |\n| SpotLight | yes | candela | Cone; inverse-square falloff (decay 2) |\n| RectAreaLight | no | nits | Only MeshStandardMaterial and MeshPhysicalMaterial |\n| LightProbe | no | multiplier | Spherical-harmonics ambient, usually baked |\n\nPointLight and SpotLight intensity is candela with inverse-square falloff (`decay` 2 by default): a 1-candela light 5 units away contributes 1/25, so useful values depend on distance and typically run to the hundreds (the official docs' examples use 80 to 1000). `light.power` sets the same thing in lumens. `light.distance` is a smooth cutoff range (0 means no limit). Directional, ambient and hemisphere intensities are plain multipliers with no unit. RectAreaLight intensity is nits (candela per square metre).\n\n**Ambient and Hemisphere**\n\n```javascript\n// AmbientLight(color, intensity) — a flat multiplier on every lit material\nconst ambient = new THREE.AmbientLight(0x404040, 0.5);\nscene.add(ambient);\n\n// HemisphereLight(skyColor, groundColor, intensity)\nconst hemi = new THREE.HemisphereLight(0x87ceeb, 0x8b6f47, 0.6);\nscene.add(hemi);\n```\n\n**DirectionalLight**\n\n```javascript\n// DirectionalLight(color, intensity): parallel rays from position towards target; the distance only matters to the shadow camera\nconst dirLight = new THREE.DirectionalLight(0xffffff, 3);\ndirLight.position.set(\n\n(Full guide: rigtools/threejs_lighting/SKILL.md)"
+  },
+  "dependencies": {
+    "npm": [],
+    "pip": []
+  },
+  "mcp_servers": [],
+  "gitignore": [
+    "rigtools/"
+  ],
+  "files_to_copy": [
+    {
+      "source": "scripts/threejs_lighting/SKILL.md",
+      "destination": "rigtools/threejs_lighting/SKILL.md",
+      "remote_url": "https://raw.githubusercontent.com/CloudAI-X/threejs-skills/main/skills/threejs-lighting/SKILL.md"
+    }
+  ]
+}

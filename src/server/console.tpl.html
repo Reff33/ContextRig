@@ -1171,8 +1171,22 @@
     }
     /* Compact filter bar above the inject checklist */
     .inject-filter-bar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
-    .inject-filter-bar select.select-ctrl { max-width: 160px; min-width: 108px; height: 28px; flex: 0 1 auto; }
+    .inject-filter-bar select.select-ctrl { max-width: 190px; min-width: 108px; height: 28px; flex: 0 1 auto; }
     .inject-filter-bar .btn-sm { height: 28px; }
+    .inject-payload-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      margin: 6px 0;
+      padding: 7px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--warn-border);
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      font-size: 11.5px;
+      line-height: 1.5;
+    }
+    .inject-payload-note svg { flex: 0 0 auto; margin-top: 1px; }
 
     /* Configuration preview: chips for summary, one row per file */
     .pv-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 9px; }
@@ -1198,6 +1212,22 @@
     .pv-tag { flex: 0 0 auto; font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-3); }
     .pv-tag.new { color: var(--ok-text); }
     .pv-note { font-size: 10.5px; color: var(--text-3); }
+    .tool-cmd {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: 3px 0;
+      padding: 5px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      cursor: pointer;
+      font-size: 10.5px;
+      color: var(--text-2);
+      word-break: break-all;
+    }
+    .tool-cmd:hover { border-color: var(--accent-border); background: var(--bg-hover); }
+    .tool-cmd svg { flex: 0 0 auto; opacity: 0.7; }
     .skill-domain-track { position: relative; height: 8px; border-radius: 99px; background: var(--bg-subtle); overflow: hidden; }
     .skill-domain-fill { height: 100%; border-radius: 99px; transition: width 260ms ease, filter 120ms ease; }
     .adopted-row[data-hovering="true"] .skill-domain-fill { filter: brightness(1.18) saturate(1.1); }
@@ -2934,8 +2964,14 @@
                     <select id="injectSkillCat" class="select-ctrl" aria-label="Filter skills by category">
                       <option value="all">All categories</option>
                     </select>
-                    <button id="injectSelectAllBtn" type="button" class="btn btn-sm" title="Tick every skill installed on this device">Select all</button>                    <button id="injectFilterClear" type="button" class="btn btn-sm btn-ghost" hidden>Clear filter</button>
+                    <select id="injectSkillSource" class="select-ctrl" aria-label="Filter skills by source repository">
+                      <option value="all">All sources</option>
+                    </select>
+                    <button id="injectSelectVisibleBtn" type="button" class="btn btn-sm" title="Tick every skill matching the current filters">Select shown</button>
+                    <button id="injectSelectAllBtn" type="button" class="btn btn-sm" title="Tick every skill installed on this device">Select all</button>
+                    <button id="injectFilterClear" type="button" class="btn btn-sm btn-ghost" hidden>Clear filter</button>
                   </div>
+                  <div id="injectPayloadNote" class="inject-payload-note" hidden></div>
                   <div id="injectSkillList" class="check-list"></div>
                 </div>
 
@@ -3408,6 +3444,7 @@
         injectSelected: [],
         injectSearch: '',
         injectCat: 'all',
+        injectSource: 'all',
 
         // Drawer & Command Palette
         drawerProjectId: null,
@@ -3434,6 +3471,7 @@
         { id: 'mcp',      label: 'MCP & Automation' },
         { id: 'node',     label: 'Node' },
         { id: 'python',   label: 'Python' },
+        { id: 'video',    label: 'Video & Film' },
         { id: 'security', label: 'Security' }
       ];
 
@@ -4613,8 +4651,28 @@
         // want, and installing happens on demand from here.
         return state.skills
           .filter((s) => state.injectCat === 'all' || skillCategory(s) === state.injectCat)
+          .filter((s) => state.injectSource === 'all' || skillSourceKey(s) === state.injectSource)
           .filter((s) => !q || [s.id, s.name, s.description, s.author || '', s.repo || ''].join(' ').toLowerCase().includes(q))
           .sort((a, b) => Number(b.on_device !== false) - Number(a.on_device !== false) || a.name.localeCompare(b.name));
+      }
+
+      /**
+       * Groups skills by the repository they came from. A repo that ships many
+       * skills (three.js: 13, anthropics: 19) should be selectable as a unit
+       * without ticking every card, and without merging them into one manifest —
+       * each still updates from its own upstream file.
+       * @param {Object} s
+       * @returns {string} "owner/repo", or "-" for skills with no recorded source
+       */
+      function skillSourceKey(s) {
+        if (s.repo) return s.repo;
+        if (s.author) return s.author + '/-';
+        return '-';
+      }
+
+      function skillSourceLabel(key) {
+        if (key === '-') return 'No recorded source';
+        return key;
       }
 
       function renderInjectSkillList() {
@@ -4638,8 +4696,25 @@
         }
 
         const clearBtn = document.getElementById('injectFilterClear');
-        const filtering = Boolean(state.injectSearch.trim()) || state.injectCat !== 'all';
+        const filtering = Boolean(state.injectSearch.trim()) || state.injectCat !== 'all' || state.injectSource !== 'all';
         if (clearBtn) clearBtn.hidden = !filtering;
+
+        // Source dropdown: one entry per repository, biggest families first, so
+        // "CloudAI-X/threejs-skills (13)" is one pick instead of thirteen.
+        const srcSel = document.getElementById('injectSkillSource');
+        if (srcSel) {
+          const counts = new Map();
+          for (const s of state.skills) {
+            const k = skillSourceKey(s);
+            counts.set(k, (counts.get(k) || 0) + 1);
+          }
+          const keys = Array.from(counts.keys()).sort((a, b) => (counts.get(b) - counts.get(a)) || a.localeCompare(b));
+          const wantedSrc = '<option value="all">All sources</option>' +
+            keys.map((k) => '<option value="' + esc(k) + '">' + esc(skillSourceLabel(k)) + ' (' + counts.get(k) + ')</option>').join('');
+          if (srcSel.innerHTML !== wantedSrc) srcSel.innerHTML = wantedSrc;
+          if (state.injectSource !== 'all' && !counts.has(state.injectSource)) state.injectSource = 'all';
+          if (srcSel.value !== state.injectSource) srcSel.value = state.injectSource;
+        }
 
         const visible = injectVisibleSkills();
 
@@ -4892,6 +4967,23 @@
             '<div class="pv-list"><div class="pv-item pv-warn">' + esc(c.message) + '</div></div></div>';
         }
 
+        // External tools: a skill whose CLI is missing cannot run, so this is shown
+        // with the exact command rather than discovered mid-task.
+        const missingTools = (plan.tools || []).filter((t) => !t.present);
+        if (missingTools.length) {
+          html += '<div class="pv-sec"><span class="pv-k">Missing tool</span><div class="pv-list">' +
+            missingTools.map((t) =>
+              '<div class="pv-item pv-warn">' +
+                '<span class="pv-path">' + esc(t.skillName) + ' needs ' + esc(t.binary) + '</span>' +
+              '</div>' +
+              '<div class="tool-cmd" data-copy="' + esc(t.command) + '" title="Click to copy">' +
+                svg('copy', 11) + '<span class="mono">' + esc(t.command) + '</span>' +
+              '</div>' +
+              (t.note ? '<div class="pv-note">' + esc(t.note) + '</div>' : '')
+            ).join('') +
+            '</div></div>';
+        }
+
         body.innerHTML = html;
       }
 
@@ -4954,20 +5046,57 @@
         }
       }
 
+      /**
+       * Estimated size of the managed block the current selection would inject.
+       * Skills are prompt-heavy: 20 ticked skills is ~65k characters in every
+       * future session, so the number is shown before the user commits to it.
+       */
+      function injectPayloadEstimate() {
+        let chars = 0;
+        for (const id of state.injectSelected) {
+          const s = skillById(id);
+          if (!s) continue;
+          // Real instruction length when the skill is on this device; otherwise the
+          // packaged body is bounded at ~3.2k characters, plus heading and metadata.
+          chars += (s.ai_instructions ? s.ai_instructions.length : 3200) + 140;
+        }
+        return chars;
+      }
+
       function updateInjectCounter() {
         // Total selection is authoritative from state, so it stays correct even when
         // the list is filtered and some chosen skills are not currently rendered.
         const n = state.injectSelected.length;
         const total = state.skills.filter((s) => s.on_device !== false).length;
-        const visible = injectVisibleSkills().length;
-        const remote = injectVisibleSkills().filter((s) => s.on_device === false).length;
-        const filtering = Boolean(state.injectSearch.trim()) || state.injectCat !== 'all';
+        const vis = injectVisibleSkills();
+        const visible = vis.length;
+        const remote = vis.filter((s) => s.on_device === false).length;
+        const filtering = Boolean(state.injectSearch.trim()) || state.injectCat !== 'all' || state.injectSource !== 'all';
         const el = document.getElementById('injectCount');
         if (el) {
           const remoteNote = remote ? ' · ' + remote + ' not installed' : '';
           el.textContent = filtering
             ? n + ' selected · ' + visible + ' shown' + remoteNote
             : n + ' of ' + total + ' installed selected' + remoteNote;
+        }
+
+        // Payload warning: only once the block is big enough to matter.
+        const note = document.getElementById('injectPayloadNote');
+        if (note) {
+          const chars = injectPayloadEstimate();
+          const warnAt = 12000;
+          if (!n || chars < warnAt) {
+            note.hidden = true;
+            note.innerHTML = '';
+          } else {
+            note.hidden = false;
+            const tokens = Math.round(chars / 4);
+            note.innerHTML =
+              svg('alert', 13) +
+              '<span><strong>' + n + ' skill(s) selected</strong> — about ' +
+                chars.toLocaleString() + ' characters (~' + tokens.toLocaleString() + ' tokens) will be added to every session in this project.' +
+                ' Pick fewer if the agent only needs one topic.</span>';
+          }
         }
       }
 
@@ -7024,12 +7153,37 @@
         state.injectCat = e.target.value;
         renderInjectSkillList();
       });
+      document.getElementById('injectSkillSource').addEventListener('change', (e) => {
+        state.injectSource = e.target.value;
+        renderInjectSkillList();
+      });
       document.getElementById('injectFilterClear').addEventListener('click', () => {
         state.injectSearch = '';
         state.injectCat = 'all';
+        state.injectSource = 'all';
         const inp = document.getElementById('injectSkillSearch');
         if (inp) inp.value = '';
         renderInjectSkillList();
+      });
+      // Select only what the current filters show — the answer to "this repo has
+      // 13 skills and I want all of them, but not the other 43".
+      document.getElementById('injectSelectVisibleBtn').addEventListener('click', () => {
+        const shownAll = injectVisibleSkills();
+        const shown = shownAll.filter((s) => s.on_device !== false).map((s) => s.id);
+        const pending = shownAll.length - shown.length;
+        if (!shown.length) {
+          toast(pending ? 'All ' + pending + ' shown skill(s) still need installing' : 'Nothing matches these filters', 'warn');
+          return;
+        }
+        const allSelected = shown.every((id) => state.injectSelected.includes(id));
+        const set = new Set(state.injectSelected);
+        if (allSelected) shown.forEach((id) => set.delete(id));
+        else shown.forEach((id) => set.add(id));
+        state.injectSelected = Array.from(set);
+        renderInjectSkillList();
+        scheduleInjectDiff();
+        const pendingNote = pending ? ' · ' + pending + ' still need installing' : '';
+        toast((allSelected ? 'Cleared ' : 'Selected ') + shown.length + ' shown skill(s)' + pendingNote);
       });
       // One select action: everything installed on this device.
       document.getElementById('injectSelectAllBtn').addEventListener('click', () => {

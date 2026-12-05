@@ -1,0 +1,336 @@
+{
+  "id": "still_to_film",
+  "name": "still-to-film",
+  "description": "Turn still images (AI-generated or photos) into a cinematic film with real camera moves instead of a slideshow. Use when someone wants to animate stills, make a trailer or short from images, add depth/parallax to a picture, make a \"2.5D\" or \"Ken Burns but better\" shot, cut stills to music, or finish/grade a film made from stills. Pipeline: plates (4x upscale + depth maps) -> beat-grid animatic -> WebGL depth-parallax shots in HyperFrames with motion inside the frame (sprites, water, energy pulses) -> optional Blender CG inserts -> per-shot grade and film finish -> flash/loudness QA. Pairs with the shot-director skill for planning and camera language.",
+  "category": "video",
+  "token_saver": true,
+  "origin": "upstream",
+  "author": "AustinZ21",
+  "repo": "AustinZ21/cinematic-skills",
+  "url": "https://github.com/AustinZ21/cinematic-skills",
+  "license": "MIT",
+  "upstream_skill": "skills/still-to-film/SKILL.md",
+  "upstream_skill_url": "https://raw.githubusercontent.com/AustinZ21/cinematic-skills/main/skills/still-to-film/SKILL.md",
+  "refresh_instructions": true,
+  "upstream_base": "https://raw.githubusercontent.com/AustinZ21/cinematic-skills/main/skills/still-to-film/",
+  "upstream_sha": "38dda3c9a86bfc6f706b32ba3776e8a12eff0d4100d75caea74c433faad69d00",
+  "upstream_files": [
+    {
+      "source": "scripts/still_to_film/SKILL.md",
+      "rel": "SKILL.md",
+      "url": "https://raw.githubusercontent.com/AustinZ21/cinematic-skills/main/skills/still-to-film/SKILL.md"
+    },
+    {
+      "source": "scripts/still_to_film/ROADMAP.md",
+      "rel": "ROADMAP.md",
+      "url": "https://raw.githubusercontent.com/AustinZ21/cinematic-skills/main/skills/still-to-film/ROADMAP.md"
+    },
+    {
+      "source": "scripts/still_to_film/assets/depthshot.js",
+      "rel": "assets/depthshot.js",
+      "url": "https://raw.githubusercontent.com/AustinZ21/cinematic-skills/main/skills/still-to-film/assets/depthshot.js"
+    },
+    {
+      "source": "scripts/still_to_film/examples/blender/mothership.py",
+      "rel": "examples/blender/mothership.py",
+      "url": "https://raw.githubusercontent.com/AustinZ21/cinematic-skills/main/skills/still-to-film/examples/blender/mothership.py"
+    },
+    {
+      "source": "scripts/still_to_film/references/blender-route.md",
+      "rel": "references/blender-route.md",
+      "url": "https://raw.githubusercontent.com/AustinZ21/cinematic-skills/main/skills/still-to-film/references/blender-route.md"
+    },
+    {
+      "source": "scripts/still_to_film/references/depth-renderer.md",
+      "rel": "references/depth-renderer.md",
+      "url": "https://raw.githubusercontent.com/AustinZ21/cinematic-skills/main/skills/still-to-film/references/depth-renderer.md"
+    },
+    {
+      "source": "scripts/still_to_film/references/finishing.md",
+      "rel": "references/finishing.md",
+      "url": "https://raw.githubusercontent.com/AustinZ21/cinematic-skills/main/skills/still-to-film/references/finishing.md"
+    },
+    {
+      "source": "scripts/still_to_film/references/footage-as-light.md",
+      "rel": "references/footage-as-light.md",
+      "url": "https://raw.githubusercontent.com/AustinZ21/cinematic-skills/main/skills/still-to-film/references/footage-as-light.md"
+    },
+    {
+      "source": "scripts/still_to_film/references/pipeline.md",
+      "rel": "references/pipeline.md",
+      "url": "https://raw.githubusercontent.com/AustinZ21/cinematic-skills/main/skills/still-to-film/references/pipeline.md"
+    },
+    {
+      "source": "scripts/still_to_film/references/pitfalls.md",
+      "rel": "references/pitfalls.md",
+      "url": "https://raw.githubusercontent.com/AustinZ21/cinematic-skills/main/skills/still-to-film/references/pitfalls.md"
+    },
+    {
+      "source": "scripts/still_to_film/scripts/contact_sheet.py",
+      "rel": "scripts/contact_sheet.py",
+      "url": "https://raw.githubusercontent.com/AustinZ21/cinematic-skills/main/skills/still-to-film/scripts/contact_sheet.py"
+    },
+    {
+      "source": "scripts/still_to_film/scripts/energy_mask.py",
+      "rel": "scripts/energy_mask.py",
+      "url": "https://raw.githubusercontent.com/AustinZ21/cinematic-skills/main/skills/still-to-film/scripts/energy_mask.py"
+    },
+    {
+      "source": "scripts/still_to_film/scripts/finish.py",
+      "rel": "scripts/finish.py",
+      "url": "https://raw.githubusercontent.com/AustinZ21/cinematic-skills/main/skills/still-to-film/scripts/finish.py"
+    },
+    {
+      "source": "scripts/still_to_film/scripts/finish.sh",
+      "rel": "scripts/finish.sh",
+      "url": "https://raw.githubusercontent.com/AustinZ21/cinematic-skills/main/skills/still-to-film/scripts/finish.sh"
+    },
+    {
+      "source": "scripts/still_to_film/scripts/flash_check.py",
+      "rel": "scripts/flash_check.py",
+      "url": "https://raw.githubusercontent.com/AustinZ21/cinematic-skills/main/skills/still-to-film/scripts/flash_check.py"
+    },
+    {
+      "source": "scripts/still_to_film/scripts/make_demo_plate.py",
+      "rel": "scripts/make_demo_plate.py",
+      "url": "https://raw.githubusercontent.com/AustinZ21/cinematic-skills/main/skills/still-to-film/scripts/make_demo_plate.py"
+    },
+    {
+      "source": "scripts/still_to_film/scripts/make_starfield.py",
+      "rel": "scripts/make_starfield.py",
+      "url": "https://raw.githubusercontent.com/AustinZ21/cinematic-skills/main/skills/still-to-film/scripts/make_starfield.py"
+    },
+    {
+      "source": "scripts/still_to_film/scripts/prep_plate.py",
+      "rel": "scripts/prep_plate.py",
+      "url": "https://raw.githubusercontent.com/AustinZ21/cinematic-skills/main/skills/still-to-film/scripts/prep_plate.py"
+    },
+    {
+      "source": "scripts/still_to_film/scripts/water_mask.py",
+      "rel": "scripts/water_mask.py",
+      "url": "https://raw.githubusercontent.com/AustinZ21/cinematic-skills/main/skills/still-to-film/scripts/water_mask.py"
+    },
+    {
+      "source": "scripts/still_to_film/templates/depth-shot/README.md",
+      "rel": "templates/depth-shot/README.md",
+      "url": "https://raw.githubusercontent.com/AustinZ21/cinematic-skills/main/skills/still-to-film/templates/depth-shot/README.md"
+    },
+    {
+      "source": "scripts/still_to_film/templates/depth-shot/assets/craft.png",
+      "rel": "templates/depth-shot/assets/craft.png",
+      "url": "https://raw.githubusercontent.com/AustinZ21/cinematic-skills/main/skills/still-to-film/templates/depth-shot/assets/craft.png"
+    },
+    {
+      "source": "scripts/still_to_film/templates/depth-shot/assets/demo_depth.png",
+      "rel": "templates/depth-shot/assets/demo_depth.png",
+      "url": "https://raw.githubusercontent.com/AustinZ21/cinematic-skills/main/skills/still-to-film/templates/depth-shot/assets/demo_depth.png"
+    },
+    {
+      "source": "scripts/still_to_film/templates/depth-shot/assets/demo_energy.png",
+      "rel": "templates/depth-shot/assets/demo_energy.png",
+      "url": "https://raw.githubusercontent.com/AustinZ21/cinematic-skills/main/skills/still-to-film/templates/depth-shot/assets/demo_energy.png"
+    },
+    {
+      "source": "scripts/still_to_film/templates/depth-shot/assets/demo_hd.jpg",
+      "rel": "templates/depth-shot/assets/demo_hd.jpg",
+      "url": "https://raw.githubusercontent.com/AustinZ21/cinematic-skills/main/skills/still-to-film/templates/depth-shot/assets/demo_hd.jpg"
+    },
+    {
+      "source": "scripts/still_to_film/templates/depth-shot/assets/demo_water.png",
+      "rel": "templates/depth-shot/assets/demo_water.png",
+      "url": "https://raw.githubusercontent.com/AustinZ21/cinematic-skills/main/skills/still-to-film/templates/depth-shot/assets/demo_water.png"
+    },
+    {
+      "source": "scripts/still_to_film/templates/depth-shot/assets/depthshot.js",
+      "rel": "templates/depth-shot/assets/depthshot.js",
+      "url": "https://raw.githubusercontent.com/AustinZ21/cinematic-skills/main/skills/still-to-film/templates/depth-shot/assets/depthshot.js"
+    },
+    {
+      "source": "scripts/still_to_film/templates/depth-shot/hyperframes.json",
+      "rel": "templates/depth-shot/hyperframes.json",
+      "url": "https://raw.githubusercontent.com/AustinZ21/cinematic-skills/main/skills/still-to-film/templates/depth-shot/hyperframes.json"
+    },
+    {
+      "source": "scripts/still_to_film/templates/depth-shot/index.html",
+      "rel": "templates/depth-shot/index.html",
+      "url": "https://raw.githubusercontent.com/AustinZ21/cinematic-skills/main/skills/still-to-film/templates/depth-shot/index.html"
+    },
+    {
+      "source": "scripts/still_to_film/templates/depth-shot/package.json",
+      "rel": "templates/depth-shot/package.json",
+      "url": "https://raw.githubusercontent.com/AustinZ21/cinematic-skills/main/skills/still-to-film/templates/depth-shot/package.json"
+    }
+  ],
+  "ai_instructions": "# still-to-film\n\nBuilt while making **HOME**, a 2-minute vertical sci-fi short made from stills with an AI agent. A still that is\nonly zoomed reads as a slideshow. This skill gives a single image a third dimension (estimated depth + a virtual\ncamera with parallax and motion blur), puts motion inside the frame, and finishes the result like a film.\n\nWorks with any agent and model: everything is plain markdown, Python, JavaScript and shell. Harnesses that support\n`SKILL.md` load it automatically; anywhere else, point the agent at this file.\n\n**Plan first.** What to shoot and how the camera moves comes from the `shot-director` skill (six-layer shot specs,\none main move per shot, start/end/holds, choosing moves by feeling, time and space). This skill is how to build it.\n\n**Requirements**\n\n| Tool | For | Notes |\n|---|---|---|\n| Python 3.10+, numpy, scipy, Pillow, OpenCV | all scripts | `pip install numpy scipy pillow opencv-python` |\n| torch + transformers | `prep_plate.py` (Swin2SR, Depth Anything V2) | NVIDIA GPU recommended; CPU works, slowly |\n| ffmpeg / ffprobe | finish, QA, contact sheets | on PATH |\n| Node 18+ and `npx hyperframes` | composing and rendering shots | HTML -> video, seekable GSAP timeline |\n| Blender 4.x / 5.x (optional) | CG inserts | headless Python, Cycles |\n\n**Workflow**\n\n1. **Story and delivery.** Beats before images. Fix aspect, fps, length and music. Tempo = edit grid\n   (125 BPM -> 1.92 s bars). Write the shot list with `shot-director`.\n2. **Stills.** One per beat; generate the missing ones to match light, palette, lens and aspect. Credit borrowed images.\n3. **Plates.** For each depth shot:\n   `python scripts/prep_plate.py still.png --out assets --name s03 --frame 1080x1620`\n   Look at the depth map before animating. Add masks if the shot needs them:\n   `scripts/water_mask.py` (flowing water), `scripts/energy_mask.py` (pulses on cables/lines), a painted sway mask,\n   alpha sprites for anything that should fly through.\n4. **Animatic.** The whole film, rough, on the beat grid, with music. Review with contact sheets\n   (`scripts/contact_sheet.py`) and by watching. Cut shots here, not later. Burn shot labels + a clock in review mode.\n5. **Look test.** Take one shot to final before building the rest.\n6. **Production.** Each depth shot is a `depthShot({...})` call in HyperFrames (start from `templates/depth-shot/`).\n   Every shot gets something alive inside the frame. Use CG (Blender, WebGL, canvas) only where a still can't do the\n   job, e.g. a ship that must fly in (`examples/blender/mothership.py`). Title cards go over a starfield\n   (`scripts/make_starfield.py`), not flat black.\n7. **Render, finish, QA.**\n   `npx hyperframes render` -> `python scripts/finish.py raw.mp4 final.mp4 --shot ... --fade-out ...`\n   -> `python scripts/flash_check.py final.mp4` -> contact sheet -> loudness check -> a human watches it with sound.\n\n**Decision points**\n\n- **Depth shot or CG?** Depth shot if the camera move stays within the picture (push, pull, small truck/roll).\n  CG if something must enter the frame, turn, or be seen from another side.\n- **Browser CG or Blender?** WebGL/canvas for graphic, type-led or fast-iterating shots. Blender (hea\n\n(Full guide: rigtools/still_to_film/SKILL.md)",
+  "claude_command": {
+    "name": "still-to-film",
+    "content": "# /still-to-film\n\n# still-to-film\n\nBuilt while making **HOME**, a 2-minute vertical sci-fi short made from stills with an AI agent. A still that is\nonly zoomed reads as a slideshow. This skill gives a single image a third dimension (estimated depth + a virtual\ncamera with parallax and motion blur), puts motion inside the frame, and finishes the result like a film.\n\nWorks with any agent and model: everything is plain markdown, Python, JavaScript and shell. Harnesses that support\n`SKILL.md` load it automatically; anywhere else, point the agent at this file.\n\n**Plan first.** What to shoot and how the camera moves comes from the `shot-director` skill (six-layer shot specs,\none main move per shot, start/end/holds, choosing moves by feeling, time and space). This skill is how to build it.\n\n**Requirements**\n\n| Tool | For | Notes |\n|---|---|---|\n| Python 3.10+, numpy, scipy, Pillow, OpenCV | all scripts | `pip install numpy scipy pillow opencv-python` |\n| torch + transformers | `prep_plate.py` (Swin2SR, Depth Anything V2) | NVIDIA GPU recommended; CPU works, slowly |\n| ffmpeg / ffprobe | finish, QA, contact sheets | on PATH |\n| Node 18+ and `npx hyperframes` | composing and rendering shots | HTML -> video, seekable GSAP timeline |\n| Blender 4.x / 5.x (optional) | CG inserts | headless Python, Cycles |\n\n**Workflow**\n\n1. **Story and delivery.** Beats before images. Fix aspect, fps, length and music. Tempo = edit grid\n   (125 BPM -> 1.92 s bars). Write the shot list with `shot-director`.\n2. **Stills.** One per beat; generate the missing ones to match light, palette, lens and aspect. Credit borrowed images.\n3. **Plates.** For each depth shot:\n   `python scripts/prep_plate.py still.png --out assets --name s03 --frame 1080x1620`\n   Look at the depth map before animating. Add masks if the shot needs them:\n   `scripts/water_mask.py` (flowing water), `scripts/energy_mask.py` (pulses on cables/lines), a painted sway mask,\n   alpha sprites for anything that should fly through.\n4. **Animatic.** The whole film, rough, on the beat grid, with music. Review with contact sheets\n   (`scripts/contact_sheet.py`) and by watching. Cut shots here, not later. Burn shot labels + a clock in review mode.\n5. **Look test.** Take one shot to final before building the rest.\n6. **Production.** Each depth shot is a `depthShot({...})` call in HyperFrames (start from `templates/depth-shot/`).\n   Every shot gets something alive inside the frame. Use CG (Blender, WebGL, canvas) only where a still can't do the\n   job, e.g. a ship that must fly in (`examples/blender/mothership.py`). Title cards go over a starfield\n   (`scripts/make_starfield.py`), not flat black.\n7. **Render, finish, QA.**\n   `npx hyperframes render` -> `python scripts/finish.py raw.mp4 final.mp4 --shot ... --fade-out ...`\n   -> `python scripts/flash_check.py final.mp4` -> contact sheet -> loudness check -> a human watches it with sound.\n\n**Decision points**\n\n- **Depth shot or CG?** Depth shot if the camera move stays within the picture (push, pull, small truck/roll).\n  CG if something must enter the frame, turn, or be seen from another side.\n- **Browser CG or Blender?** WebGL/canvas for graphic, type-led or fast-iterating shots. Blender (hea\n\n(Full guide: rigtools/still_to_film/SKILL.md)"
+  },
+  "dependencies": {
+    "npm": [],
+    "pip": [
+      "numpy"
+    ]
+  },
+  "mcp_servers": [],
+  "gitignore": [
+    "rigtools/"
+  ],
+  "files_to_copy": [
+    {
+      "source": "scripts/still_to_film/SKILL.md",
+      "destination": "rigtools/still_to_film/SKILL.md",
+      "remote_url": "https://raw.githubusercontent.com/AustinZ21/cinematic-skills/main/skills/still-to-film/SKILL.md"
+    },
+    {
+      "source": "scripts/still_to_film/ROADMAP.md",
+      "destination": "rigtools/still_to_film/ROADMAP.md",
+      "remote_url": "https://raw.githubusercontent.com/AustinZ21/cinematic-skills/main/skills/still-to-film/ROADMAP.md"
+    },
+    {
+      "source": "scripts/still_to_film/assets/depthshot.js",
+      "destination": "rigtools/still_to_film/assets/depthshot.js",
+      "remote_url": "https://raw.githubusercontent.com/AustinZ21/cinematic-skills/main/skills/still-to-film/assets/depthshot.js"
+    },
+    {
+      "source": "scripts/still_to_film/examples/blender/mothership.py",
+      "destination": "rigtools/still_to_film/examples/blender/mothership.py",
+      "remote_url": "https://raw.githubusercontent.com/AustinZ21/cinematic-skills/main/skills/still-to-film/examples/blender/mothership.py"
+    },
+    {
+      "source": "scripts/still_to_film/references/blender-route.md",
+      "destination": "rigtools/still_to_film/references/blender-route.md",
+      "remote_url": "https://raw.githubusercontent.com/AustinZ21/cinematic-skills/main/skills/still-to-film/references/blender-route.md"
+    },
+    {
+      "source": "scripts/still_to_film/references/depth-renderer.md",
+      "destination": "rigtools/still_to_film/references/depth-renderer.md",
+      "remote_url": "https://raw.githubusercontent.com/AustinZ21/cinematic-skills/main/skills/still-to-film/references/depth-renderer.md"
+    },
+    {
+      "source": "scripts/still_to_film/references/finishing.md",
+      "destination": "rigtools/still_to_film/references/finishing.md",
+      "remote_url": "https://raw.githubusercontent.com/AustinZ21/cinematic-skills/main/skills/still-to-film/references/finishing.md"
+    },
+    {
+      "source": "scripts/still_to_film/references/footage-as-light.md",
+      "destination": "rigtools/still_to_film/references/footage-as-light.md",
+      "remote_url": "https://raw.githubusercontent.com/AustinZ21/cinematic-skills/main/skills/still-to-film/references/footage-as-light.md"
+    },
+    {
+      "source": "scripts/still_to_film/references/pipeline.md",
+      "destination": "rigtools/still_to_film/references/pipeline.md",
+      "remote_url": "https://raw.githubusercontent.com/AustinZ21/cinematic-skills/main/skills/still-to-film/references/pipeline.md"
+    },
+    {
+      "source": "scripts/still_to_film/references/pitfalls.md",
+      "destination": "rigtools/still_to_film/references/pitfalls.md",
+      "remote_url": "https://raw.githubusercontent.com/AustinZ21/cinematic-skills/main/skills/still-to-film/references/pitfalls.md"
+    },
+    {
+      "source": "scripts/still_to_film/scripts/contact_sheet.py",
+      "destination": "rigtools/still_to_film/scripts/contact_sheet.py",
+      "remote_url": "https://raw.githubusercontent.com/AustinZ21/cinematic-skills/main/skills/still-to-film/scripts/contact_sheet.py"
+    },
+    {
+      "source": "scripts/still_to_film/scripts/energy_mask.py",
+      "destination": "rigtools/still_to_film/scripts/energy_mask.py",
+      "remote_url": "https://raw.githubusercontent.com/AustinZ21/cinematic-skills/main/skills/still-to-film/scripts/energy_mask.py"
+    },
+    {
+      "source": "scripts/still_to_film/scripts/finish.py",
+      "destination": "rigtools/still_to_film/scripts/finish.py",
+      "remote_url": "https://raw.githubusercontent.com/AustinZ21/cinematic-skills/main/skills/still-to-film/scripts/finish.py"
+    },
+    {
+      "source": "scripts/still_to_film/scripts/finish.sh",
+      "destination": "rigtools/still_to_film/scripts/finish.sh",
+      "remote_url": "https://raw.githubusercontent.com/AustinZ21/cinematic-skills/main/skills/still-to-film/scripts/finish.sh"
+    },
+    {
+      "source": "scripts/still_to_film/scripts/flash_check.py",
+      "destination": "rigtools/still_to_film/scripts/flash_check.py",
+      "remote_url": "https://raw.githubusercontent.com/AustinZ21/cinematic-skills/main/skills/still-to-film/scripts/flash_check.py"
+    },
+    {
+      "source": "scripts/still_to_film/scripts/make_demo_plate.py",
+      "destination": "rigtools/still_to_film/scripts/make_demo_plate.py",
+      "remote_url": "https://raw.githubusercontent.com/AustinZ21/cinematic-skills/main/skills/still-to-film/scripts/make_demo_plate.py"
+    },
+    {
+      "source": "scripts/still_to_film/scripts/make_starfield.py",
+      "destination": "rigtools/still_to_film/scripts/make_starfield.py",
+      "remote_url": "https://raw.githubusercontent.com/AustinZ21/cinematic-skills/main/skills/still-to-film/scripts/make_starfield.py"
+    },
+    {
+      "source": "scripts/still_to_film/scripts/prep_plate.py",
+      "destination": "rigtools/still_to_film/scripts/prep_plate.py",
+      "remote_url": "https://raw.githubusercontent.com/AustinZ21/cinematic-skills/main/skills/still-to-film/scripts/prep_plate.py"
+    },
+    {
+      "source": "scripts/still_to_film/scripts/water_mask.py",
+      "destination": "rigtools/still_to_film/scripts/water_mask.py",
+      "remote_url": "https://raw.githubusercontent.com/AustinZ21/cinematic-skills/main/skills/still-to-film/scripts/water_mask.py"
+    },
+    {
+      "source": "scripts/still_to_film/templates/depth-shot/README.md",
+      "destination": "rigtools/still_to_film/templates/depth-shot/README.md",
+      "remote_url": "https://raw.githubusercontent.com/AustinZ21/cinematic-skills/main/skills/still-to-film/templates/depth-shot/README.md"
+    },
+    {
+      "source": "scripts/still_to_film/templates/depth-shot/assets/craft.png",
+      "destination": "rigtools/still_to_film/templates/depth-shot/assets/craft.png",
+      "remote_url": "https://raw.githubusercontent.com/AustinZ21/cinematic-skills/main/skills/still-to-film/templates/depth-shot/assets/craft.png"
+    },
+    {
+      "source": "scripts/still_to_film/templates/depth-shot/assets/demo_depth.png",
+      "destination": "rigtools/still_to_film/templates/depth-shot/assets/demo_depth.png",
+      "remote_url": "https://raw.githubusercontent.com/AustinZ21/cinematic-skills/main/skills/still-to-film/templates/depth-shot/assets/demo_depth.png"
+    },
+    {
+      "source": "scripts/still_to_film/templates/depth-shot/assets/demo_energy.png",
+      "destination": "rigtools/still_to_film/templates/depth-shot/assets/demo_energy.png",
+      "remote_url": "https://raw.githubusercontent.com/AustinZ21/cinematic-skills/main/skills/still-to-film/templates/depth-shot/assets/demo_energy.png"
+    },
+    {
+      "source": "scripts/still_to_film/templates/depth-shot/assets/demo_hd.jpg",
+      "destination": "rigtools/still_to_film/templates/depth-shot/assets/demo_hd.jpg",
+      "remote_url": "https://raw.githubusercontent.com/AustinZ21/cinematic-skills/main/skills/still-to-film/templates/depth-shot/assets/demo_hd.jpg"
+    },
+    {
+      "source": "scripts/still_to_film/templates/depth-shot/assets/demo_water.png",
+      "destination": "rigtools/still_to_film/templates/depth-shot/assets/demo_water.png",
+      "remote_url": "https://raw.githubusercontent.com/AustinZ21/cinematic-skills/main/skills/still-to-film/templates/depth-shot/assets/demo_water.png"
+    },
+    {
+      "source": "scripts/still_to_film/templates/depth-shot/assets/depthshot.js",
+      "destination": "rigtools/still_to_film/templates/depth-shot/assets/depthshot.js",
+      "remote_url": "https://raw.githubusercontent.com/AustinZ21/cinematic-skills/main/skills/still-to-film/templates/depth-shot/assets/depthshot.js"
+    },
+    {
+      "source": "scripts/still_to_film/templates/depth-shot/hyperframes.json",
+      "destination": "rigtools/still_to_film/templates/depth-shot/hyperframes.json",
+      "remote_url": "https://raw.githubusercontent.com/AustinZ21/cinematic-skills/main/skills/still-to-film/templates/depth-shot/hyperframes.json"
+    },
+    {
+      "source": "scripts/still_to_film/templates/depth-shot/index.html",
+      "destination": "rigtools/still_to_film/templates/depth-shot/index.html",
+      "remote_url": "https://raw.githubusercontent.com/AustinZ21/cinematic-skills/main/skills/still-to-film/templates/depth-shot/index.html"
+    },
+    {
+      "source": "scripts/still_to_film/templates/depth-shot/package.json",
+      "destination": "rigtools/still_to_film/templates/depth-shot/package.json",
+      "remote_url": "https://raw.githubusercontent.com/AustinZ21/cinematic-skills/main/skills/still-to-film/templates/depth-shot/package.json"
+    }
+  ],
+  "system_requirements": [
+    "ffmpeg"
+  ],
+  "tool_install": {
+    "binary": "python -c \"import numpy,scipy,PIL,cv2\"",
+    "probe": "python -c \"import numpy,scipy,PIL,cv2\"",
+    "manager": "pip",
+    "spec": "numpy scipy pillow opencv-python",
+    "note": "ffmpeg on PATH"
+  }
+}

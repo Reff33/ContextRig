@@ -55,7 +55,22 @@ Global AI skill folders dump every tool into every repository, bloating context 
 ## Curated Skills Library
 
 <details open>
-<summary><b>17 catalog skills</b> — scripts, instructions, dependencies & auto-gitignore</summary>
+<summary><b>56 catalog skills</b> — scripts, instructions, dependencies & auto-gitignore</summary>
+
+**Video &amp; film (20)** — three.js scene craft, reference-video reverse-engineering, shot planning, stills-to-motion:
+
+| Skill ID | Name | Slash Command | Source | Purpose |
+|---|---|---|---|---|
+| `threejs-*` ×13 | **three.js set** | `/threejs-<topic>` | CloudAI-X/threejs-skills | animation, geometry, lighting, materials, shaders, postprocessing, loaders, textures, performance, interaction, asset pipeline, fundamentals, react-three-fiber |
+| `watch` | **Watch a video** | `/watch` | bradautomates/claude-video | Download a video, extract auto-scaled frames, surface the transcript |
+| `rea_video` | **Reverse-engineer a video** | `/rea-video` | JuneYaooo/rea-video | Per-shot breakdown: real footage vs AI vs 3D, overlays, audio, and a remake plan |
+| `shot_director` | **Shot Director** | `/shot-director` | AustinZ21/cinematic-skills | Shot lists, camera moves, time-and-space decisions |
+| `still_to_film` | **Still to Film** | `/still-to-film` | AustinZ21/cinematic-skills | Turn a still into motion — depth renders, plates, finishing |
+| `earshot` | **Earshot** | `/earshot` | Leonxlnx/earshot | Sound design for picture — score and SFX fitted to the cut, loudness checked |
+| `real_sound` | **Real Sound** | `/real-sound` | Leonxlnx/earshot | Field-recorded sound for a scene instead of library cues |
+| `openverse_sfx` | **Openverse SFX** | `/openverse-sfx` | Varnan-Tech/opendirectory | Licensed, beat-matched soundtrack from Openverse with ffmpeg-verified loudness and auto credits |
+
+**Core (17)** — the skills below ship with ContextRig:
 
 | Skill ID | Name | Slash Command | Injected Assets | Purpose |
 |---|---|---|---|---|
@@ -74,6 +89,8 @@ Global AI skill folders dump every tool into every repository, bloating context 
 | `mp_code_review` | **Two-Axis Code Review** | `/mp-code-review` | `rigtools/mp_code_review/` | Reviews the diff since a fixed point on two axes — repo standards (+ Fowler smell baseline) and spec fidelity |
 | `retro` | **Session Retro** | `/retro` | `rigtools/retro/` | Suggests environment improvements after a session — navigation, checks, standards, steering files — most severe first |
 | `figcraft_script` | **FigCraft Script-First** | `/figcraft-script` | `rigtools/figcraft_script/` | Plan a FigCraft screen as a JSON command script, run it headless in one undoable batch, then verify with info + PNG |
+| `i_have_adhd` | **I Have ADHD** | `/i-have-adhd` | *(System rules & command)* | ADHD-friendly output: next action first, numbered steps, one concrete next step, no preamble |
+| `no_ai_slop` | **No AI Slop** | `/no-ai-slop` | *(System rules & command)* | Removes 20+ AI-slop writing patterns while preserving the author's voice |
 
 </details>
 

@@ -30,6 +30,7 @@ import {
   getSkillSchema
 } from '../core/skillSettings.js';
 import { previewPurge, purgeWorkspace } from '../core/purgeEngine.js';
+import { planTools, saveToolPath } from '../core/toolRequirements.js';
 import { loadBundles, saveBundles } from '../core/bundleStore.js';
 import { snapshotProject, listSnapshots, restoreSnapshot } from '../core/snapshots.js';
 
@@ -842,7 +843,31 @@ export function startWebServer({ port = DEFAULT_PORT, host = 'localhost', onShut
     if (url.pathname === '/api/plan-inject' && req.method === 'POST') {
       try {
         const body = await readBody();
-        sendJson(200, await planInjection(body));
+        const plan = await planInjection(body);
+        // A skill whose CLI is absent cannot run; surface that before files are
+        // written instead of letting the agent fail mid-task.
+        plan.tools = await planTools(body.skillIds || []);
+        sendJson(200, plan);
+      } catch (err) {
+        sendJson(400, { ok: false, message: err.message });
+      }
+      return;
+    }
+
+    if (url.pathname === '/api/tools' && req.method === 'POST') {
+      try {
+        const body = await readBody();
+        sendJson(200, { ok: true, tools: await planTools(body.skillIds || []) });
+      } catch (err) {
+        sendJson(400, { ok: false, message: err.message });
+      }
+      return;
+    }
+
+    if (url.pathname === '/api/tools/path' && req.method === 'POST') {
+      try {
+        const body = await readBody();
+        sendJson(200, { ok: true, ...(await saveToolPath(body)) });
       } catch (err) {
         sendJson(400, { ok: false, message: err.message });
       }

@@ -1,0 +1,44 @@
+{
+  "id": "threejs_react_three_fiber",
+  "name": "threejs-react-three-fiber",
+  "description": "Building three.js scenes from React with React Three Fiber and drei: renderer setup, the scene graph as JSX, frame-loop, state and loading hooks, pointer events, and adaptive performance, on WebGL or with WebGPU and TSL. Use when writing React components that render three.js.",
+  "category": "video",
+  "token_saver": true,
+  "origin": "upstream",
+  "author": "CloudAI-X",
+  "repo": "CloudAI-X/threejs-skills",
+  "url": "https://github.com/CloudAI-X/threejs-skills",
+  "license": "MIT",
+  "upstream_skill": "skills/threejs-react-three-fiber/SKILL.md",
+  "upstream_skill_url": "https://raw.githubusercontent.com/CloudAI-X/threejs-skills/main/skills/threejs-react-three-fiber/SKILL.md",
+  "refresh_instructions": true,
+  "upstream_base": "https://raw.githubusercontent.com/CloudAI-X/threejs-skills/main/skills/threejs-react-three-fiber/",
+  "upstream_sha": "488fcf253be7efb7cc9c6ee26680b1cf1f617dbcf87611b3d7e6f322372e2e32",
+  "upstream_files": [
+    {
+      "source": "scripts/threejs_react_three_fiber/SKILL.md",
+      "rel": "SKILL.md",
+      "url": "https://raw.githubusercontent.com/CloudAI-X/threejs-skills/main/skills/threejs-react-three-fiber/SKILL.md"
+    }
+  ],
+  "ai_instructions": "# Three.js React Three Fiber\n\nTargets three.js r186. Examples use WebGLRenderer; the WebGPU and TSL section uses WebGPURenderer.\n\n**Quick Start**\n\nTargets `@react-three/fiber` 9.8 with React 19 and `@react-three/drei` 10.7. The Canvas creates and owns a WebGLRenderer, a scene and a camera; three.js objects become JSX elements. The Canvas fills its parent element, so give the parent a height. The component fragments below render inside a Canvas like this one; lit materials assume its lights.\n\n```jsx\nimport { useRef } from \"react\";\nimport { Canvas, useFrame } from \"@react-three/fiber\";\nimport { OrbitControls } from \"@react-three/drei\";\n\nfunction Box() {\n  const ref = useRef();\n  useFrame((_, delta) => {\n    ref.current.rotation.y += delta;\n  });\n  return (\n    <mesh ref={ref} position={[0, 0.5, 0]} castShadow>\n      <boxGeometry args={[1, 1, 1]} />\n      <meshStandardMaterial color=\"#d9915b\" />\n    </mesh>\n  );\n}\n\nexport default function App() {\n  return (\n    <Canvas shadows=\"percentage\" camera={{ position: [3, 2, 4], fov: 50 }}>\n      <color attach=\"background\" args={[\"#111827\"]} />\n      <ambientLight intensity={0.4} />\n      <directionalLight position={[3, 4, 2]} intensity={2} castShadow />\n      <Box />\n      <mesh rotation-x={-Math.PI / 2} receiveShadow>\n        <planeGeometry args={[10, 10]} />\n        <meshStandardMaterial color=\"#20293a\" />\n      </mesh>\n      <OrbitControls makeDefault />\n    </Canvas>\n  );\n}\n```\n\n**Canvas Props**\n\n```jsx\nexport function App() {\n  return (\n    <Canvas\n      shadows=\"variance\"\n      dpr={[1, 2]}\n      frameloop=\"demand\"\n      flat\n      camera={{ position: [0, 2, 6], fov: 45 }}\n      gl={{ powerPreference: \"high-performance\" }}\n      onCreated={(state) => state.gl.setClearColor(\"#111827\")}\n    >\n      {/* scene contents */}\n    </Canvas>\n  );\n}\n```\n\n- `camera`: props for the default camera, or a camera instance. Without it you get a `PerspectiveCamera` with fov 75, near 0.1, far 1000, at z 5 looking at the origin; fiber updates aspect (or left/right/top/bottom with `orthographic`) and the projection matrix on every resize. `camera={{ manual: true }}` puts projection entirely in your hands.\n- `dpr`: a number, or `[min, max]` clamped against `window.devicePixelRatio`; the range follows display changes.\n- `shadows`: `true` enables shadow maps, a string (`'basic'`, `'percentage'`, `'variance'`) picks the filter type, an object merges into the renderer's `shadowMap` properties. `true`, `'soft'` and the default `false` all set PCFSoftShadowMap, which three swaps for PCFShadowMap with a console warning (WebGLRenderer when shadows render, WebGPURenderer on every Canvas); `'percentage'` is the same soft filter without the warning.\n- `flat` sets NoToneMapping; without it fiber applies ACESFilmicToneMapping — unlike plain three.js, tone mapping is on by default. `linear` switches the output to LinearSRGBColorSpace; the default is sRGB. `legacy` disables three's ColorManagement.\n- `gl`: props for the default `new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: \"high-performance\" })`, a renderer instance, or a factory function (the WebGPU path below).\n- `frameloop`: `'always'` renders every fra\n\n(Full guide: rigtools/threejs_react_three_fiber/SKILL.md)",
+  "claude_command": {
+    "name": "threejs-react-three-fiber",
+    "content": "# /threejs-react-three-fiber\n\n# Three.js React Three Fiber\n\nTargets three.js r186. Examples use WebGLRenderer; the WebGPU and TSL section uses WebGPURenderer.\n\n**Quick Start**\n\nTargets `@react-three/fiber` 9.8 with React 19 and `@react-three/drei` 10.7. The Canvas creates and owns a WebGLRenderer, a scene and a camera; three.js objects become JSX elements. The Canvas fills its parent element, so give the parent a height. The component fragments below render inside a Canvas like this one; lit materials assume its lights.\n\n```jsx\nimport { useRef } from \"react\";\nimport { Canvas, useFrame } from \"@react-three/fiber\";\nimport { OrbitControls } from \"@react-three/drei\";\n\nfunction Box() {\n  const ref = useRef();\n  useFrame((_, delta) => {\n    ref.current.rotation.y += delta;\n  });\n  return (\n    <mesh ref={ref} position={[0, 0.5, 0]} castShadow>\n      <boxGeometry args={[1, 1, 1]} />\n      <meshStandardMaterial color=\"#d9915b\" />\n    </mesh>\n  );\n}\n\nexport default function App() {\n  return (\n    <Canvas shadows=\"percentage\" camera={{ position: [3, 2, 4], fov: 50 }}>\n      <color attach=\"background\" args={[\"#111827\"]} />\n      <ambientLight intensity={0.4} />\n      <directionalLight position={[3, 4, 2]} intensity={2} castShadow />\n      <Box />\n      <mesh rotation-x={-Math.PI / 2} receiveShadow>\n        <planeGeometry args={[10, 10]} />\n        <meshStandardMaterial color=\"#20293a\" />\n      </mesh>\n      <OrbitControls makeDefault />\n    </Canvas>\n  );\n}\n```\n\n**Canvas Props**\n\n```jsx\nexport function App() {\n  return (\n    <Canvas\n      shadows=\"variance\"\n      dpr={[1, 2]}\n      frameloop=\"demand\"\n      flat\n      camera={{ position: [0, 2, 6], fov: 45 }}\n      gl={{ powerPreference: \"high-performance\" }}\n      onCreated={(state) => state.gl.setClearColor(\"#111827\")}\n    >\n      {/* scene contents */}\n    </Canvas>\n  );\n}\n```\n\n- `camera`: props for the default camera, or a camera instance. Without it you get a `PerspectiveCamera` with fov 75, near 0.1, far 1000, at z 5 looking at the origin; fiber updates aspect (or left/right/top/bottom with `orthographic`) and the projection matrix on every resize. `camera={{ manual: true }}` puts projection entirely in your hands.\n- `dpr`: a number, or `[min, max]` clamped against `window.devicePixelRatio`; the range follows display changes.\n- `shadows`: `true` enables shadow maps, a string (`'basic'`, `'percentage'`, `'variance'`) picks the filter type, an object merges into the renderer's `shadowMap` properties. `true`, `'soft'` and the default `false` all set PCFSoftShadowMap, which three swaps for PCFShadowMap with a console warning (WebGLRenderer when shadows render, WebGPURenderer on every Canvas); `'percentage'` is the same soft filter without the warning.\n- `flat` sets NoToneMapping; without it fiber applies ACESFilmicToneMapping — unlike plain three.js, tone mapping is on by default. `linear` switches the output to LinearSRGBColorSpace; the default is sRGB. `legacy` disables three's ColorManagement.\n- `gl`: props for the default `new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: \"high-performance\" })`, a renderer instance, or a factory function (the WebGPU path below).\n- `frameloop`: `'always'` renders every fra\n\n(Full guide: rigtools/threejs_react_three_fiber/SKILL.md)"
+  },
+  "dependencies": {
+    "npm": [],
+    "pip": []
+  },
+  "mcp_servers": [],
+  "gitignore": [
+    "rigtools/"
+  ],
+  "files_to_copy": [
+    {
+      "source": "scripts/threejs_react_three_fiber/SKILL.md",
+      "destination": "rigtools/threejs_react_three_fiber/SKILL.md",
+      "remote_url": "https://raw.githubusercontent.com/CloudAI-X/threejs-skills/main/skills/threejs-react-three-fiber/SKILL.md"
+    }
+  ]
+}

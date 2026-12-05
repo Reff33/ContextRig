@@ -1,0 +1,44 @@
+{
+  "id": "threejs_textures",
+  "name": "threejs-textures",
+  "description": "Three.js textures: image loading, color spaces, UV channels and transforms, texture types from canvas to HDR and KTX2, render targets, texture memory. Use when working with images on materials, UV coordinates, cubemaps, render targets or texture optimization; on WebGL or with WebGPU and TSL.",
+  "category": "video",
+  "token_saver": true,
+  "origin": "upstream",
+  "author": "CloudAI-X",
+  "repo": "CloudAI-X/threejs-skills",
+  "url": "https://github.com/CloudAI-X/threejs-skills",
+  "license": "MIT",
+  "upstream_skill": "skills/threejs-textures/SKILL.md",
+  "upstream_skill_url": "https://raw.githubusercontent.com/CloudAI-X/threejs-skills/main/skills/threejs-textures/SKILL.md",
+  "refresh_instructions": true,
+  "upstream_base": "https://raw.githubusercontent.com/CloudAI-X/threejs-skills/main/skills/threejs-textures/",
+  "upstream_sha": "928b64801e0ee4331040c5e4b6826327cb5f0e90b767378b642e1a7bcf8f637b",
+  "upstream_files": [
+    {
+      "source": "scripts/threejs_textures/SKILL.md",
+      "rel": "SKILL.md",
+      "url": "https://raw.githubusercontent.com/CloudAI-X/threejs-skills/main/skills/threejs-textures/SKILL.md"
+    }
+  ],
+  "ai_instructions": "# Three.js Textures\n\nTargets three.js r186. Examples use WebGLRenderer; the WebGPU and TSL section uses WebGPURenderer.\n\n**Quick Start**\n\n```javascript\nimport * as THREE from \"three\";\n\nconst renderer = new THREE.WebGLRenderer({ antialias: true });\nrenderer.setPixelRatio(window.devicePixelRatio);\nrenderer.setSize(window.innerWidth, window.innerHeight);\ndocument.body.appendChild(renderer.domElement);\n\nconst scene = new THREE.Scene();\nconst camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);\ncamera.position.set(0, 0, 2);\n\n// Color images must be tagged sRGB or they render too bright and washed out\nconst texture = new THREE.TextureLoader().load(\"diffuse.jpg\");\ntexture.colorSpace = THREE.SRGBColorSpace;\n\nconst mesh = new THREE.Mesh(\n  new THREE.PlaneGeometry(2, 2),\n  new THREE.MeshBasicMaterial({ map: texture }),\n);\nscene.add(mesh);\n\nrenderer.setAnimationLoop(animate);\n\nfunction animate() {\n  mesh.rotation.z += 0.01;\n  renderer.render(scene, camera);\n}\n```\n\n**Loading**\n\n```javascript\n// load() returns the texture at once; its image arrives asynchronously\nconst texture = new THREE.TextureLoader().load(\"diffuse.jpg\");\ntexture.colorSpace = THREE.SRGBColorSpace;\nmesh.material.map = texture; // before the first render; afterwards also set mesh.material.needsUpdate = true\n\n// When the next step needs the loaded image, await it\nconst colorMap = await new THREE.TextureLoader().loadAsync(\"diffuse.jpg\");\ncolorMap.colorSpace = THREE.SRGBColorSpace;\n```\n\nTextureLoader's `onProgress` parameter is unsupported and never fires; a `LoadingManager` reports progress as each file finishes:\n\n```javascript\nconst manager = new THREE.LoadingManager();\nmanager.onProgress = (url, loaded, total) => console.log(`${loaded}/${total}: ${url}`);\nconst loader = new THREE.TextureLoader(manager);\n```\n\n**Color Space**\n\nColor management is on by default and every texture starts at `NoColorSpace`:\n\n- LDR color images get `SRGBColorSpace`: `map`, `emissiveMap`, `specularMap`, sheen color and specular color maps, LDR matcaps, and canvas or video used as color.\n- Scalar data keeps `NoColorSpace`: normal, bump, displacement, roughness, metalness, ambient-occlusion and alpha maps.\n- HDR environments are `LinearSRGBColorSpace`; the HDR loaders set that themselves. GLTFLoader sets the color spaces of the textures it loads.\n\n```javascript\nconst colorMap = new THREE.TextureLoader().load(\"color.jpg\");\ncolorMap.colorSpace = THREE.SRGBColorSpace; // authored color image\n\nconst normalMap = new THREE.TextureLoader().load(\"normal.jpg\");\n// normalMap stays at NoColorSpace: it is data, not color\n```\n\n**Transform: Wrap, Repeat, Offset, Rotation**\n\n```javascript\nconst texture = new THREE.TextureLoader().load(\"diffuse.jpg\");\n\n// Tiling requires repeat wrapping; the default clamps edge pixels\ntexture.wrapS = THREE.RepeatWrapping;\ntexture.wrapT = THREE.RepeatWrapping;\ntexture.repeat.set(4, 4); // tile 4x4\n\ntexture.offset.set(0.5, 0.5); // shift in UV units\ntexture.center.set(0.5, 0.5); // pivot for rotation\ntexture.rotation = Math.PI / 4; // radians\n```\n\n`MirroredRepeatWrapping` tiles with a mirror flip on each repeat.\n\n**Filtering, Mipmaps, Anisotropy**\n\n```javascript\nco\n\n(Full guide: rigtools/threejs_textures/SKILL.md)",
+  "claude_command": {
+    "name": "threejs-textures",
+    "content": "# /threejs-textures\n\n# Three.js Textures\n\nTargets three.js r186. Examples use WebGLRenderer; the WebGPU and TSL section uses WebGPURenderer.\n\n**Quick Start**\n\n```javascript\nimport * as THREE from \"three\";\n\nconst renderer = new THREE.WebGLRenderer({ antialias: true });\nrenderer.setPixelRatio(window.devicePixelRatio);\nrenderer.setSize(window.innerWidth, window.innerHeight);\ndocument.body.appendChild(renderer.domElement);\n\nconst scene = new THREE.Scene();\nconst camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);\ncamera.position.set(0, 0, 2);\n\n// Color images must be tagged sRGB or they render too bright and washed out\nconst texture = new THREE.TextureLoader().load(\"diffuse.jpg\");\ntexture.colorSpace = THREE.SRGBColorSpace;\n\nconst mesh = new THREE.Mesh(\n  new THREE.PlaneGeometry(2, 2),\n  new THREE.MeshBasicMaterial({ map: texture }),\n);\nscene.add(mesh);\n\nrenderer.setAnimationLoop(animate);\n\nfunction animate() {\n  mesh.rotation.z += 0.01;\n  renderer.render(scene, camera);\n}\n```\n\n**Loading**\n\n```javascript\n// load() returns the texture at once; its image arrives asynchronously\nconst texture = new THREE.TextureLoader().load(\"diffuse.jpg\");\ntexture.colorSpace = THREE.SRGBColorSpace;\nmesh.material.map = texture; // before the first render; afterwards also set mesh.material.needsUpdate = true\n\n// When the next step needs the loaded image, await it\nconst colorMap = await new THREE.TextureLoader().loadAsync(\"diffuse.jpg\");\ncolorMap.colorSpace = THREE.SRGBColorSpace;\n```\n\nTextureLoader's `onProgress` parameter is unsupported and never fires; a `LoadingManager` reports progress as each file finishes:\n\n```javascript\nconst manager = new THREE.LoadingManager();\nmanager.onProgress = (url, loaded, total) => console.log(`${loaded}/${total}: ${url}`);\nconst loader = new THREE.TextureLoader(manager);\n```\n\n**Color Space**\n\nColor management is on by default and every texture starts at `NoColorSpace`:\n\n- LDR color images get `SRGBColorSpace`: `map`, `emissiveMap`, `specularMap`, sheen color and specular color maps, LDR matcaps, and canvas or video used as color.\n- Scalar data keeps `NoColorSpace`: normal, bump, displacement, roughness, metalness, ambient-occlusion and alpha maps.\n- HDR environments are `LinearSRGBColorSpace`; the HDR loaders set that themselves. GLTFLoader sets the color spaces of the textures it loads.\n\n```javascript\nconst colorMap = new THREE.TextureLoader().load(\"color.jpg\");\ncolorMap.colorSpace = THREE.SRGBColorSpace; // authored color image\n\nconst normalMap = new THREE.TextureLoader().load(\"normal.jpg\");\n// normalMap stays at NoColorSpace: it is data, not color\n```\n\n**Transform: Wrap, Repeat, Offset, Rotation**\n\n```javascript\nconst texture = new THREE.TextureLoader().load(\"diffuse.jpg\");\n\n// Tiling requires repeat wrapping; the default clamps edge pixels\ntexture.wrapS = THREE.RepeatWrapping;\ntexture.wrapT = THREE.RepeatWrapping;\ntexture.repeat.set(4, 4); // tile 4x4\n\ntexture.offset.set(0.5, 0.5); // shift in UV units\ntexture.center.set(0.5, 0.5); // pivot for rotation\ntexture.rotation = Math.PI / 4; // radians\n```\n\n`MirroredRepeatWrapping` tiles with a mirror flip on each repeat.\n\n**Filtering, Mipmaps, Anisotropy**\n\n```javascript\nco\n\n(Full guide: rigtools/threejs_textures/SKILL.md)"
+  },
+  "dependencies": {
+    "npm": [],
+    "pip": []
+  },
+  "mcp_servers": [],
+  "gitignore": [
+    "rigtools/"
+  ],
+  "files_to_copy": [
+    {
+      "source": "scripts/threejs_textures/SKILL.md",
+      "destination": "rigtools/threejs_textures/SKILL.md",
+      "remote_url": "https://raw.githubusercontent.com/CloudAI-X/threejs-skills/main/skills/threejs-textures/SKILL.md"
+    }
+  ]
+}

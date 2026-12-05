@@ -1,0 +1,44 @@
+{
+  "id": "threejs_postprocessing",
+  "name": "threejs-postprocessing",
+  "description": "Three.js post-processing: composer pass chains, built-in renderer effects, and the WebGPU/TSL node pipeline — bloom, depth of field, ambient occlusion, custom screen effects. Use when adding visual effects, color grading, blur, glow, or screen-space shaders, on WebGL or with WebGPU and TSL.",
+  "category": "video",
+  "token_saver": true,
+  "origin": "upstream",
+  "author": "CloudAI-X",
+  "repo": "CloudAI-X/threejs-skills",
+  "url": "https://github.com/CloudAI-X/threejs-skills",
+  "license": "MIT",
+  "upstream_skill": "skills/threejs-postprocessing/SKILL.md",
+  "upstream_skill_url": "https://raw.githubusercontent.com/CloudAI-X/threejs-skills/main/skills/threejs-postprocessing/SKILL.md",
+  "refresh_instructions": true,
+  "upstream_base": "https://raw.githubusercontent.com/CloudAI-X/threejs-skills/main/skills/threejs-postprocessing/",
+  "upstream_sha": "0ca6ee42689b3bacab46190a69d4486c66a1f8a39afb34533e3278a85399a7df",
+  "upstream_files": [
+    {
+      "source": "scripts/threejs_postprocessing/SKILL.md",
+      "rel": "SKILL.md",
+      "url": "https://raw.githubusercontent.com/CloudAI-X/threejs-skills/main/skills/threejs-postprocessing/SKILL.md"
+    }
+  ],
+  "ai_instructions": "# Three.js Post-Processing\n\nTargets three.js r186. Examples use WebGLRenderer; the WebGPU and TSL section uses WebGPURenderer.\n\n**Quick Start**\n\n```javascript\nimport * as THREE from \"three\";\nimport { EffectComposer } from \"three/addons/postprocessing/EffectComposer.js\";\nimport { RenderPass } from \"three/addons/postprocessing/RenderPass.js\";\nimport { UnrealBloomPass } from \"three/addons/postprocessing/UnrealBloomPass.js\";\nimport { OutputPass } from \"three/addons/postprocessing/OutputPass.js\";\n\nconst renderer = new THREE.WebGLRenderer({ antialias: true });\nrenderer.setPixelRatio(window.devicePixelRatio);\nrenderer.setSize(window.innerWidth, window.innerHeight);\ndocument.body.appendChild(renderer.domElement);\n\nconst scene = new THREE.Scene();\nconst camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);\ncamera.position.set(0, 0, 5);\n\n// A bright emissive sphere gives bloom something to pick up\nconst mesh = new THREE.Mesh(\n  new THREE.SphereGeometry(1, 32, 16),\n  new THREE.MeshStandardMaterial({ color: 0x222222, emissive: 0xffffff, emissiveIntensity: 2 }),\n);\nscene.add(mesh);\n\n// The composer replaces renderer.render(). Render the scene, then effects,\n// then OutputPass last: it applies renderer.toneMapping and outputColorSpace once.\nconst composer = new EffectComposer(renderer);\ncomposer.addPass(new RenderPass(scene, camera));\nconst bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 1.5, 0.4, 0.85);\n// bloomPass.strength, .radius and .threshold are live properties; threshold is the luminance above which things glow\ncomposer.addPass(bloomPass);\ncomposer.addPass(new OutputPass());\n\nfunction animate() {\n  composer.render(); // not renderer.render()\n}\n\nrenderer.setAnimationLoop(animate);\n```\n\n**Pass Order**\n\nThe composer's buffers hold linear colors; tone mapping and the sRGB conversion happen once, in `OutputPass`, using the renderer's settings. Build chains in this order: `RenderPass` → linear-space effects (bloom, depth of field, SSAO, outline, ...) → `SMAAPass`, after the effects whose edges it should smooth → `OutputPass` → `FXAAPass` (`three/addons/postprocessing/FXAAPass.js`) only when FXAA is used, because FXAA needs sRGB input. Without FXAA, `OutputPass` is the last pass.\n\n`SSAOPass` darkens the image produced by the previous pass, so a `RenderPass` must come before it. `RenderPixelatedPass` renders the scene itself and replaces `RenderPass`. `pass.enabled = false` skips a pass without rebuilding the chain.\n\n```javascript\nimport * as THREE from \"three\";\nimport { EffectComposer } from \"three/addons/postprocessing/EffectComposer.js\";\nimport { RenderPass } from \"three/addons/postprocessing/RenderPass.js\";\nimport { UnrealBloomPass } from \"three/addons/postprocessing/UnrealBloomPass.js\";\nimport { SMAAPass } from \"three/addons/postprocessing/SMAAPass.js\";\nimport { OutputPass } from \"three/addons/postprocessing/OutputPass.js\";\n\nconst composer = new EffectComposer(renderer);\ncomposer.addPass(new RenderPass(scene, camera));\ncomposer.addPass(new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 1.5, 0.4, 0.85));\ncomposer.addPass(new SMAAPass()); // no argu\n\n(Full guide: rigtools/threejs_postprocessing/SKILL.md)",
+  "claude_command": {
+    "name": "threejs-postprocessing",
+    "content": "# /threejs-postprocessing\n\n# Three.js Post-Processing\n\nTargets three.js r186. Examples use WebGLRenderer; the WebGPU and TSL section uses WebGPURenderer.\n\n**Quick Start**\n\n```javascript\nimport * as THREE from \"three\";\nimport { EffectComposer } from \"three/addons/postprocessing/EffectComposer.js\";\nimport { RenderPass } from \"three/addons/postprocessing/RenderPass.js\";\nimport { UnrealBloomPass } from \"three/addons/postprocessing/UnrealBloomPass.js\";\nimport { OutputPass } from \"three/addons/postprocessing/OutputPass.js\";\n\nconst renderer = new THREE.WebGLRenderer({ antialias: true });\nrenderer.setPixelRatio(window.devicePixelRatio);\nrenderer.setSize(window.innerWidth, window.innerHeight);\ndocument.body.appendChild(renderer.domElement);\n\nconst scene = new THREE.Scene();\nconst camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);\ncamera.position.set(0, 0, 5);\n\n// A bright emissive sphere gives bloom something to pick up\nconst mesh = new THREE.Mesh(\n  new THREE.SphereGeometry(1, 32, 16),\n  new THREE.MeshStandardMaterial({ color: 0x222222, emissive: 0xffffff, emissiveIntensity: 2 }),\n);\nscene.add(mesh);\n\n// The composer replaces renderer.render(). Render the scene, then effects,\n// then OutputPass last: it applies renderer.toneMapping and outputColorSpace once.\nconst composer = new EffectComposer(renderer);\ncomposer.addPass(new RenderPass(scene, camera));\nconst bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 1.5, 0.4, 0.85);\n// bloomPass.strength, .radius and .threshold are live properties; threshold is the luminance above which things glow\ncomposer.addPass(bloomPass);\ncomposer.addPass(new OutputPass());\n\nfunction animate() {\n  composer.render(); // not renderer.render()\n}\n\nrenderer.setAnimationLoop(animate);\n```\n\n**Pass Order**\n\nThe composer's buffers hold linear colors; tone mapping and the sRGB conversion happen once, in `OutputPass`, using the renderer's settings. Build chains in this order: `RenderPass` → linear-space effects (bloom, depth of field, SSAO, outline, ...) → `SMAAPass`, after the effects whose edges it should smooth → `OutputPass` → `FXAAPass` (`three/addons/postprocessing/FXAAPass.js`) only when FXAA is used, because FXAA needs sRGB input. Without FXAA, `OutputPass` is the last pass.\n\n`SSAOPass` darkens the image produced by the previous pass, so a `RenderPass` must come before it. `RenderPixelatedPass` renders the scene itself and replaces `RenderPass`. `pass.enabled = false` skips a pass without rebuilding the chain.\n\n```javascript\nimport * as THREE from \"three\";\nimport { EffectComposer } from \"three/addons/postprocessing/EffectComposer.js\";\nimport { RenderPass } from \"three/addons/postprocessing/RenderPass.js\";\nimport { UnrealBloomPass } from \"three/addons/postprocessing/UnrealBloomPass.js\";\nimport { SMAAPass } from \"three/addons/postprocessing/SMAAPass.js\";\nimport { OutputPass } from \"three/addons/postprocessing/OutputPass.js\";\n\nconst composer = new EffectComposer(renderer);\ncomposer.addPass(new RenderPass(scene, camera));\ncomposer.addPass(new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 1.5, 0.4, 0.85));\ncomposer.addPass(new SMAAPass()); // no argu\n\n(Full guide: rigtools/threejs_postprocessing/SKILL.md)"
+  },
+  "dependencies": {
+    "npm": [],
+    "pip": []
+  },
+  "mcp_servers": [],
+  "gitignore": [
+    "rigtools/"
+  ],
+  "files_to_copy": [
+    {
+      "source": "scripts/threejs_postprocessing/SKILL.md",
+      "destination": "rigtools/threejs_postprocessing/SKILL.md",
+      "remote_url": "https://raw.githubusercontent.com/CloudAI-X/threejs-skills/main/skills/threejs-postprocessing/SKILL.md"
+    }
+  ]
+}

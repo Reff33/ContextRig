@@ -1,0 +1,136 @@
+{
+  "id": "openverse_sfx",
+  "name": "openverse-sfx",
+  "description": "Add a licensed soundtrack to any video for $0 with beat-matched music, Openverse sound effects, -16 LUFS mastering, and FFmpeg verification. Searches 5.2M free CC0/CC-BY/public-domain audio files (no API key), aligns cuts to the kick-drum beat grid with librosa, peak-normalizes SFX one-shots, verifies the exported MP4 with ebur128 and cue frame grabs, and auto-writes credits.txt. Trigger when the user says \"add sound to this video\", \"add music to my video\", \"add sound effects\", \"find free SFX\", \"sound design this clip\", \"my video needs audio\", or \"add audio to my ad\".",
+  "category": "video",
+  "token_saver": true,
+  "origin": "upstream",
+  "author": "Varnan-Tech",
+  "repo": "Varnan-Tech/opendirectory",
+  "url": "https://github.com/Varnan-Tech/opendirectory",
+  "license": "MIT",
+  "upstream_skill": "skills/openverse-sfx/SKILL.md",
+  "upstream_skill_url": "https://raw.githubusercontent.com/Varnan-Tech/opendirectory/main/skills/openverse-sfx/SKILL.md",
+  "refresh_instructions": true,
+  "upstream_base": "https://raw.githubusercontent.com/Varnan-Tech/opendirectory/main/skills/openverse-sfx/",
+  "upstream_sha": "18dc279c5f8fc3216c59cf2b6877f636c6e52790984c3bd8a41b38fc0ebc5ca9",
+  "upstream_files": [
+    {
+      "source": "scripts/openverse_sfx/SKILL.md",
+      "rel": "SKILL.md",
+      "url": "https://raw.githubusercontent.com/Varnan-Tech/opendirectory/main/skills/openverse-sfx/SKILL.md"
+    },
+    {
+      "source": "scripts/openverse_sfx/README.md",
+      "rel": "README.md",
+      "url": "https://raw.githubusercontent.com/Varnan-Tech/opendirectory/main/skills/openverse-sfx/README.md"
+    },
+    {
+      "source": "scripts/openverse_sfx/package.json",
+      "rel": "package.json",
+      "url": "https://raw.githubusercontent.com/Varnan-Tech/opendirectory/main/skills/openverse-sfx/package.json"
+    },
+    {
+      "source": "scripts/openverse_sfx/references/ffmpeg_recipes.md",
+      "rel": "references/ffmpeg_recipes.md",
+      "url": "https://raw.githubusercontent.com/Varnan-Tech/opendirectory/main/skills/openverse-sfx/references/ffmpeg_recipes.md"
+    },
+    {
+      "source": "scripts/openverse_sfx/scripts/beat_grid.py",
+      "rel": "scripts/beat_grid.py",
+      "url": "https://raw.githubusercontent.com/Varnan-Tech/opendirectory/main/skills/openverse-sfx/scripts/beat_grid.py"
+    },
+    {
+      "source": "scripts/openverse_sfx/scripts/sfx_fetch.py",
+      "rel": "scripts/sfx_fetch.py",
+      "url": "https://raw.githubusercontent.com/Varnan-Tech/opendirectory/main/skills/openverse-sfx/scripts/sfx_fetch.py"
+    },
+    {
+      "source": "scripts/openverse_sfx/scripts/sfx_normalize.py",
+      "rel": "scripts/sfx_normalize.py",
+      "url": "https://raw.githubusercontent.com/Varnan-Tech/opendirectory/main/skills/openverse-sfx/scripts/sfx_normalize.py"
+    },
+    {
+      "source": "scripts/openverse_sfx/scripts/sfx_search.py",
+      "rel": "scripts/sfx_search.py",
+      "url": "https://raw.githubusercontent.com/Varnan-Tech/opendirectory/main/skills/openverse-sfx/scripts/sfx_search.py"
+    },
+    {
+      "source": "scripts/openverse_sfx/scripts/verify_mix.py",
+      "rel": "scripts/verify_mix.py",
+      "url": "https://raw.githubusercontent.com/Varnan-Tech/opendirectory/main/skills/openverse-sfx/scripts/verify_mix.py"
+    }
+  ],
+  "ai_instructions": "# openverse-sfx: Free Licensed Sound Design for Video, Verified by Measurement\n\nYou cannot hear. Every decision in this skill is made by measurement (`librosa`, `ffmpeg ebur128`, waveform plots) and verified on the exported file - never by feel, and **never tell the user it sounds good**. Hand them a short list of timestamps to check with headphones instead.\n\nAll audio comes from Openverse (`https://api.openverse.org`): 5.2M free audio files, no API key, $0. **Never synthesize music or sound effects in code** - no sine-wave beeps, no noise bursts. Use real licensed recordings only.\n\n---\n\n**Critical Rules**\n\n1. **License filter is mandatory.** Only use Openverse results with `license=cc0,by,pdm` and `source=freesound,jamendo`. `scripts/sfx_search.py` enforces this - do not bypass it.\n2. **One search per kind of sound.** Anonymous Openverse use is limited to ~200 searches/day. Search once per sound kind (`\"whoosh\"`, `\"ui pop\"`, `\"upbeat loop\"`) and pick from the shortlist. Do not re-search with rephrased queries.\n3. **`credits.txt` is not optional.** CC BY audio is only legal to use with credit. Every downloaded file's `attribution` field goes into `credits.txt` verbatim. `scripts/sfx_fetch.py` does this automatically. CC0/PDM need nothing, but log them anyway.\n4. **Prerequisites first.** If missing, install before starting: `ffmpeg`, and `pip install librosa matplotlib numpy scipy`.\n5. **Measure the exported MP4, never the pre-export WAV.** AAC compression and mono phone playback change the result; only the shipped file counts.\n\n---\n\n**Workflow**\n\n**Step 1 - Music**\nUse a track the user gave you, or search Openverse for one (`python3 scripts/sfx_search.py --query \"upbeat loop\" --min-ms 15000`). Note the source and license. Download it with `scripts/sfx_fetch.py` into `sfx/` so its attribution lands in `credits.txt`.\n\n**Step 2 - Beat Grid**\nRun `python3 scripts/beat_grid.py sfx/<music_file>`. It plots the sub-120 Hz waveform (where the kick drum lives) against the detected beat grid, detects off-beat lock numerically, and writes `beats.json`. Open `beatgrid.png`: red lines must sit ON the kick spikes. If they don't, shift the whole grid by half a beat interval (the script checks this numerically and shifts automatically when the half-beat alignment scores >5% higher).\n\n**Step 3 - Put Big Moves on the Beat**\nScene cuts, titles appearing, big animations: place them on beats from `beats.json`. If you can change the animation, snap the cut to the nearest beat. If you can't, shift where the music starts so the existing cuts land on beats (`-itsoffset` / `adelay` on the music input).\n\n**Step 4 - One Ready-Made SFX per Cut and Big Move**\nUse the project's existing sound library first if it has one; ask the user if a needed sound is missing. Otherwise, run one `sfx_search.py` call per kind of sound: whoosh for movement, pop for things appearing, click for clicks, typing sounds for typing. Pick the best fit for each shot's action from the shortlist, and download each pick with `sfx_fetch.py`.\n\n**Step 5 - Mix with the Right Hierarchy**\n- Voiceover is the loudest layer; music drops while someone talks (sidechain duck or manual volume automation).\n- Sound ef\n\n(Full guide: rigtools/openverse_sfx/SKILL.md)",
+  "claude_command": {
+    "name": "openverse-sfx",
+    "content": "# /openverse-sfx\n\n# openverse-sfx: Free Licensed Sound Design for Video, Verified by Measurement\n\nYou cannot hear. Every decision in this skill is made by measurement (`librosa`, `ffmpeg ebur128`, waveform plots) and verified on the exported file - never by feel, and **never tell the user it sounds good**. Hand them a short list of timestamps to check with headphones instead.\n\nAll audio comes from Openverse (`https://api.openverse.org`): 5.2M free audio files, no API key, $0. **Never synthesize music or sound effects in code** - no sine-wave beeps, no noise bursts. Use real licensed recordings only.\n\n---\n\n**Critical Rules**\n\n1. **License filter is mandatory.** Only use Openverse results with `license=cc0,by,pdm` and `source=freesound,jamendo`. `scripts/sfx_search.py` enforces this - do not bypass it.\n2. **One search per kind of sound.** Anonymous Openverse use is limited to ~200 searches/day. Search once per sound kind (`\"whoosh\"`, `\"ui pop\"`, `\"upbeat loop\"`) and pick from the shortlist. Do not re-search with rephrased queries.\n3. **`credits.txt` is not optional.** CC BY audio is only legal to use with credit. Every downloaded file's `attribution` field goes into `credits.txt` verbatim. `scripts/sfx_fetch.py` does this automatically. CC0/PDM need nothing, but log them anyway.\n4. **Prerequisites first.** If missing, install before starting: `ffmpeg`, and `pip install librosa matplotlib numpy scipy`.\n5. **Measure the exported MP4, never the pre-export WAV.** AAC compression and mono phone playback change the result; only the shipped file counts.\n\n---\n\n**Workflow**\n\n**Step 1 - Music**\nUse a track the user gave you, or search Openverse for one (`python3 scripts/sfx_search.py --query \"upbeat loop\" --min-ms 15000`). Note the source and license. Download it with `scripts/sfx_fetch.py` into `sfx/` so its attribution lands in `credits.txt`.\n\n**Step 2 - Beat Grid**\nRun `python3 scripts/beat_grid.py sfx/<music_file>`. It plots the sub-120 Hz waveform (where the kick drum lives) against the detected beat grid, detects off-beat lock numerically, and writes `beats.json`. Open `beatgrid.png`: red lines must sit ON the kick spikes. If they don't, shift the whole grid by half a beat interval (the script checks this numerically and shifts automatically when the half-beat alignment scores >5% higher).\n\n**Step 3 - Put Big Moves on the Beat**\nScene cuts, titles appearing, big animations: place them on beats from `beats.json`. If you can change the animation, snap the cut to the nearest beat. If you can't, shift where the music starts so the existing cuts land on beats (`-itsoffset` / `adelay` on the music input).\n\n**Step 4 - One Ready-Made SFX per Cut and Big Move**\nUse the project's existing sound library first if it has one; ask the user if a needed sound is missing. Otherwise, run one `sfx_search.py` call per kind of sound: whoosh for movement, pop for things appearing, click for clicks, typing sounds for typing. Pick the best fit for each shot's action from the shortlist, and download each pick with `sfx_fetch.py`.\n\n**Step 5 - Mix with the Right Hierarchy**\n- Voiceover is the loudest layer; music drops while someone talks (sidechain duck or manual volume automation).\n- Sound ef\n\n(Full guide: rigtools/openverse_sfx/SKILL.md)"
+  },
+  "dependencies": {
+    "npm": [],
+    "pip": []
+  },
+  "mcp_servers": [],
+  "gitignore": [
+    "rigtools/"
+  ],
+  "files_to_copy": [
+    {
+      "source": "scripts/openverse_sfx/SKILL.md",
+      "destination": "rigtools/openverse_sfx/SKILL.md",
+      "remote_url": "https://raw.githubusercontent.com/Varnan-Tech/opendirectory/main/skills/openverse-sfx/SKILL.md"
+    },
+    {
+      "source": "scripts/openverse_sfx/README.md",
+      "destination": "rigtools/openverse_sfx/README.md",
+      "remote_url": "https://raw.githubusercontent.com/Varnan-Tech/opendirectory/main/skills/openverse-sfx/README.md"
+    },
+    {
+      "source": "scripts/openverse_sfx/package.json",
+      "destination": "rigtools/openverse_sfx/package.json",
+      "remote_url": "https://raw.githubusercontent.com/Varnan-Tech/opendirectory/main/skills/openverse-sfx/package.json"
+    },
+    {
+      "source": "scripts/openverse_sfx/references/ffmpeg_recipes.md",
+      "destination": "rigtools/openverse_sfx/references/ffmpeg_recipes.md",
+      "remote_url": "https://raw.githubusercontent.com/Varnan-Tech/opendirectory/main/skills/openverse-sfx/references/ffmpeg_recipes.md"
+    },
+    {
+      "source": "scripts/openverse_sfx/scripts/beat_grid.py",
+      "destination": "rigtools/openverse_sfx/scripts/beat_grid.py",
+      "remote_url": "https://raw.githubusercontent.com/Varnan-Tech/opendirectory/main/skills/openverse-sfx/scripts/beat_grid.py"
+    },
+    {
+      "source": "scripts/openverse_sfx/scripts/sfx_fetch.py",
+      "destination": "rigtools/openverse_sfx/scripts/sfx_fetch.py",
+      "remote_url": "https://raw.githubusercontent.com/Varnan-Tech/opendirectory/main/skills/openverse-sfx/scripts/sfx_fetch.py"
+    },
+    {
+      "source": "scripts/openverse_sfx/scripts/sfx_normalize.py",
+      "destination": "rigtools/openverse_sfx/scripts/sfx_normalize.py",
+      "remote_url": "https://raw.githubusercontent.com/Varnan-Tech/opendirectory/main/skills/openverse-sfx/scripts/sfx_normalize.py"
+    },
+    {
+      "source": "scripts/openverse_sfx/scripts/sfx_search.py",
+      "destination": "rigtools/openverse_sfx/scripts/sfx_search.py",
+      "remote_url": "https://raw.githubusercontent.com/Varnan-Tech/opendirectory/main/skills/openverse-sfx/scripts/sfx_search.py"
+    },
+    {
+      "source": "scripts/openverse_sfx/scripts/verify_mix.py",
+      "destination": "rigtools/openverse_sfx/scripts/verify_mix.py",
+      "remote_url": "https://raw.githubusercontent.com/Varnan-Tech/opendirectory/main/skills/openverse-sfx/scripts/verify_mix.py"
+    }
+  ],
+  "system_requirements": [
+    "ffmpeg",
+    "ffprobe",
+    "python3"
+  ],
+  "tool_install": {
+    "binary": "python -c \"import librosa,matplotlib,numpy,scipy\"",
+    "probe": "python -c \"import librosa,matplotlib,numpy,scipy\"",
+    "manager": "pip",
+    "spec": "librosa matplotlib numpy scipy",
+    "note": "Scripts run with python; ffmpeg on PATH"
+  }
+}

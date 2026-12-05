@@ -1,0 +1,44 @@
+{
+  "id": "threejs_loaders",
+  "name": "threejs-loaders",
+  "description": "Loading three.js assets: glTF with Draco, meshopt and KTX2 compression, other model formats, textures, HDR and EXR environments, progress, caching, cloning and disposal. Use when loading 3D models, textures or environment maps, or managing loading progress, on WebGL or with WebGPU and TSL.",
+  "category": "video",
+  "token_saver": true,
+  "origin": "upstream",
+  "author": "CloudAI-X",
+  "repo": "CloudAI-X/threejs-skills",
+  "url": "https://github.com/CloudAI-X/threejs-skills",
+  "license": "MIT",
+  "upstream_skill": "skills/threejs-loaders/SKILL.md",
+  "upstream_skill_url": "https://raw.githubusercontent.com/CloudAI-X/threejs-skills/main/skills/threejs-loaders/SKILL.md",
+  "refresh_instructions": true,
+  "upstream_base": "https://raw.githubusercontent.com/CloudAI-X/threejs-skills/main/skills/threejs-loaders/",
+  "upstream_sha": "ad0ae5609e273263096111e1e91ecc5965985fd417c071035bf8f02a5aa5b95b",
+  "upstream_files": [
+    {
+      "source": "scripts/threejs_loaders/SKILL.md",
+      "rel": "SKILL.md",
+      "url": "https://raw.githubusercontent.com/CloudAI-X/threejs-skills/main/skills/threejs-loaders/SKILL.md"
+    }
+  ],
+  "ai_instructions": "# Three.js Loaders\n\nTargets three.js r186. Examples use WebGLRenderer; the WebGPU and TSL section uses WebGPURenderer.\n\n**Quick Start**\n\n```javascript\nimport * as THREE from \"three\";\nimport { GLTFLoader } from \"three/addons/loaders/GLTFLoader.js\";\nimport { RoomEnvironment } from \"three/addons/environments/RoomEnvironment.js\";\n\nconst renderer = new THREE.WebGLRenderer({ antialias: true });\nrenderer.setPixelRatio(window.devicePixelRatio);\nrenderer.setSize(window.innerWidth, window.innerHeight);\ndocument.body.appendChild(renderer.domElement);\n\nconst scene = new THREE.Scene();\nscene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture; // glTF PBR materials render black without lights or an environment\n\nconst camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 100);\ncamera.position.set(2, 1.5, 3);\ncamera.lookAt(0, 0, 0);\n\nconst gltf = await new GLTFLoader().loadAsync(\"model.glb\");\nscene.add(gltf.scene);\n\nfunction animate() {\n  renderer.render(scene, camera);\n}\n\nrenderer.setAnimationLoop(animate);\n```\n\n**LoadingManager**\n\nOne manager coordinates several loaders and reports combined progress. `loadAsync` still rejects on failure; `manager.onError` fires as well.\n\n```javascript\nimport { GLTFLoader } from \"three/addons/loaders/GLTFLoader.js\";\n\nconst manager = new THREE.LoadingManager();\n\nmanager.onStart = (url, loaded, total) => {\n  console.log(`Started loading: ${url}`);\n};\n\nmanager.onProgress = (url, loaded, total) => {\n  console.log(`Loading: ${((loaded / total) * 100).toFixed(1)}%`);\n};\n\nmanager.onLoad = () => {\n  console.log(\"All assets loaded\");\n};\n\nmanager.onError = (url) => {\n  console.error(`Error loading: ${url}`);\n};\n\nconst gltfLoader = new GLTFLoader(manager);\nconst textureLoader = new THREE.TextureLoader(manager);\n\n// onLoad fires when every tracked item has finished\nawait Promise.all([\n  gltfLoader.loadAsync(\"model.glb\"),\n  textureLoader.loadAsync(\"texture.jpg\"),\n  textureLoader.loadAsync(\"normal.jpg\"),\n]);\n```\n\n`manager.abort()` cancels in-flight requests for loaders that load through FileLoader (models, HDR, EXR, KTX2). Loaders that load through an HTML image element, such as TextureLoader, ignore it.\n\n```javascript\nimport { GLTFLoader } from \"three/addons/loaders/GLTFLoader.js\";\n\nconst manager = new THREE.LoadingManager();\nconst timeoutId = setTimeout(() => manager.abort(), 30000);\n\ntry {\n  const gltf = await new GLTFLoader(manager).loadAsync(\"model.glb\");\n  scene.add(gltf.scene);\n} catch (error) {\n  console.error(error);\n} finally {\n  clearTimeout(timeoutId);\n}\n```\n\n**Texture Loading**\n\n`TextureLoader.load()` returns the texture immediately and fills it in when the image decodes; assign it right away and the first render picks it up. Adding a map to a material that has already rendered without one needs `material.needsUpdate = true`. `onProgress` is never called for image loading.\n\n```javascript\nnew THREE.TextureLoader().load(\n  \"texture.jpg\",\n  (map) => {\n    map.colorSpace = THREE.SRGBColorSpace; // a color map; scalar maps keep NoColorSpace\n    mesh.material.map = map;\n    mesh.material.needsUpdate = true; // the material rendered without a map before\n  },\n\n(Full guide: rigtools/threejs_loaders/SKILL.md)",
+  "claude_command": {
+    "name": "threejs-loaders",
+    "content": "# /threejs-loaders\n\n# Three.js Loaders\n\nTargets three.js r186. Examples use WebGLRenderer; the WebGPU and TSL section uses WebGPURenderer.\n\n**Quick Start**\n\n```javascript\nimport * as THREE from \"three\";\nimport { GLTFLoader } from \"three/addons/loaders/GLTFLoader.js\";\nimport { RoomEnvironment } from \"three/addons/environments/RoomEnvironment.js\";\n\nconst renderer = new THREE.WebGLRenderer({ antialias: true });\nrenderer.setPixelRatio(window.devicePixelRatio);\nrenderer.setSize(window.innerWidth, window.innerHeight);\ndocument.body.appendChild(renderer.domElement);\n\nconst scene = new THREE.Scene();\nscene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture; // glTF PBR materials render black without lights or an environment\n\nconst camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 100);\ncamera.position.set(2, 1.5, 3);\ncamera.lookAt(0, 0, 0);\n\nconst gltf = await new GLTFLoader().loadAsync(\"model.glb\");\nscene.add(gltf.scene);\n\nfunction animate() {\n  renderer.render(scene, camera);\n}\n\nrenderer.setAnimationLoop(animate);\n```\n\n**LoadingManager**\n\nOne manager coordinates several loaders and reports combined progress. `loadAsync` still rejects on failure; `manager.onError` fires as well.\n\n```javascript\nimport { GLTFLoader } from \"three/addons/loaders/GLTFLoader.js\";\n\nconst manager = new THREE.LoadingManager();\n\nmanager.onStart = (url, loaded, total) => {\n  console.log(`Started loading: ${url}`);\n};\n\nmanager.onProgress = (url, loaded, total) => {\n  console.log(`Loading: ${((loaded / total) * 100).toFixed(1)}%`);\n};\n\nmanager.onLoad = () => {\n  console.log(\"All assets loaded\");\n};\n\nmanager.onError = (url) => {\n  console.error(`Error loading: ${url}`);\n};\n\nconst gltfLoader = new GLTFLoader(manager);\nconst textureLoader = new THREE.TextureLoader(manager);\n\n// onLoad fires when every tracked item has finished\nawait Promise.all([\n  gltfLoader.loadAsync(\"model.glb\"),\n  textureLoader.loadAsync(\"texture.jpg\"),\n  textureLoader.loadAsync(\"normal.jpg\"),\n]);\n```\n\n`manager.abort()` cancels in-flight requests for loaders that load through FileLoader (models, HDR, EXR, KTX2). Loaders that load through an HTML image element, such as TextureLoader, ignore it.\n\n```javascript\nimport { GLTFLoader } from \"three/addons/loaders/GLTFLoader.js\";\n\nconst manager = new THREE.LoadingManager();\nconst timeoutId = setTimeout(() => manager.abort(), 30000);\n\ntry {\n  const gltf = await new GLTFLoader(manager).loadAsync(\"model.glb\");\n  scene.add(gltf.scene);\n} catch (error) {\n  console.error(error);\n} finally {\n  clearTimeout(timeoutId);\n}\n```\n\n**Texture Loading**\n\n`TextureLoader.load()` returns the texture immediately and fills it in when the image decodes; assign it right away and the first render picks it up. Adding a map to a material that has already rendered without one needs `material.needsUpdate = true`. `onProgress` is never called for image loading.\n\n```javascript\nnew THREE.TextureLoader().load(\n  \"texture.jpg\",\n  (map) => {\n    map.colorSpace = THREE.SRGBColorSpace; // a color map; scalar maps keep NoColorSpace\n    mesh.material.map = map;\n    mesh.material.needsUpdate = true; // the material rendered without a map before\n  },\n\n(Full guide: rigtools/threejs_loaders/SKILL.md)"
+  },
+  "dependencies": {
+    "npm": [],
+    "pip": []
+  },
+  "mcp_servers": [],
+  "gitignore": [
+    "rigtools/"
+  ],
+  "files_to_copy": [
+    {
+      "source": "scripts/threejs_loaders/SKILL.md",
+      "destination": "rigtools/threejs_loaders/SKILL.md",
+      "remote_url": "https://raw.githubusercontent.com/CloudAI-X/threejs-skills/main/skills/threejs-loaders/SKILL.md"
+    }
+  ]
+}

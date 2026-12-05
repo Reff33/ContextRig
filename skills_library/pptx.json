@@ -1,0 +1,617 @@
+{
+  "id": "pptx",
+  "name": "pptx",
+  "description": "Use this skill any time a .pptx or .potx file is involved in any way — as input, output, or both. This includes: creating slide decks, pitch decks, or presentations; reading, parsing, or extracting text from any .pptx or .potx file (even if the extracted content will be used elsewhere, like in an email or summary); editing, modifying, or updating existing presentations; combining or splitting slide files; working with templates (.potx), layouts, speaker notes, or comments. Trigger whenever the user mentions \\\"deck,\\\" \\\"slides,\\\" \\\"presentation,\\\" or references a .pptx or .potx filename, regardless of what they plan to do with the content afterward. If a .pptx or .potx file needs to be opened, created, or touched, use this skill.",
+  "category": "workflow",
+  "token_saver": true,
+  "origin": "upstream",
+  "author": "anthropics",
+  "repo": "anthropics/skills",
+  "url": "https://github.com/anthropics/skills",
+  "license": "see upstream",
+  "upstream_skill": "skills/pptx/SKILL.md",
+  "upstream_skill_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/SKILL.md",
+  "refresh_instructions": true,
+  "upstream_base": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/",
+  "upstream_sha": "c9ff147c5adc91756c3ae6642db06223e783739efe395dea136e064eb4c54ee5",
+  "upstream_files": [
+    {
+      "source": "scripts/pptx/SKILL.md",
+      "rel": "SKILL.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/SKILL.md"
+    },
+    {
+      "source": "scripts/pptx/LICENSE.txt",
+      "rel": "LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/LICENSE.txt"
+    },
+    {
+      "source": "scripts/pptx/scripts/__init__.py",
+      "rel": "scripts/__init__.py",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/__init__.py"
+    },
+    {
+      "source": "scripts/pptx/scripts/add_slide.py",
+      "rel": "scripts/add_slide.py",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/add_slide.py"
+    },
+    {
+      "source": "scripts/pptx/scripts/apply_theme.js",
+      "rel": "scripts/apply_theme.js",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/apply_theme.js"
+    },
+    {
+      "source": "scripts/pptx/scripts/clean.py",
+      "rel": "scripts/clean.py",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/clean.py"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/helpers/__init__.py",
+      "rel": "scripts/office/helpers/__init__.py",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/helpers/__init__.py"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/helpers/pptx_chart.py",
+      "rel": "scripts/office/helpers/pptx_chart.py",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/helpers/pptx_chart.py"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/helpers/pptx_slide.py",
+      "rel": "scripts/office/helpers/pptx_slide.py",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/helpers/pptx_slide.py"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/helpers/pptx_theme.py",
+      "rel": "scripts/office/helpers/pptx_theme.py",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/helpers/pptx_theme.py"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-chart.xsd",
+      "rel": "scripts/office/schemas/ISO-IEC29500-4_2016/dml-chart.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-chart.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-chartDrawing.xsd",
+      "rel": "scripts/office/schemas/ISO-IEC29500-4_2016/dml-chartDrawing.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-chartDrawing.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-diagram.xsd",
+      "rel": "scripts/office/schemas/ISO-IEC29500-4_2016/dml-diagram.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-diagram.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-lockedCanvas.xsd",
+      "rel": "scripts/office/schemas/ISO-IEC29500-4_2016/dml-lockedCanvas.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-lockedCanvas.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-main.xsd",
+      "rel": "scripts/office/schemas/ISO-IEC29500-4_2016/dml-main.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-main.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-picture.xsd",
+      "rel": "scripts/office/schemas/ISO-IEC29500-4_2016/dml-picture.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-picture.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-spreadsheetDrawing.xsd",
+      "rel": "scripts/office/schemas/ISO-IEC29500-4_2016/dml-spreadsheetDrawing.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-spreadsheetDrawing.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-wordprocessingDrawing.xsd",
+      "rel": "scripts/office/schemas/ISO-IEC29500-4_2016/dml-wordprocessingDrawing.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-wordprocessingDrawing.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/pml.xsd",
+      "rel": "scripts/office/schemas/ISO-IEC29500-4_2016/pml.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/pml.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-additionalCharacteristics.xsd",
+      "rel": "scripts/office/schemas/ISO-IEC29500-4_2016/shared-additionalCharacteristics.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-additionalCharacteristics.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-bibliography.xsd",
+      "rel": "scripts/office/schemas/ISO-IEC29500-4_2016/shared-bibliography.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-bibliography.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-commonSimpleTypes.xsd",
+      "rel": "scripts/office/schemas/ISO-IEC29500-4_2016/shared-commonSimpleTypes.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-commonSimpleTypes.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlDataProperties.xsd",
+      "rel": "scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlDataProperties.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlDataProperties.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlSchemaProperties.xsd",
+      "rel": "scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlSchemaProperties.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlSchemaProperties.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesCustom.xsd",
+      "rel": "scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesCustom.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesCustom.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesExtended.xsd",
+      "rel": "scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesExtended.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesExtended.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesVariantTypes.xsd",
+      "rel": "scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesVariantTypes.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesVariantTypes.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-math.xsd",
+      "rel": "scripts/office/schemas/ISO-IEC29500-4_2016/shared-math.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-math.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-relationshipReference.xsd",
+      "rel": "scripts/office/schemas/ISO-IEC29500-4_2016/shared-relationshipReference.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-relationshipReference.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/sml.xsd",
+      "rel": "scripts/office/schemas/ISO-IEC29500-4_2016/sml.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/sml.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-main.xsd",
+      "rel": "scripts/office/schemas/ISO-IEC29500-4_2016/vml-main.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-main.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-officeDrawing.xsd",
+      "rel": "scripts/office/schemas/ISO-IEC29500-4_2016/vml-officeDrawing.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-officeDrawing.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-presentationDrawing.xsd",
+      "rel": "scripts/office/schemas/ISO-IEC29500-4_2016/vml-presentationDrawing.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-presentationDrawing.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-spreadsheetDrawing.xsd",
+      "rel": "scripts/office/schemas/ISO-IEC29500-4_2016/vml-spreadsheetDrawing.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-spreadsheetDrawing.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-wordprocessingDrawing.xsd",
+      "rel": "scripts/office/schemas/ISO-IEC29500-4_2016/vml-wordprocessingDrawing.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-wordprocessingDrawing.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/wml.xsd",
+      "rel": "scripts/office/schemas/ISO-IEC29500-4_2016/wml.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/wml.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/xml.xsd",
+      "rel": "scripts/office/schemas/ISO-IEC29500-4_2016/xml.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/xml.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/ecma/fouth-edition/opc-contentTypes.xsd",
+      "rel": "scripts/office/schemas/ecma/fouth-edition/opc-contentTypes.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/ecma/fouth-edition/opc-contentTypes.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/ecma/fouth-edition/opc-coreProperties.xsd",
+      "rel": "scripts/office/schemas/ecma/fouth-edition/opc-coreProperties.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/ecma/fouth-edition/opc-coreProperties.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/ecma/fouth-edition/opc-digSig.xsd",
+      "rel": "scripts/office/schemas/ecma/fouth-edition/opc-digSig.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/ecma/fouth-edition/opc-digSig.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/ecma/fouth-edition/opc-relationships.xsd",
+      "rel": "scripts/office/schemas/ecma/fouth-edition/opc-relationships.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/ecma/fouth-edition/opc-relationships.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/mce/mc.xsd",
+      "rel": "scripts/office/schemas/mce/mc.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/mce/mc.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/microsoft/wml-2010.xsd",
+      "rel": "scripts/office/schemas/microsoft/wml-2010.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/microsoft/wml-2010.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/microsoft/wml-2012.xsd",
+      "rel": "scripts/office/schemas/microsoft/wml-2012.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/microsoft/wml-2012.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/microsoft/wml-2018.xsd",
+      "rel": "scripts/office/schemas/microsoft/wml-2018.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/microsoft/wml-2018.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/microsoft/wml-cex-2018.xsd",
+      "rel": "scripts/office/schemas/microsoft/wml-cex-2018.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/microsoft/wml-cex-2018.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/microsoft/wml-cid-2016.xsd",
+      "rel": "scripts/office/schemas/microsoft/wml-cid-2016.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/microsoft/wml-cid-2016.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/microsoft/wml-sdtdatahash-2020.xsd",
+      "rel": "scripts/office/schemas/microsoft/wml-sdtdatahash-2020.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/microsoft/wml-sdtdatahash-2020.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/microsoft/wml-symex-2015.xsd",
+      "rel": "scripts/office/schemas/microsoft/wml-symex-2015.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/microsoft/wml-symex-2015.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/soffice.py",
+      "rel": "scripts/office/soffice.py",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/soffice.py"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/validate.py",
+      "rel": "scripts/office/validate.py",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/validate.py"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/validators/__init__.py",
+      "rel": "scripts/office/validators/__init__.py",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/validators/__init__.py"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/validators/base.py",
+      "rel": "scripts/office/validators/base.py",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/validators/base.py"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/validators/docx.py",
+      "rel": "scripts/office/validators/docx.py",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/validators/docx.py"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/validators/pptx.py",
+      "rel": "scripts/office/validators/pptx.py",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/validators/pptx.py"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/validators/redlining.py",
+      "rel": "scripts/office/validators/redlining.py",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/validators/redlining.py"
+    },
+    {
+      "source": "scripts/pptx/scripts/slide_text.py",
+      "rel": "scripts/slide_text.py",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/slide_text.py"
+    },
+    {
+      "source": "scripts/pptx/scripts/thumbnail.py",
+      "rel": "scripts/thumbnail.py",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/thumbnail.py"
+    }
+  ],
+  "ai_instructions": "# PPTX creation, editing, and analysis\n\nA `.pptx` is a ZIP archive of XML files. Choose your approach by task:\n\n| Task | Approach |\n|---|---|\n| **Create** a new deck | Write a `pptxgenjs` script — see gotchas below — and build it as a [structured deck](#structured-decks) unless the user asks for a quick throwaway |\n| **Edit** an existing deck, or build from a template | unpack → edit `ppt/slides/slideN.xml` → zip |\n| **Read** content | `python scripts/slide_text.py deck.pptx` (one block per slide under `<!-- Slide number: N -->` markers); visual grid: `python scripts/thumbnail.py deck.pptx` |\n\n**Scripts**\n\nPaths are relative to this skill's directory. Everything else is plain Python, `node`, or shell.\n\n| Script | What it does |\n|---|---|\n| `scripts/slide_text.py deck.pptx` | Every slide's title, text, tables, chart data (scatter and bubble charts: series names only), picture alt text and speaker notes, as markdown. Reads `.potx` too |\n| `scripts/thumbnail.py deck.pptx [prefix]` | Labeled grid of every slide, for picking template layouts. `.pptx` only. Pass `prefix` — it defaults to `thumbnails`, which overwrites the grids of any other deck done in the same directory |\n| `scripts/add_slide.py unpacked/ slide2.xml [--after slideN.xml]` | Duplicate a slide (or a `slideLayoutN.xml`) with all the package bookkeeping. Also takes a `.pptx` directly with `-o out.pptx` |\n| `scripts/clean.py unpacked/` | Delete slides, media, and rels no longer referenced. Run **after** `<p:sldIdLst>` is final |\n| `scripts/apply_theme.js` | Node module: `const { applyTheme } = require(\"<this skill's directory>/scripts/apply_theme.js\")`. `await applyTheme(\"deck.pptx\", THEME)` after `pres.writeFile()` writes `THEME`'s colors and name (escaped for XML) into the deck's theme, for [structured decks](#structured-decks). Also a CLI: `node scripts/apply_theme.js deck.pptx theme.json` |\n| `scripts/office/validate.py deck.pptx [--original src.pptx]` | Schema, relationship, content-type, chart and slide checks; each failure names its fix. Pass `--original` for any template-derived deck — it baselines the schema checks against the template, so the template's own XSD errors don't read as yours |\n| `scripts/office/soffice.py --headless --convert-to pdf deck.pptx` | LibreOffice wrapper — bare `soffice` hangs in this sandbox |\n\n**Creating with pptxgenjs — gotchas**\n\n`pptxgenjs` is preinstalled — do not run `npm install` first; write the script and `require('pptxgenjs')` directly. Only if that require fails: `npm install pptxgenjs`. The model knows the API; these are the footguns:\n\n- **Set `pres.layout` before adding slides.** The default canvas is `LAYOUT_16x9` = **10\" × 5.625\"**, not 13.3\" wide. Coordinates past the edge are written, not clamped — the shape just isn't on the slide. (`LAYOUT_WIDE` is 13.3\" × 7.5\".)\n- **Hex colors: never `#`, never 8 digits.** `color: \"FF0000\"`. Both `\"#FF0000\"` and alpha baked into the hex (`\"00000020\"`) **corrupt the file**. For translucency: `transparency: 0-100` on fills and images, `opacity: 0.0-1.0` on shadows — each is silently ignored on the other.\n- **pptxgenjs mutates option objects in place** (converts values to EMU on first use). Never share\n\n(Full guide: rigtools/pptx/SKILL.md)",
+  "claude_command": {
+    "name": "pptx",
+    "content": "# /pptx\n\n# PPTX creation, editing, and analysis\n\nA `.pptx` is a ZIP archive of XML files. Choose your approach by task:\n\n| Task | Approach |\n|---|---|\n| **Create** a new deck | Write a `pptxgenjs` script — see gotchas below — and build it as a [structured deck](#structured-decks) unless the user asks for a quick throwaway |\n| **Edit** an existing deck, or build from a template | unpack → edit `ppt/slides/slideN.xml` → zip |\n| **Read** content | `python scripts/slide_text.py deck.pptx` (one block per slide under `<!-- Slide number: N -->` markers); visual grid: `python scripts/thumbnail.py deck.pptx` |\n\n**Scripts**\n\nPaths are relative to this skill's directory. Everything else is plain Python, `node`, or shell.\n\n| Script | What it does |\n|---|---|\n| `scripts/slide_text.py deck.pptx` | Every slide's title, text, tables, chart data (scatter and bubble charts: series names only), picture alt text and speaker notes, as markdown. Reads `.potx` too |\n| `scripts/thumbnail.py deck.pptx [prefix]` | Labeled grid of every slide, for picking template layouts. `.pptx` only. Pass `prefix` — it defaults to `thumbnails`, which overwrites the grids of any other deck done in the same directory |\n| `scripts/add_slide.py unpacked/ slide2.xml [--after slideN.xml]` | Duplicate a slide (or a `slideLayoutN.xml`) with all the package bookkeeping. Also takes a `.pptx` directly with `-o out.pptx` |\n| `scripts/clean.py unpacked/` | Delete slides, media, and rels no longer referenced. Run **after** `<p:sldIdLst>` is final |\n| `scripts/apply_theme.js` | Node module: `const { applyTheme } = require(\"<this skill's directory>/scripts/apply_theme.js\")`. `await applyTheme(\"deck.pptx\", THEME)` after `pres.writeFile()` writes `THEME`'s colors and name (escaped for XML) into the deck's theme, for [structured decks](#structured-decks). Also a CLI: `node scripts/apply_theme.js deck.pptx theme.json` |\n| `scripts/office/validate.py deck.pptx [--original src.pptx]` | Schema, relationship, content-type, chart and slide checks; each failure names its fix. Pass `--original` for any template-derived deck — it baselines the schema checks against the template, so the template's own XSD errors don't read as yours |\n| `scripts/office/soffice.py --headless --convert-to pdf deck.pptx` | LibreOffice wrapper — bare `soffice` hangs in this sandbox |\n\n**Creating with pptxgenjs — gotchas**\n\n`pptxgenjs` is preinstalled — do not run `npm install` first; write the script and `require('pptxgenjs')` directly. Only if that require fails: `npm install pptxgenjs`. The model knows the API; these are the footguns:\n\n- **Set `pres.layout` before adding slides.** The default canvas is `LAYOUT_16x9` = **10\" × 5.625\"**, not 13.3\" wide. Coordinates past the edge are written, not clamped — the shape just isn't on the slide. (`LAYOUT_WIDE` is 13.3\" × 7.5\".)\n- **Hex colors: never `#`, never 8 digits.** `color: \"FF0000\"`. Both `\"#FF0000\"` and alpha baked into the hex (`\"00000020\"`) **corrupt the file**. For translucency: `transparency: 0-100` on fills and images, `opacity: 0.0-1.0` on shadows — each is silently ignored on the other.\n- **pptxgenjs mutates option objects in place** (converts values to EMU on first use). Never share\n\n(Full guide: rigtools/pptx/SKILL.md)"
+  },
+  "dependencies": {
+    "npm": [
+      "pptxgenjs",
+      "react-icons"
+    ],
+    "pip": []
+  },
+  "mcp_servers": [],
+  "gitignore": [
+    "rigtools/"
+  ],
+  "files_to_copy": [
+    {
+      "source": "scripts/pptx/SKILL.md",
+      "destination": "rigtools/pptx/SKILL.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/SKILL.md"
+    },
+    {
+      "source": "scripts/pptx/LICENSE.txt",
+      "destination": "rigtools/pptx/LICENSE.txt",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/LICENSE.txt"
+    },
+    {
+      "source": "scripts/pptx/scripts/__init__.py",
+      "destination": "rigtools/pptx/scripts/__init__.py",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/__init__.py"
+    },
+    {
+      "source": "scripts/pptx/scripts/add_slide.py",
+      "destination": "rigtools/pptx/scripts/add_slide.py",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/add_slide.py"
+    },
+    {
+      "source": "scripts/pptx/scripts/apply_theme.js",
+      "destination": "rigtools/pptx/scripts/apply_theme.js",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/apply_theme.js"
+    },
+    {
+      "source": "scripts/pptx/scripts/clean.py",
+      "destination": "rigtools/pptx/scripts/clean.py",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/clean.py"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/helpers/__init__.py",
+      "destination": "rigtools/pptx/scripts/office/helpers/__init__.py",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/helpers/__init__.py"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/helpers/pptx_chart.py",
+      "destination": "rigtools/pptx/scripts/office/helpers/pptx_chart.py",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/helpers/pptx_chart.py"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/helpers/pptx_slide.py",
+      "destination": "rigtools/pptx/scripts/office/helpers/pptx_slide.py",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/helpers/pptx_slide.py"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/helpers/pptx_theme.py",
+      "destination": "rigtools/pptx/scripts/office/helpers/pptx_theme.py",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/helpers/pptx_theme.py"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-chart.xsd",
+      "destination": "rigtools/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-chart.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-chart.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-chartDrawing.xsd",
+      "destination": "rigtools/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-chartDrawing.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-chartDrawing.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-diagram.xsd",
+      "destination": "rigtools/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-diagram.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-diagram.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-lockedCanvas.xsd",
+      "destination": "rigtools/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-lockedCanvas.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-lockedCanvas.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-main.xsd",
+      "destination": "rigtools/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-main.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-main.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-picture.xsd",
+      "destination": "rigtools/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-picture.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-picture.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-spreadsheetDrawing.xsd",
+      "destination": "rigtools/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-spreadsheetDrawing.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-spreadsheetDrawing.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-wordprocessingDrawing.xsd",
+      "destination": "rigtools/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-wordprocessingDrawing.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-wordprocessingDrawing.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/pml.xsd",
+      "destination": "rigtools/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/pml.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/pml.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-additionalCharacteristics.xsd",
+      "destination": "rigtools/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-additionalCharacteristics.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-additionalCharacteristics.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-bibliography.xsd",
+      "destination": "rigtools/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-bibliography.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-bibliography.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-commonSimpleTypes.xsd",
+      "destination": "rigtools/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-commonSimpleTypes.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-commonSimpleTypes.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlDataProperties.xsd",
+      "destination": "rigtools/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlDataProperties.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlDataProperties.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlSchemaProperties.xsd",
+      "destination": "rigtools/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlSchemaProperties.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlSchemaProperties.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesCustom.xsd",
+      "destination": "rigtools/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesCustom.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesCustom.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesExtended.xsd",
+      "destination": "rigtools/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesExtended.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesExtended.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesVariantTypes.xsd",
+      "destination": "rigtools/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesVariantTypes.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesVariantTypes.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-math.xsd",
+      "destination": "rigtools/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-math.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-math.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-relationshipReference.xsd",
+      "destination": "rigtools/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-relationshipReference.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-relationshipReference.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/sml.xsd",
+      "destination": "rigtools/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/sml.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/sml.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-main.xsd",
+      "destination": "rigtools/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-main.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-main.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-officeDrawing.xsd",
+      "destination": "rigtools/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-officeDrawing.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-officeDrawing.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-presentationDrawing.xsd",
+      "destination": "rigtools/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-presentationDrawing.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-presentationDrawing.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-spreadsheetDrawing.xsd",
+      "destination": "rigtools/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-spreadsheetDrawing.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-spreadsheetDrawing.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-wordprocessingDrawing.xsd",
+      "destination": "rigtools/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-wordprocessingDrawing.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-wordprocessingDrawing.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/wml.xsd",
+      "destination": "rigtools/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/wml.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/wml.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/xml.xsd",
+      "destination": "rigtools/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/xml.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/xml.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/ecma/fouth-edition/opc-contentTypes.xsd",
+      "destination": "rigtools/pptx/scripts/office/schemas/ecma/fouth-edition/opc-contentTypes.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/ecma/fouth-edition/opc-contentTypes.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/ecma/fouth-edition/opc-coreProperties.xsd",
+      "destination": "rigtools/pptx/scripts/office/schemas/ecma/fouth-edition/opc-coreProperties.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/ecma/fouth-edition/opc-coreProperties.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/ecma/fouth-edition/opc-digSig.xsd",
+      "destination": "rigtools/pptx/scripts/office/schemas/ecma/fouth-edition/opc-digSig.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/ecma/fouth-edition/opc-digSig.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/ecma/fouth-edition/opc-relationships.xsd",
+      "destination": "rigtools/pptx/scripts/office/schemas/ecma/fouth-edition/opc-relationships.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/ecma/fouth-edition/opc-relationships.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/mce/mc.xsd",
+      "destination": "rigtools/pptx/scripts/office/schemas/mce/mc.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/mce/mc.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/microsoft/wml-2010.xsd",
+      "destination": "rigtools/pptx/scripts/office/schemas/microsoft/wml-2010.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/microsoft/wml-2010.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/microsoft/wml-2012.xsd",
+      "destination": "rigtools/pptx/scripts/office/schemas/microsoft/wml-2012.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/microsoft/wml-2012.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/microsoft/wml-2018.xsd",
+      "destination": "rigtools/pptx/scripts/office/schemas/microsoft/wml-2018.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/microsoft/wml-2018.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/microsoft/wml-cex-2018.xsd",
+      "destination": "rigtools/pptx/scripts/office/schemas/microsoft/wml-cex-2018.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/microsoft/wml-cex-2018.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/microsoft/wml-cid-2016.xsd",
+      "destination": "rigtools/pptx/scripts/office/schemas/microsoft/wml-cid-2016.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/microsoft/wml-cid-2016.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/microsoft/wml-sdtdatahash-2020.xsd",
+      "destination": "rigtools/pptx/scripts/office/schemas/microsoft/wml-sdtdatahash-2020.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/microsoft/wml-sdtdatahash-2020.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/schemas/microsoft/wml-symex-2015.xsd",
+      "destination": "rigtools/pptx/scripts/office/schemas/microsoft/wml-symex-2015.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/schemas/microsoft/wml-symex-2015.xsd"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/soffice.py",
+      "destination": "rigtools/pptx/scripts/office/soffice.py",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/soffice.py"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/validate.py",
+      "destination": "rigtools/pptx/scripts/office/validate.py",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/validate.py"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/validators/__init__.py",
+      "destination": "rigtools/pptx/scripts/office/validators/__init__.py",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/validators/__init__.py"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/validators/base.py",
+      "destination": "rigtools/pptx/scripts/office/validators/base.py",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/validators/base.py"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/validators/docx.py",
+      "destination": "rigtools/pptx/scripts/office/validators/docx.py",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/validators/docx.py"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/validators/pptx.py",
+      "destination": "rigtools/pptx/scripts/office/validators/pptx.py",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/validators/pptx.py"
+    },
+    {
+      "source": "scripts/pptx/scripts/office/validators/redlining.py",
+      "destination": "rigtools/pptx/scripts/office/validators/redlining.py",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/office/validators/redlining.py"
+    },
+    {
+      "source": "scripts/pptx/scripts/slide_text.py",
+      "destination": "rigtools/pptx/scripts/slide_text.py",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/slide_text.py"
+    },
+    {
+      "source": "scripts/pptx/scripts/thumbnail.py",
+      "destination": "rigtools/pptx/scripts/thumbnail.py",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/scripts/thumbnail.py"
+    }
+  ]
+}

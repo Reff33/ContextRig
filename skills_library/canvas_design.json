@@ -1,0 +1,864 @@
+{
+  "id": "canvas_design",
+  "name": "canvas-design",
+  "description": "Create beautiful visual art in .png and .pdf documents using design philosophy. You should use this skill when the user asks to create a poster, piece of art, design, or other static piece. Create original visual designs, never copying existing artists' work to avoid copyright violations.",
+  "category": "design",
+  "token_saver": true,
+  "origin": "upstream",
+  "author": "anthropics",
+  "repo": "anthropics/skills",
+  "url": "https://github.com/anthropics/skills",
+  "license": "see upstream",
+  "upstream_skill": "skills/canvas-design/SKILL.md",
+  "upstream_skill_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/SKILL.md",
+  "refresh_instructions": true,
+  "upstream_base": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/",
+  "upstream_sha": "a1f288079624402f30682753c1d43920b6664785698d21d3e7aa197450a6448b",
+  "upstream_files": [
+    {
+      "source": "scripts/canvas_design/SKILL.md",
+      "rel": "SKILL.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/SKILL.md"
+    },
+    {
+      "source": "scripts/canvas_design/LICENSE.txt",
+      "rel": "LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/LICENSE.txt"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/ArsenalSC-OFL.txt",
+      "rel": "canvas-fonts/ArsenalSC-OFL.txt",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/ArsenalSC-OFL.txt"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/ArsenalSC-Regular.ttf",
+      "rel": "canvas-fonts/ArsenalSC-Regular.ttf",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/ArsenalSC-Regular.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/BigShoulders-Bold.ttf",
+      "rel": "canvas-fonts/BigShoulders-Bold.ttf",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/BigShoulders-Bold.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/BigShoulders-OFL.txt",
+      "rel": "canvas-fonts/BigShoulders-OFL.txt",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/BigShoulders-OFL.txt"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/BigShoulders-Regular.ttf",
+      "rel": "canvas-fonts/BigShoulders-Regular.ttf",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/BigShoulders-Regular.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/Boldonse-OFL.txt",
+      "rel": "canvas-fonts/Boldonse-OFL.txt",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/Boldonse-OFL.txt"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/Boldonse-Regular.ttf",
+      "rel": "canvas-fonts/Boldonse-Regular.ttf",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/Boldonse-Regular.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/BricolageGrotesque-Bold.ttf",
+      "rel": "canvas-fonts/BricolageGrotesque-Bold.ttf",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/BricolageGrotesque-Bold.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/BricolageGrotesque-OFL.txt",
+      "rel": "canvas-fonts/BricolageGrotesque-OFL.txt",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/BricolageGrotesque-OFL.txt"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/BricolageGrotesque-Regular.ttf",
+      "rel": "canvas-fonts/BricolageGrotesque-Regular.ttf",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/BricolageGrotesque-Regular.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/CrimsonPro-Bold.ttf",
+      "rel": "canvas-fonts/CrimsonPro-Bold.ttf",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/CrimsonPro-Bold.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/CrimsonPro-Italic.ttf",
+      "rel": "canvas-fonts/CrimsonPro-Italic.ttf",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/CrimsonPro-Italic.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/CrimsonPro-OFL.txt",
+      "rel": "canvas-fonts/CrimsonPro-OFL.txt",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/CrimsonPro-OFL.txt"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/CrimsonPro-Regular.ttf",
+      "rel": "canvas-fonts/CrimsonPro-Regular.ttf",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/CrimsonPro-Regular.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/DMMono-OFL.txt",
+      "rel": "canvas-fonts/DMMono-OFL.txt",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/DMMono-OFL.txt"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/DMMono-Regular.ttf",
+      "rel": "canvas-fonts/DMMono-Regular.ttf",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/DMMono-Regular.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/EricaOne-OFL.txt",
+      "rel": "canvas-fonts/EricaOne-OFL.txt",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/EricaOne-OFL.txt"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/EricaOne-Regular.ttf",
+      "rel": "canvas-fonts/EricaOne-Regular.ttf",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/EricaOne-Regular.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/GeistMono-Bold.ttf",
+      "rel": "canvas-fonts/GeistMono-Bold.ttf",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/GeistMono-Bold.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/GeistMono-OFL.txt",
+      "rel": "canvas-fonts/GeistMono-OFL.txt",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/GeistMono-OFL.txt"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/GeistMono-Regular.ttf",
+      "rel": "canvas-fonts/GeistMono-Regular.ttf",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/GeistMono-Regular.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/Gloock-OFL.txt",
+      "rel": "canvas-fonts/Gloock-OFL.txt",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/Gloock-OFL.txt"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/Gloock-Regular.ttf",
+      "rel": "canvas-fonts/Gloock-Regular.ttf",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/Gloock-Regular.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/IBMPlexMono-Bold.ttf",
+      "rel": "canvas-fonts/IBMPlexMono-Bold.ttf",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/IBMPlexMono-Bold.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/IBMPlexMono-OFL.txt",
+      "rel": "canvas-fonts/IBMPlexMono-OFL.txt",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/IBMPlexMono-OFL.txt"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/IBMPlexMono-Regular.ttf",
+      "rel": "canvas-fonts/IBMPlexMono-Regular.ttf",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/IBMPlexMono-Regular.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/IBMPlexSerif-Bold.ttf",
+      "rel": "canvas-fonts/IBMPlexSerif-Bold.ttf",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/IBMPlexSerif-Bold.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/IBMPlexSerif-BoldItalic.ttf",
+      "rel": "canvas-fonts/IBMPlexSerif-BoldItalic.ttf",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/IBMPlexSerif-BoldItalic.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/IBMPlexSerif-Italic.ttf",
+      "rel": "canvas-fonts/IBMPlexSerif-Italic.ttf",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/IBMPlexSerif-Italic.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/IBMPlexSerif-Regular.ttf",
+      "rel": "canvas-fonts/IBMPlexSerif-Regular.ttf",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/IBMPlexSerif-Regular.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/InstrumentSans-Bold.ttf",
+      "rel": "canvas-fonts/InstrumentSans-Bold.ttf",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/InstrumentSans-Bold.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/InstrumentSans-BoldItalic.ttf",
+      "rel": "canvas-fonts/InstrumentSans-BoldItalic.ttf",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/InstrumentSans-BoldItalic.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/InstrumentSans-Italic.ttf",
+      "rel": "canvas-fonts/InstrumentSans-Italic.ttf",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/InstrumentSans-Italic.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/InstrumentSans-OFL.txt",
+      "rel": "canvas-fonts/InstrumentSans-OFL.txt",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/InstrumentSans-OFL.txt"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/InstrumentSans-Regular.ttf",
+      "rel": "canvas-fonts/InstrumentSans-Regular.ttf",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/InstrumentSans-Regular.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/InstrumentSerif-Italic.ttf",
+      "rel": "canvas-fonts/InstrumentSerif-Italic.ttf",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/InstrumentSerif-Italic.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/InstrumentSerif-Regular.ttf",
+      "rel": "canvas-fonts/InstrumentSerif-Regular.ttf",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/InstrumentSerif-Regular.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/Italiana-OFL.txt",
+      "rel": "canvas-fonts/Italiana-OFL.txt",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/Italiana-OFL.txt"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/Italiana-Regular.ttf",
+      "rel": "canvas-fonts/Italiana-Regular.ttf",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/Italiana-Regular.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/JetBrainsMono-Bold.ttf",
+      "rel": "canvas-fonts/JetBrainsMono-Bold.ttf",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/JetBrainsMono-Bold.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/JetBrainsMono-OFL.txt",
+      "rel": "canvas-fonts/JetBrainsMono-OFL.txt",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/JetBrainsMono-OFL.txt"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/JetBrainsMono-Regular.ttf",
+      "rel": "canvas-fonts/JetBrainsMono-Regular.ttf",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/JetBrainsMono-Regular.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/Jura-Light.ttf",
+      "rel": "canvas-fonts/Jura-Light.ttf",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/Jura-Light.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/Jura-Medium.ttf",
+      "rel": "canvas-fonts/Jura-Medium.ttf",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/Jura-Medium.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/Jura-OFL.txt",
+      "rel": "canvas-fonts/Jura-OFL.txt",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/Jura-OFL.txt"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/LibreBaskerville-OFL.txt",
+      "rel": "canvas-fonts/LibreBaskerville-OFL.txt",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/LibreBaskerville-OFL.txt"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/LibreBaskerville-Regular.ttf",
+      "rel": "canvas-fonts/LibreBaskerville-Regular.ttf",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/LibreBaskerville-Regular.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/Lora-Bold.ttf",
+      "rel": "canvas-fonts/Lora-Bold.ttf",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/Lora-Bold.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/Lora-BoldItalic.ttf",
+      "rel": "canvas-fonts/Lora-BoldItalic.ttf",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/Lora-BoldItalic.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/Lora-Italic.ttf",
+      "rel": "canvas-fonts/Lora-Italic.ttf",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/Lora-Italic.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/Lora-OFL.txt",
+      "rel": "canvas-fonts/Lora-OFL.txt",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/Lora-OFL.txt"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/Lora-Regular.ttf",
+      "rel": "canvas-fonts/Lora-Regular.ttf",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/Lora-Regular.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/NationalPark-Bold.ttf",
+      "rel": "canvas-fonts/NationalPark-Bold.ttf",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/NationalPark-Bold.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/NationalPark-OFL.txt",
+      "rel": "canvas-fonts/NationalPark-OFL.txt",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/NationalPark-OFL.txt"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/NationalPark-Regular.ttf",
+      "rel": "canvas-fonts/NationalPark-Regular.ttf",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/NationalPark-Regular.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/NothingYouCouldDo-OFL.txt",
+      "rel": "canvas-fonts/NothingYouCouldDo-OFL.txt",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/NothingYouCouldDo-OFL.txt"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/NothingYouCouldDo-Regular.ttf",
+      "rel": "canvas-fonts/NothingYouCouldDo-Regular.ttf",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/NothingYouCouldDo-Regular.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/Outfit-Bold.ttf",
+      "rel": "canvas-fonts/Outfit-Bold.ttf",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/Outfit-Bold.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/Outfit-OFL.txt",
+      "rel": "canvas-fonts/Outfit-OFL.txt",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/Outfit-OFL.txt"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/Outfit-Regular.ttf",
+      "rel": "canvas-fonts/Outfit-Regular.ttf",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/Outfit-Regular.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/PixelifySans-Medium.ttf",
+      "rel": "canvas-fonts/PixelifySans-Medium.ttf",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/PixelifySans-Medium.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/PixelifySans-OFL.txt",
+      "rel": "canvas-fonts/PixelifySans-OFL.txt",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/PixelifySans-OFL.txt"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/PoiretOne-OFL.txt",
+      "rel": "canvas-fonts/PoiretOne-OFL.txt",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/PoiretOne-OFL.txt"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/PoiretOne-Regular.ttf",
+      "rel": "canvas-fonts/PoiretOne-Regular.ttf",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/PoiretOne-Regular.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/RedHatMono-Bold.ttf",
+      "rel": "canvas-fonts/RedHatMono-Bold.ttf",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/RedHatMono-Bold.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/RedHatMono-OFL.txt",
+      "rel": "canvas-fonts/RedHatMono-OFL.txt",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/RedHatMono-OFL.txt"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/RedHatMono-Regular.ttf",
+      "rel": "canvas-fonts/RedHatMono-Regular.ttf",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/RedHatMono-Regular.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/Silkscreen-OFL.txt",
+      "rel": "canvas-fonts/Silkscreen-OFL.txt",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/Silkscreen-OFL.txt"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/Silkscreen-Regular.ttf",
+      "rel": "canvas-fonts/Silkscreen-Regular.ttf",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/Silkscreen-Regular.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/SmoochSans-Medium.ttf",
+      "rel": "canvas-fonts/SmoochSans-Medium.ttf",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/SmoochSans-Medium.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/SmoochSans-OFL.txt",
+      "rel": "canvas-fonts/SmoochSans-OFL.txt",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/SmoochSans-OFL.txt"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/Tektur-Medium.ttf",
+      "rel": "canvas-fonts/Tektur-Medium.ttf",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/Tektur-Medium.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/Tektur-OFL.txt",
+      "rel": "canvas-fonts/Tektur-OFL.txt",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/Tektur-OFL.txt"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/Tektur-Regular.ttf",
+      "rel": "canvas-fonts/Tektur-Regular.ttf",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/Tektur-Regular.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/WorkSans-Bold.ttf",
+      "rel": "canvas-fonts/WorkSans-Bold.ttf",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/WorkSans-Bold.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/WorkSans-BoldItalic.ttf",
+      "rel": "canvas-fonts/WorkSans-BoldItalic.ttf",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/WorkSans-BoldItalic.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/WorkSans-Italic.ttf",
+      "rel": "canvas-fonts/WorkSans-Italic.ttf",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/WorkSans-Italic.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/WorkSans-OFL.txt",
+      "rel": "canvas-fonts/WorkSans-OFL.txt",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/WorkSans-OFL.txt"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/WorkSans-Regular.ttf",
+      "rel": "canvas-fonts/WorkSans-Regular.ttf",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/WorkSans-Regular.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/YoungSerif-OFL.txt",
+      "rel": "canvas-fonts/YoungSerif-OFL.txt",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/YoungSerif-OFL.txt"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/YoungSerif-Regular.ttf",
+      "rel": "canvas-fonts/YoungSerif-Regular.ttf",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/YoungSerif-Regular.ttf"
+    }
+  ],
+  "ai_instructions": "These are instructions for creating design philosophies - aesthetic movements that are then EXPRESSED VISUALLY. Output only .md files, .pdf files, and .png files.\n\nComplete this in two steps:\n1. Design Philosophy Creation (.md file)\n2. Express by creating it on a canvas (.pdf file or .png file)\n\nFirst, undertake this task:\n\n**DESIGN PHILOSOPHY CREATION**\n\nTo begin, create a VISUAL PHILOSOPHY (not layouts or templates) that will be interpreted through:\n- Form, space, color, composition\n- Images, graphics, shapes, patterns\n- Minimal text as visual accent\n\n**THE CRITICAL UNDERSTANDING**\n- What is received: Some subtle input or instructions by the user that should be taken into account, but used as a foundation; it should not constrain creative freedom.\n- What is created: A design philosophy/aesthetic movement.\n- What happens next: Then, the same version receives the philosophy and EXPRESSES IT VISUALLY - creating artifacts that are 90% visual design, 10% essential text.\n\nConsider this approach:\n- Write a manifesto for an art movement\n- The next phase involves making the artwork\n\nThe philosophy must emphasize: Visual expression. Spatial communication. Artistic interpretation. Minimal words.\n\n**HOW TO GENERATE A VISUAL PHILOSOPHY**\n\n**Name the movement** (1-2 words): \"Brutalist Joy\" / \"Chromatic Silence\" / \"Metabolist Dreams\"\n\n**Articulate the philosophy** (4-6 paragraphs - concise but complete):\n\nTo capture the VISUAL essence, express how the philosophy manifests through:\n- Space and form\n- Color and material\n- Scale and rhythm\n- Composition and balance\n- Visual hierarchy\n\n**CRITICAL GUIDELINES:**\n- **Avoid redundancy**: Each design aspect should be mentioned once. Avoid repeating points about color theory, spatial relationships, or typographic principles unless adding new depth.\n- **Emphasize craftsmanship REPEATEDLY**: The philosophy MUST stress multiple times that the final work should appear as though it took countless hours to create, was labored over with care, and comes from someone at the absolute top of their field. This framing is essential - repeat phrases like \"meticulously crafted,\" \"the product of deep expertise,\" \"painstaking attention,\" \"master-level execution.\"\n- **Leave creative space**: Remain specific about the aesthetic direction, but concise enough that the next Claude has room to make interpretive choices also at a extremely high level of craftmanship.\n\nThe philosophy must guide the next version to express ideas VISUALLY, not through text. Information lives in design, not paragraphs.\n\n**PHILOSOPHY EXAMPLES**\n\n**\"Concrete Poetry\"**\nPhilosophy: Communication through monumental form and bold geometry.\nVisual expression: Massive color blocks, sculptural typography (huge single words, tiny labels), Brutalist spatial divisions, Polish poster energy meets Le Corbusier. Ideas expressed through visual weight and spatial tension, not explanation. Text as rare, powerful gesture - never paragraphs, only essential words integrated into the visual architecture. Every element placed with the precision of a master craftsman.\n\n**\"Chromatic Language\"**\nPhilosophy: Color as the primary information system.\nVisual expression: Geometric precision\n\n(Full guide: rigtools/canvas_design/SKILL.md)",
+  "claude_command": {
+    "name": "canvas-design",
+    "content": "# /canvas-design\n\nThese are instructions for creating design philosophies - aesthetic movements that are then EXPRESSED VISUALLY. Output only .md files, .pdf files, and .png files.\n\nComplete this in two steps:\n1. Design Philosophy Creation (.md file)\n2. Express by creating it on a canvas (.pdf file or .png file)\n\nFirst, undertake this task:\n\n**DESIGN PHILOSOPHY CREATION**\n\nTo begin, create a VISUAL PHILOSOPHY (not layouts or templates) that will be interpreted through:\n- Form, space, color, composition\n- Images, graphics, shapes, patterns\n- Minimal text as visual accent\n\n**THE CRITICAL UNDERSTANDING**\n- What is received: Some subtle input or instructions by the user that should be taken into account, but used as a foundation; it should not constrain creative freedom.\n- What is created: A design philosophy/aesthetic movement.\n- What happens next: Then, the same version receives the philosophy and EXPRESSES IT VISUALLY - creating artifacts that are 90% visual design, 10% essential text.\n\nConsider this approach:\n- Write a manifesto for an art movement\n- The next phase involves making the artwork\n\nThe philosophy must emphasize: Visual expression. Spatial communication. Artistic interpretation. Minimal words.\n\n**HOW TO GENERATE A VISUAL PHILOSOPHY**\n\n**Name the movement** (1-2 words): \"Brutalist Joy\" / \"Chromatic Silence\" / \"Metabolist Dreams\"\n\n**Articulate the philosophy** (4-6 paragraphs - concise but complete):\n\nTo capture the VISUAL essence, express how the philosophy manifests through:\n- Space and form\n- Color and material\n- Scale and rhythm\n- Composition and balance\n- Visual hierarchy\n\n**CRITICAL GUIDELINES:**\n- **Avoid redundancy**: Each design aspect should be mentioned once. Avoid repeating points about color theory, spatial relationships, or typographic principles unless adding new depth.\n- **Emphasize craftsmanship REPEATEDLY**: The philosophy MUST stress multiple times that the final work should appear as though it took countless hours to create, was labored over with care, and comes from someone at the absolute top of their field. This framing is essential - repeat phrases like \"meticulously crafted,\" \"the product of deep expertise,\" \"painstaking attention,\" \"master-level execution.\"\n- **Leave creative space**: Remain specific about the aesthetic direction, but concise enough that the next Claude has room to make interpretive choices also at a extremely high level of craftmanship.\n\nThe philosophy must guide the next version to express ideas VISUALLY, not through text. Information lives in design, not paragraphs.\n\n**PHILOSOPHY EXAMPLES**\n\n**\"Concrete Poetry\"**\nPhilosophy: Communication through monumental form and bold geometry.\nVisual expression: Massive color blocks, sculptural typography (huge single words, tiny labels), Brutalist spatial divisions, Polish poster energy meets Le Corbusier. Ideas expressed through visual weight and spatial tension, not explanation. Text as rare, powerful gesture - never paragraphs, only essential words integrated into the visual architecture. Every element placed with the precision of a master craftsman.\n\n**\"Chromatic Language\"**\nPhilosophy: Color as the primary information system.\nVisual expression: Geometric precision\n\n(Full guide: rigtools/canvas_design/SKILL.md)"
+  },
+  "dependencies": {
+    "npm": [],
+    "pip": []
+  },
+  "mcp_servers": [],
+  "gitignore": [
+    "rigtools/"
+  ],
+  "files_to_copy": [
+    {
+      "source": "scripts/canvas_design/SKILL.md",
+      "destination": "rigtools/canvas_design/SKILL.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/SKILL.md"
+    },
+    {
+      "source": "scripts/canvas_design/LICENSE.txt",
+      "destination": "rigtools/canvas_design/LICENSE.txt",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/LICENSE.txt"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/ArsenalSC-OFL.txt",
+      "destination": "rigtools/canvas_design/canvas-fonts/ArsenalSC-OFL.txt",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/ArsenalSC-OFL.txt"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/ArsenalSC-Regular.ttf",
+      "destination": "rigtools/canvas_design/canvas-fonts/ArsenalSC-Regular.ttf",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/ArsenalSC-Regular.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/BigShoulders-Bold.ttf",
+      "destination": "rigtools/canvas_design/canvas-fonts/BigShoulders-Bold.ttf",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/BigShoulders-Bold.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/BigShoulders-OFL.txt",
+      "destination": "rigtools/canvas_design/canvas-fonts/BigShoulders-OFL.txt",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/BigShoulders-OFL.txt"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/BigShoulders-Regular.ttf",
+      "destination": "rigtools/canvas_design/canvas-fonts/BigShoulders-Regular.ttf",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/BigShoulders-Regular.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/Boldonse-OFL.txt",
+      "destination": "rigtools/canvas_design/canvas-fonts/Boldonse-OFL.txt",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/Boldonse-OFL.txt"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/Boldonse-Regular.ttf",
+      "destination": "rigtools/canvas_design/canvas-fonts/Boldonse-Regular.ttf",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/Boldonse-Regular.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/BricolageGrotesque-Bold.ttf",
+      "destination": "rigtools/canvas_design/canvas-fonts/BricolageGrotesque-Bold.ttf",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/BricolageGrotesque-Bold.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/BricolageGrotesque-OFL.txt",
+      "destination": "rigtools/canvas_design/canvas-fonts/BricolageGrotesque-OFL.txt",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/BricolageGrotesque-OFL.txt"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/BricolageGrotesque-Regular.ttf",
+      "destination": "rigtools/canvas_design/canvas-fonts/BricolageGrotesque-Regular.ttf",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/BricolageGrotesque-Regular.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/CrimsonPro-Bold.ttf",
+      "destination": "rigtools/canvas_design/canvas-fonts/CrimsonPro-Bold.ttf",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/CrimsonPro-Bold.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/CrimsonPro-Italic.ttf",
+      "destination": "rigtools/canvas_design/canvas-fonts/CrimsonPro-Italic.ttf",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/CrimsonPro-Italic.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/CrimsonPro-OFL.txt",
+      "destination": "rigtools/canvas_design/canvas-fonts/CrimsonPro-OFL.txt",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/CrimsonPro-OFL.txt"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/CrimsonPro-Regular.ttf",
+      "destination": "rigtools/canvas_design/canvas-fonts/CrimsonPro-Regular.ttf",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/CrimsonPro-Regular.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/DMMono-OFL.txt",
+      "destination": "rigtools/canvas_design/canvas-fonts/DMMono-OFL.txt",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/DMMono-OFL.txt"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/DMMono-Regular.ttf",
+      "destination": "rigtools/canvas_design/canvas-fonts/DMMono-Regular.ttf",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/DMMono-Regular.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/EricaOne-OFL.txt",
+      "destination": "rigtools/canvas_design/canvas-fonts/EricaOne-OFL.txt",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/EricaOne-OFL.txt"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/EricaOne-Regular.ttf",
+      "destination": "rigtools/canvas_design/canvas-fonts/EricaOne-Regular.ttf",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/EricaOne-Regular.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/GeistMono-Bold.ttf",
+      "destination": "rigtools/canvas_design/canvas-fonts/GeistMono-Bold.ttf",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/GeistMono-Bold.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/GeistMono-OFL.txt",
+      "destination": "rigtools/canvas_design/canvas-fonts/GeistMono-OFL.txt",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/GeistMono-OFL.txt"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/GeistMono-Regular.ttf",
+      "destination": "rigtools/canvas_design/canvas-fonts/GeistMono-Regular.ttf",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/GeistMono-Regular.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/Gloock-OFL.txt",
+      "destination": "rigtools/canvas_design/canvas-fonts/Gloock-OFL.txt",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/Gloock-OFL.txt"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/Gloock-Regular.ttf",
+      "destination": "rigtools/canvas_design/canvas-fonts/Gloock-Regular.ttf",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/Gloock-Regular.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/IBMPlexMono-Bold.ttf",
+      "destination": "rigtools/canvas_design/canvas-fonts/IBMPlexMono-Bold.ttf",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/IBMPlexMono-Bold.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/IBMPlexMono-OFL.txt",
+      "destination": "rigtools/canvas_design/canvas-fonts/IBMPlexMono-OFL.txt",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/IBMPlexMono-OFL.txt"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/IBMPlexMono-Regular.ttf",
+      "destination": "rigtools/canvas_design/canvas-fonts/IBMPlexMono-Regular.ttf",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/IBMPlexMono-Regular.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/IBMPlexSerif-Bold.ttf",
+      "destination": "rigtools/canvas_design/canvas-fonts/IBMPlexSerif-Bold.ttf",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/IBMPlexSerif-Bold.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/IBMPlexSerif-BoldItalic.ttf",
+      "destination": "rigtools/canvas_design/canvas-fonts/IBMPlexSerif-BoldItalic.ttf",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/IBMPlexSerif-BoldItalic.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/IBMPlexSerif-Italic.ttf",
+      "destination": "rigtools/canvas_design/canvas-fonts/IBMPlexSerif-Italic.ttf",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/IBMPlexSerif-Italic.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/IBMPlexSerif-Regular.ttf",
+      "destination": "rigtools/canvas_design/canvas-fonts/IBMPlexSerif-Regular.ttf",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/IBMPlexSerif-Regular.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/InstrumentSans-Bold.ttf",
+      "destination": "rigtools/canvas_design/canvas-fonts/InstrumentSans-Bold.ttf",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/InstrumentSans-Bold.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/InstrumentSans-BoldItalic.ttf",
+      "destination": "rigtools/canvas_design/canvas-fonts/InstrumentSans-BoldItalic.ttf",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/InstrumentSans-BoldItalic.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/InstrumentSans-Italic.ttf",
+      "destination": "rigtools/canvas_design/canvas-fonts/InstrumentSans-Italic.ttf",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/InstrumentSans-Italic.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/InstrumentSans-OFL.txt",
+      "destination": "rigtools/canvas_design/canvas-fonts/InstrumentSans-OFL.txt",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/InstrumentSans-OFL.txt"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/InstrumentSans-Regular.ttf",
+      "destination": "rigtools/canvas_design/canvas-fonts/InstrumentSans-Regular.ttf",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/InstrumentSans-Regular.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/InstrumentSerif-Italic.ttf",
+      "destination": "rigtools/canvas_design/canvas-fonts/InstrumentSerif-Italic.ttf",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/InstrumentSerif-Italic.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/InstrumentSerif-Regular.ttf",
+      "destination": "rigtools/canvas_design/canvas-fonts/InstrumentSerif-Regular.ttf",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/InstrumentSerif-Regular.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/Italiana-OFL.txt",
+      "destination": "rigtools/canvas_design/canvas-fonts/Italiana-OFL.txt",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/Italiana-OFL.txt"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/Italiana-Regular.ttf",
+      "destination": "rigtools/canvas_design/canvas-fonts/Italiana-Regular.ttf",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/Italiana-Regular.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/JetBrainsMono-Bold.ttf",
+      "destination": "rigtools/canvas_design/canvas-fonts/JetBrainsMono-Bold.ttf",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/JetBrainsMono-Bold.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/JetBrainsMono-OFL.txt",
+      "destination": "rigtools/canvas_design/canvas-fonts/JetBrainsMono-OFL.txt",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/JetBrainsMono-OFL.txt"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/JetBrainsMono-Regular.ttf",
+      "destination": "rigtools/canvas_design/canvas-fonts/JetBrainsMono-Regular.ttf",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/JetBrainsMono-Regular.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/Jura-Light.ttf",
+      "destination": "rigtools/canvas_design/canvas-fonts/Jura-Light.ttf",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/Jura-Light.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/Jura-Medium.ttf",
+      "destination": "rigtools/canvas_design/canvas-fonts/Jura-Medium.ttf",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/Jura-Medium.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/Jura-OFL.txt",
+      "destination": "rigtools/canvas_design/canvas-fonts/Jura-OFL.txt",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/Jura-OFL.txt"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/LibreBaskerville-OFL.txt",
+      "destination": "rigtools/canvas_design/canvas-fonts/LibreBaskerville-OFL.txt",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/LibreBaskerville-OFL.txt"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/LibreBaskerville-Regular.ttf",
+      "destination": "rigtools/canvas_design/canvas-fonts/LibreBaskerville-Regular.ttf",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/LibreBaskerville-Regular.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/Lora-Bold.ttf",
+      "destination": "rigtools/canvas_design/canvas-fonts/Lora-Bold.ttf",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/Lora-Bold.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/Lora-BoldItalic.ttf",
+      "destination": "rigtools/canvas_design/canvas-fonts/Lora-BoldItalic.ttf",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/Lora-BoldItalic.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/Lora-Italic.ttf",
+      "destination": "rigtools/canvas_design/canvas-fonts/Lora-Italic.ttf",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/Lora-Italic.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/Lora-OFL.txt",
+      "destination": "rigtools/canvas_design/canvas-fonts/Lora-OFL.txt",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/Lora-OFL.txt"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/Lora-Regular.ttf",
+      "destination": "rigtools/canvas_design/canvas-fonts/Lora-Regular.ttf",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/Lora-Regular.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/NationalPark-Bold.ttf",
+      "destination": "rigtools/canvas_design/canvas-fonts/NationalPark-Bold.ttf",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/NationalPark-Bold.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/NationalPark-OFL.txt",
+      "destination": "rigtools/canvas_design/canvas-fonts/NationalPark-OFL.txt",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/NationalPark-OFL.txt"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/NationalPark-Regular.ttf",
+      "destination": "rigtools/canvas_design/canvas-fonts/NationalPark-Regular.ttf",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/NationalPark-Regular.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/NothingYouCouldDo-OFL.txt",
+      "destination": "rigtools/canvas_design/canvas-fonts/NothingYouCouldDo-OFL.txt",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/NothingYouCouldDo-OFL.txt"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/NothingYouCouldDo-Regular.ttf",
+      "destination": "rigtools/canvas_design/canvas-fonts/NothingYouCouldDo-Regular.ttf",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/NothingYouCouldDo-Regular.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/Outfit-Bold.ttf",
+      "destination": "rigtools/canvas_design/canvas-fonts/Outfit-Bold.ttf",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/Outfit-Bold.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/Outfit-OFL.txt",
+      "destination": "rigtools/canvas_design/canvas-fonts/Outfit-OFL.txt",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/Outfit-OFL.txt"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/Outfit-Regular.ttf",
+      "destination": "rigtools/canvas_design/canvas-fonts/Outfit-Regular.ttf",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/Outfit-Regular.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/PixelifySans-Medium.ttf",
+      "destination": "rigtools/canvas_design/canvas-fonts/PixelifySans-Medium.ttf",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/PixelifySans-Medium.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/PixelifySans-OFL.txt",
+      "destination": "rigtools/canvas_design/canvas-fonts/PixelifySans-OFL.txt",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/PixelifySans-OFL.txt"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/PoiretOne-OFL.txt",
+      "destination": "rigtools/canvas_design/canvas-fonts/PoiretOne-OFL.txt",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/PoiretOne-OFL.txt"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/PoiretOne-Regular.ttf",
+      "destination": "rigtools/canvas_design/canvas-fonts/PoiretOne-Regular.ttf",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/PoiretOne-Regular.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/RedHatMono-Bold.ttf",
+      "destination": "rigtools/canvas_design/canvas-fonts/RedHatMono-Bold.ttf",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/RedHatMono-Bold.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/RedHatMono-OFL.txt",
+      "destination": "rigtools/canvas_design/canvas-fonts/RedHatMono-OFL.txt",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/RedHatMono-OFL.txt"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/RedHatMono-Regular.ttf",
+      "destination": "rigtools/canvas_design/canvas-fonts/RedHatMono-Regular.ttf",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/RedHatMono-Regular.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/Silkscreen-OFL.txt",
+      "destination": "rigtools/canvas_design/canvas-fonts/Silkscreen-OFL.txt",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/Silkscreen-OFL.txt"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/Silkscreen-Regular.ttf",
+      "destination": "rigtools/canvas_design/canvas-fonts/Silkscreen-Regular.ttf",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/Silkscreen-Regular.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/SmoochSans-Medium.ttf",
+      "destination": "rigtools/canvas_design/canvas-fonts/SmoochSans-Medium.ttf",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/SmoochSans-Medium.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/SmoochSans-OFL.txt",
+      "destination": "rigtools/canvas_design/canvas-fonts/SmoochSans-OFL.txt",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/SmoochSans-OFL.txt"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/Tektur-Medium.ttf",
+      "destination": "rigtools/canvas_design/canvas-fonts/Tektur-Medium.ttf",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/Tektur-Medium.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/Tektur-OFL.txt",
+      "destination": "rigtools/canvas_design/canvas-fonts/Tektur-OFL.txt",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/Tektur-OFL.txt"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/Tektur-Regular.ttf",
+      "destination": "rigtools/canvas_design/canvas-fonts/Tektur-Regular.ttf",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/Tektur-Regular.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/WorkSans-Bold.ttf",
+      "destination": "rigtools/canvas_design/canvas-fonts/WorkSans-Bold.ttf",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/WorkSans-Bold.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/WorkSans-BoldItalic.ttf",
+      "destination": "rigtools/canvas_design/canvas-fonts/WorkSans-BoldItalic.ttf",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/WorkSans-BoldItalic.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/WorkSans-Italic.ttf",
+      "destination": "rigtools/canvas_design/canvas-fonts/WorkSans-Italic.ttf",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/WorkSans-Italic.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/WorkSans-OFL.txt",
+      "destination": "rigtools/canvas_design/canvas-fonts/WorkSans-OFL.txt",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/WorkSans-OFL.txt"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/WorkSans-Regular.ttf",
+      "destination": "rigtools/canvas_design/canvas-fonts/WorkSans-Regular.ttf",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/WorkSans-Regular.ttf"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/YoungSerif-OFL.txt",
+      "destination": "rigtools/canvas_design/canvas-fonts/YoungSerif-OFL.txt",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/YoungSerif-OFL.txt"
+    },
+    {
+      "source": "scripts/canvas_design/canvas-fonts/YoungSerif-Regular.ttf",
+      "destination": "rigtools/canvas_design/canvas-fonts/YoungSerif-Regular.ttf",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/canvas-design/canvas-fonts/YoungSerif-Regular.ttf"
+    }
+  ]
+}

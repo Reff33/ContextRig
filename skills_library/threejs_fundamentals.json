@@ -1,0 +1,44 @@
+{
+  "id": "threejs_fundamentals",
+  "name": "threejs-fundamentals",
+  "description": "Three.js scene setup: scenes and fog, cameras, the renderer and tone mapping, the animation loop, object hierarchies, transforms, core math and cleanup, on WebGL or with WebGPU and TSL. Use when creating a scene from scratch, configuring a camera or renderer, handling resize, or arranging objects.",
+  "category": "video",
+  "token_saver": true,
+  "origin": "upstream",
+  "author": "CloudAI-X",
+  "repo": "CloudAI-X/threejs-skills",
+  "url": "https://github.com/CloudAI-X/threejs-skills",
+  "license": "MIT",
+  "upstream_skill": "skills/threejs-fundamentals/SKILL.md",
+  "upstream_skill_url": "https://raw.githubusercontent.com/CloudAI-X/threejs-skills/main/skills/threejs-fundamentals/SKILL.md",
+  "refresh_instructions": true,
+  "upstream_base": "https://raw.githubusercontent.com/CloudAI-X/threejs-skills/main/skills/threejs-fundamentals/",
+  "upstream_sha": "4c46aea2167d94c6990466dbf72029dc80a58861cc0e18ec5f07d85380db4204",
+  "upstream_files": [
+    {
+      "source": "scripts/threejs_fundamentals/SKILL.md",
+      "rel": "SKILL.md",
+      "url": "https://raw.githubusercontent.com/CloudAI-X/threejs-skills/main/skills/threejs-fundamentals/SKILL.md"
+    }
+  ],
+  "ai_instructions": "# Three.js Fundamentals\n\nTargets three.js r186. Examples use WebGLRenderer; the WebGPU and TSL section uses WebGPURenderer.\n\n**Quick Start**\n\n```javascript\nimport * as THREE from \"three\";\n\nconst renderer = new THREE.WebGLRenderer({ antialias: true });\nrenderer.setPixelRatio(window.devicePixelRatio);\nrenderer.setSize(window.innerWidth, window.innerHeight);\ndocument.body.appendChild(renderer.domElement);\n\nconst scene = new THREE.Scene();\nscene.background = new THREE.Color(0x111318);\n\nconst camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);\ncamera.position.set(0, 1.5, 5);\n\nconst cube = new THREE.Mesh(\n  new THREE.BoxGeometry(1, 1, 1),\n  new THREE.MeshStandardMaterial({ color: 0x3a86ff }),\n);\nscene.add(cube);\nconst light = new THREE.DirectionalLight(0xffffff, 2);\nlight.position.set(3, 4, 5); // shines from its position toward the origin\nscene.add(light);\nscene.add(new THREE.AmbientLight(0xffffff, 0.4));\n\nconst timer = new THREE.Timer();\ntimer.connect(document); // freezes the delta while the tab is hidden\n\nfunction animate() {\n  timer.update(); // advance the timer first thing each frame\n  cube.rotation.y += timer.getDelta(); // seconds since the previous frame\n  renderer.render(scene, camera);\n}\nrenderer.setAnimationLoop(animate);\n\nwindow.addEventListener(\"resize\", () => {\n  camera.aspect = window.innerWidth / window.innerHeight;\n  camera.updateProjectionMatrix();\n  renderer.setSize(window.innerWidth, window.innerHeight);\n});\n```\n\nWithout a bundler, the browser loads three.js as ES modules through an import map; this is the map for the WebGLRenderer examples above:\n\n```html\n<script type=\"importmap\">\n{\n  \"imports\": {\n    \"three\": \"https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js\",\n    \"three/addons/\": \"https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/\"\n  }\n}\n</script>\n```\n\nFor WebGPURenderer work, map all four keys — `three.tsl.js` imports `three/webgpu`, so the map fails without that entry:\n\n```html\n<script type=\"importmap\">\n{\n  \"imports\": {\n    \"three\": \"https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.webgpu.js\",\n    \"three/webgpu\": \"https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.webgpu.js\",\n    \"three/tsl\": \"https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.tsl.js\",\n    \"three/addons/\": \"https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/\"\n  }\n}\n</script>\n```\n\n**Scene**\n\n```javascript\nconst scene = new THREE.Scene();\n\nscene.background = new THREE.Color(0x111318); // solid color\nscene.fog = new THREE.Fog(0x111318, 1, 100); // linear fog: near, far\nscene.fog = new THREE.FogExp2(0x111318, 0.02); // exponential fog: density (pick one)\n```\n\n- `scene.background` also accepts a `CubeTexture`, or a `Texture` whose `mapping` is `THREE.EquirectangularReflectionMapping`; a plain unmapped texture is drawn as a flat screen-filling quad, not a skybox.\n- `scene.environment` lights `MeshStandardMaterial` and `MeshPhysicalMaterial` on both renderers, and `MeshLambertMaterial` and `MeshPhongMaterial` on WebGLRenderer only. `scene.environmentIntensity` scales it — `material.envMapIntensity` scales only `material.envMap`. See threejs-loaders for HDR environments.\n\n**Cameras**\n\n(Full guide: rigtools/threejs_fundamentals/SKILL.md)",
+  "claude_command": {
+    "name": "threejs-fundamentals",
+    "content": "# /threejs-fundamentals\n\n# Three.js Fundamentals\n\nTargets three.js r186. Examples use WebGLRenderer; the WebGPU and TSL section uses WebGPURenderer.\n\n**Quick Start**\n\n```javascript\nimport * as THREE from \"three\";\n\nconst renderer = new THREE.WebGLRenderer({ antialias: true });\nrenderer.setPixelRatio(window.devicePixelRatio);\nrenderer.setSize(window.innerWidth, window.innerHeight);\ndocument.body.appendChild(renderer.domElement);\n\nconst scene = new THREE.Scene();\nscene.background = new THREE.Color(0x111318);\n\nconst camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);\ncamera.position.set(0, 1.5, 5);\n\nconst cube = new THREE.Mesh(\n  new THREE.BoxGeometry(1, 1, 1),\n  new THREE.MeshStandardMaterial({ color: 0x3a86ff }),\n);\nscene.add(cube);\nconst light = new THREE.DirectionalLight(0xffffff, 2);\nlight.position.set(3, 4, 5); // shines from its position toward the origin\nscene.add(light);\nscene.add(new THREE.AmbientLight(0xffffff, 0.4));\n\nconst timer = new THREE.Timer();\ntimer.connect(document); // freezes the delta while the tab is hidden\n\nfunction animate() {\n  timer.update(); // advance the timer first thing each frame\n  cube.rotation.y += timer.getDelta(); // seconds since the previous frame\n  renderer.render(scene, camera);\n}\nrenderer.setAnimationLoop(animate);\n\nwindow.addEventListener(\"resize\", () => {\n  camera.aspect = window.innerWidth / window.innerHeight;\n  camera.updateProjectionMatrix();\n  renderer.setSize(window.innerWidth, window.innerHeight);\n});\n```\n\nWithout a bundler, the browser loads three.js as ES modules through an import map; this is the map for the WebGLRenderer examples above:\n\n```html\n<script type=\"importmap\">\n{\n  \"imports\": {\n    \"three\": \"https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js\",\n    \"three/addons/\": \"https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/\"\n  }\n}\n</script>\n```\n\nFor WebGPURenderer work, map all four keys — `three.tsl.js` imports `three/webgpu`, so the map fails without that entry:\n\n```html\n<script type=\"importmap\">\n{\n  \"imports\": {\n    \"three\": \"https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.webgpu.js\",\n    \"three/webgpu\": \"https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.webgpu.js\",\n    \"three/tsl\": \"https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.tsl.js\",\n    \"three/addons/\": \"https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/\"\n  }\n}\n</script>\n```\n\n**Scene**\n\n```javascript\nconst scene = new THREE.Scene();\n\nscene.background = new THREE.Color(0x111318); // solid color\nscene.fog = new THREE.Fog(0x111318, 1, 100); // linear fog: near, far\nscene.fog = new THREE.FogExp2(0x111318, 0.02); // exponential fog: density (pick one)\n```\n\n- `scene.background` also accepts a `CubeTexture`, or a `Texture` whose `mapping` is `THREE.EquirectangularReflectionMapping`; a plain unmapped texture is drawn as a flat screen-filling quad, not a skybox.\n- `scene.environment` lights `MeshStandardMaterial` and `MeshPhysicalMaterial` on both renderers, and `MeshLambertMaterial` and `MeshPhongMaterial` on WebGLRenderer only. `scene.environmentIntensity` scales it — `material.envMapIntensity` scales only `material.envMap`. See threejs-loaders for HDR environments.\n\n**Cameras**\n\n(Full guide: rigtools/threejs_fundamentals/SKILL.md)"
+  },
+  "dependencies": {
+    "npm": [],
+    "pip": []
+  },
+  "mcp_servers": [],
+  "gitignore": [
+    "rigtools/"
+  ],
+  "files_to_copy": [
+    {
+      "source": "scripts/threejs_fundamentals/SKILL.md",
+      "destination": "rigtools/threejs_fundamentals/SKILL.md",
+      "remote_url": "https://raw.githubusercontent.com/CloudAI-X/threejs-skills/main/skills/threejs-fundamentals/SKILL.md"
+    }
+  ]
+}

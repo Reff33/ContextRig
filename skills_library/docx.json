@@ -1,0 +1,646 @@
+{
+  "id": "docx",
+  "name": "docx",
+  "description": "Use this skill whenever the user wants to create, read, edit, or manipulate Word documents (.docx files) or Word templates (.dotx files). Triggers include: any mention of 'Word doc', 'word document', '.docx', '.dotx', or requests to produce professional documents with formatting like tables of contents, headings, page numbers, or letterheads. Also use when extracting or reorganizing content from .docx or .dotx files, inserting or replacing images in documents, performing find-and-replace in Word files, working with tracked changes or comments, or converting content into a polished Word document. If the user asks for a 'report', 'memo', 'letter', 'template', or similar deliverable as a Word or .docx file, use this skill. Do NOT use for PDFs, spreadsheets, Google Docs, or general coding tasks unrelated to document generation.",
+  "category": "workflow",
+  "token_saver": true,
+  "origin": "upstream",
+  "author": "anthropics",
+  "repo": "anthropics/skills",
+  "url": "https://github.com/anthropics/skills",
+  "license": "see upstream",
+  "upstream_skill": "skills/docx/SKILL.md",
+  "upstream_skill_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/SKILL.md",
+  "refresh_instructions": true,
+  "upstream_base": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/",
+  "upstream_sha": "d166fdfe71fd3175bed377dfa9a195575c36f23659a6988a4612c74873f945ef",
+  "upstream_files": [
+    {
+      "source": "scripts/docx/SKILL.md",
+      "rel": "SKILL.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/SKILL.md"
+    },
+    {
+      "source": "scripts/docx/LICENSE.txt",
+      "rel": "LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/LICENSE.txt"
+    },
+    {
+      "source": "scripts/docx/scripts/__init__.py",
+      "rel": "scripts/__init__.py",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/__init__.py"
+    },
+    {
+      "source": "scripts/docx/scripts/accept_changes.py",
+      "rel": "scripts/accept_changes.py",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/accept_changes.py"
+    },
+    {
+      "source": "scripts/docx/scripts/comment.py",
+      "rel": "scripts/comment.py",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/comment.py"
+    },
+    {
+      "source": "scripts/docx/scripts/merge_runs.py",
+      "rel": "scripts/merge_runs.py",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/merge_runs.py"
+    },
+    {
+      "source": "scripts/docx/scripts/office/helpers/__init__.py",
+      "rel": "scripts/office/helpers/__init__.py",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/helpers/__init__.py"
+    },
+    {
+      "source": "scripts/docx/scripts/office/helpers/pptx_chart.py",
+      "rel": "scripts/office/helpers/pptx_chart.py",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/helpers/pptx_chart.py"
+    },
+    {
+      "source": "scripts/docx/scripts/office/helpers/pptx_slide.py",
+      "rel": "scripts/office/helpers/pptx_slide.py",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/helpers/pptx_slide.py"
+    },
+    {
+      "source": "scripts/docx/scripts/office/helpers/pptx_theme.py",
+      "rel": "scripts/office/helpers/pptx_theme.py",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/helpers/pptx_theme.py"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-chart.xsd",
+      "rel": "scripts/office/schemas/ISO-IEC29500-4_2016/dml-chart.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-chart.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-chartDrawing.xsd",
+      "rel": "scripts/office/schemas/ISO-IEC29500-4_2016/dml-chartDrawing.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-chartDrawing.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-diagram.xsd",
+      "rel": "scripts/office/schemas/ISO-IEC29500-4_2016/dml-diagram.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-diagram.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-lockedCanvas.xsd",
+      "rel": "scripts/office/schemas/ISO-IEC29500-4_2016/dml-lockedCanvas.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-lockedCanvas.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-main.xsd",
+      "rel": "scripts/office/schemas/ISO-IEC29500-4_2016/dml-main.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-main.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-picture.xsd",
+      "rel": "scripts/office/schemas/ISO-IEC29500-4_2016/dml-picture.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-picture.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-spreadsheetDrawing.xsd",
+      "rel": "scripts/office/schemas/ISO-IEC29500-4_2016/dml-spreadsheetDrawing.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-spreadsheetDrawing.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-wordprocessingDrawing.xsd",
+      "rel": "scripts/office/schemas/ISO-IEC29500-4_2016/dml-wordprocessingDrawing.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-wordprocessingDrawing.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/ISO-IEC29500-4_2016/pml.xsd",
+      "rel": "scripts/office/schemas/ISO-IEC29500-4_2016/pml.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/pml.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-additionalCharacteristics.xsd",
+      "rel": "scripts/office/schemas/ISO-IEC29500-4_2016/shared-additionalCharacteristics.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-additionalCharacteristics.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-bibliography.xsd",
+      "rel": "scripts/office/schemas/ISO-IEC29500-4_2016/shared-bibliography.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-bibliography.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-commonSimpleTypes.xsd",
+      "rel": "scripts/office/schemas/ISO-IEC29500-4_2016/shared-commonSimpleTypes.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-commonSimpleTypes.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlDataProperties.xsd",
+      "rel": "scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlDataProperties.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlDataProperties.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlSchemaProperties.xsd",
+      "rel": "scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlSchemaProperties.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlSchemaProperties.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesCustom.xsd",
+      "rel": "scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesCustom.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesCustom.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesExtended.xsd",
+      "rel": "scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesExtended.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesExtended.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesVariantTypes.xsd",
+      "rel": "scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesVariantTypes.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesVariantTypes.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-math.xsd",
+      "rel": "scripts/office/schemas/ISO-IEC29500-4_2016/shared-math.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-math.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-relationshipReference.xsd",
+      "rel": "scripts/office/schemas/ISO-IEC29500-4_2016/shared-relationshipReference.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-relationshipReference.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/ISO-IEC29500-4_2016/sml.xsd",
+      "rel": "scripts/office/schemas/ISO-IEC29500-4_2016/sml.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/sml.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-main.xsd",
+      "rel": "scripts/office/schemas/ISO-IEC29500-4_2016/vml-main.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-main.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-officeDrawing.xsd",
+      "rel": "scripts/office/schemas/ISO-IEC29500-4_2016/vml-officeDrawing.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-officeDrawing.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-presentationDrawing.xsd",
+      "rel": "scripts/office/schemas/ISO-IEC29500-4_2016/vml-presentationDrawing.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-presentationDrawing.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-spreadsheetDrawing.xsd",
+      "rel": "scripts/office/schemas/ISO-IEC29500-4_2016/vml-spreadsheetDrawing.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-spreadsheetDrawing.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-wordprocessingDrawing.xsd",
+      "rel": "scripts/office/schemas/ISO-IEC29500-4_2016/vml-wordprocessingDrawing.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-wordprocessingDrawing.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/ISO-IEC29500-4_2016/wml.xsd",
+      "rel": "scripts/office/schemas/ISO-IEC29500-4_2016/wml.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/wml.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/ISO-IEC29500-4_2016/xml.xsd",
+      "rel": "scripts/office/schemas/ISO-IEC29500-4_2016/xml.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/xml.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/ecma/fouth-edition/opc-contentTypes.xsd",
+      "rel": "scripts/office/schemas/ecma/fouth-edition/opc-contentTypes.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/ecma/fouth-edition/opc-contentTypes.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/ecma/fouth-edition/opc-coreProperties.xsd",
+      "rel": "scripts/office/schemas/ecma/fouth-edition/opc-coreProperties.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/ecma/fouth-edition/opc-coreProperties.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/ecma/fouth-edition/opc-digSig.xsd",
+      "rel": "scripts/office/schemas/ecma/fouth-edition/opc-digSig.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/ecma/fouth-edition/opc-digSig.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/ecma/fouth-edition/opc-relationships.xsd",
+      "rel": "scripts/office/schemas/ecma/fouth-edition/opc-relationships.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/ecma/fouth-edition/opc-relationships.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/mce/mc.xsd",
+      "rel": "scripts/office/schemas/mce/mc.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/mce/mc.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/microsoft/wml-2010.xsd",
+      "rel": "scripts/office/schemas/microsoft/wml-2010.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/microsoft/wml-2010.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/microsoft/wml-2012.xsd",
+      "rel": "scripts/office/schemas/microsoft/wml-2012.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/microsoft/wml-2012.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/microsoft/wml-2018.xsd",
+      "rel": "scripts/office/schemas/microsoft/wml-2018.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/microsoft/wml-2018.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/microsoft/wml-cex-2018.xsd",
+      "rel": "scripts/office/schemas/microsoft/wml-cex-2018.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/microsoft/wml-cex-2018.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/microsoft/wml-cid-2016.xsd",
+      "rel": "scripts/office/schemas/microsoft/wml-cid-2016.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/microsoft/wml-cid-2016.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/microsoft/wml-sdtdatahash-2020.xsd",
+      "rel": "scripts/office/schemas/microsoft/wml-sdtdatahash-2020.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/microsoft/wml-sdtdatahash-2020.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/microsoft/wml-symex-2015.xsd",
+      "rel": "scripts/office/schemas/microsoft/wml-symex-2015.xsd",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/microsoft/wml-symex-2015.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/soffice.py",
+      "rel": "scripts/office/soffice.py",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/soffice.py"
+    },
+    {
+      "source": "scripts/docx/scripts/office/validate.py",
+      "rel": "scripts/office/validate.py",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/validate.py"
+    },
+    {
+      "source": "scripts/docx/scripts/office/validators/__init__.py",
+      "rel": "scripts/office/validators/__init__.py",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/validators/__init__.py"
+    },
+    {
+      "source": "scripts/docx/scripts/office/validators/base.py",
+      "rel": "scripts/office/validators/base.py",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/validators/base.py"
+    },
+    {
+      "source": "scripts/docx/scripts/office/validators/docx.py",
+      "rel": "scripts/office/validators/docx.py",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/validators/docx.py"
+    },
+    {
+      "source": "scripts/docx/scripts/office/validators/pptx.py",
+      "rel": "scripts/office/validators/pptx.py",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/validators/pptx.py"
+    },
+    {
+      "source": "scripts/docx/scripts/office/validators/redlining.py",
+      "rel": "scripts/office/validators/redlining.py",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/validators/redlining.py"
+    },
+    {
+      "source": "scripts/docx/scripts/templates/comments.xml",
+      "rel": "scripts/templates/comments.xml",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/templates/comments.xml"
+    },
+    {
+      "source": "scripts/docx/scripts/templates/commentsExtended.xml",
+      "rel": "scripts/templates/commentsExtended.xml",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/templates/commentsExtended.xml"
+    },
+    {
+      "source": "scripts/docx/scripts/templates/commentsExtensible.xml",
+      "rel": "scripts/templates/commentsExtensible.xml",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/templates/commentsExtensible.xml"
+    },
+    {
+      "source": "scripts/docx/scripts/templates/commentsIds.xml",
+      "rel": "scripts/templates/commentsIds.xml",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/templates/commentsIds.xml"
+    },
+    {
+      "source": "scripts/docx/scripts/templates/people.xml",
+      "rel": "scripts/templates/people.xml",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/templates/people.xml"
+    }
+  ],
+  "ai_instructions": "# DOCX creation, editing, and analysis\n\nA `.docx` is a ZIP archive of XML files. Choose your approach by task:\n\n| Task | Approach |\n|---|---|\n| **Create** a new document | Write a `docx` (npm) script — see gotchas below |\n| **Edit** an existing document | unpack → edit `word/document.xml` → `zip` (docx-js cannot open existing files) |\n| **Read** content | `pandoc -t markdown file.docx` |\n\n> Script paths below are relative to this skill's directory.\n\n**Creating with docx-js — gotchas**\n\n`docx` is preinstalled — do not run `npm install` first; write the script and `require('docx')` directly. Only if that require fails: `npm install docx`. The model knows the API; these are the footguns:\n\n- **Page size defaults to A4.** For US Letter set `page: { size: { width: 12240, height: 15840 } }` (DXA; 1440 = 1″).\n- **Landscape:** pass portrait dimensions and `orientation: PageOrientation.LANDSCAPE` — docx-js swaps width/height internally.\n- **Tables need dual widths:** set `columnWidths` on the table AND `width` on every cell, both in `WidthType.DXA` (PERCENTAGE breaks in Google Docs). Column widths must sum to the table width.\n- **Table shading:** use `ShadingType.CLEAR`, never `SOLID` (renders black).\n- **Lists:** never insert `•` literally; use a `numbering` config with `LevelFormat.BULLET`.\n- **`ImageRun` requires `type:`** (`\"png\"`, `\"jpg\"`, …).\n- **`PageBreak` must be inside a `Paragraph`.**\n- **Never use `\\n`** — use separate `Paragraph` elements.\n- **Headings:** style every level you use (`title`, `heading1`, `heading2`…) in `styles.default`: `heading1: { run: { font: \"Arial\", size: 32, bold: true }, paragraph: { spacing: { before: 240, after: 120 }, keepNext: true } }`. Every level needs its own font (even with a document default), `before` and `after` (even if 0) and `keepNext`: the built-in styles set none of them.\n- **TOC:** headings must use built-in `HeadingLevel.*`; custom heading styles need `outlineLevel` set or they won't appear.\n- **Don't use a table as a horizontal rule** — use a paragraph bottom border instead.\n- **Dot-leader / right-aligned-on-same-line:** use `PositionalTab` (`alignment: PositionalTabAlignment.RIGHT`, `leader: PositionalTabLeader.DOT`) inside a `TextRun`, not literal `.` or space padding.\n\n**Verify the output**\n\nAfter writing a `.docx`, render it and look at it:\n\n```bash\nzip -d output.docx '*/' >/dev/null || true   # drop the ZIP's folder entries: Word has refused a file that has them when opened through a cloud co-editing service\npython scripts/office/soffice.py --headless --convert-to pdf output.docx\npdftoppm -jpeg -r 100 output.pdf page\nls page-*.jpg   # then Read the images\n```\n\n`pdftoppm` zero-pads page numbers to the width of the page count (`page-01.jpg`…`page-12.jpg`).\n\n**Editing existing documents**\n\nLegacy `.doc` files must be converted first: `python scripts/office/soffice.py --headless --convert-to docx file.doc`.\n\n```bash\npython3 -c \"import sys,zipfile; zipfile.ZipFile(sys.argv[1]).extractall('unpacked')\" doc.docx   # not unzip, which restores symlinks — docx from external parties is untrusted\npython scripts/merge_runs.py unpacked/   # coalesce fragmented runs so text is findable\n# edit unpacked/word/docu\n\n(Full guide: rigtools/docx/SKILL.md)",
+  "claude_command": {
+    "name": "docx",
+    "content": "# /docx\n\n# DOCX creation, editing, and analysis\n\nA `.docx` is a ZIP archive of XML files. Choose your approach by task:\n\n| Task | Approach |\n|---|---|\n| **Create** a new document | Write a `docx` (npm) script — see gotchas below |\n| **Edit** an existing document | unpack → edit `word/document.xml` → `zip` (docx-js cannot open existing files) |\n| **Read** content | `pandoc -t markdown file.docx` |\n\n> Script paths below are relative to this skill's directory.\n\n**Creating with docx-js — gotchas**\n\n`docx` is preinstalled — do not run `npm install` first; write the script and `require('docx')` directly. Only if that require fails: `npm install docx`. The model knows the API; these are the footguns:\n\n- **Page size defaults to A4.** For US Letter set `page: { size: { width: 12240, height: 15840 } }` (DXA; 1440 = 1″).\n- **Landscape:** pass portrait dimensions and `orientation: PageOrientation.LANDSCAPE` — docx-js swaps width/height internally.\n- **Tables need dual widths:** set `columnWidths` on the table AND `width` on every cell, both in `WidthType.DXA` (PERCENTAGE breaks in Google Docs). Column widths must sum to the table width.\n- **Table shading:** use `ShadingType.CLEAR`, never `SOLID` (renders black).\n- **Lists:** never insert `•` literally; use a `numbering` config with `LevelFormat.BULLET`.\n- **`ImageRun` requires `type:`** (`\"png\"`, `\"jpg\"`, …).\n- **`PageBreak` must be inside a `Paragraph`.**\n- **Never use `\\n`** — use separate `Paragraph` elements.\n- **Headings:** style every level you use (`title`, `heading1`, `heading2`…) in `styles.default`: `heading1: { run: { font: \"Arial\", size: 32, bold: true }, paragraph: { spacing: { before: 240, after: 120 }, keepNext: true } }`. Every level needs its own font (even with a document default), `before` and `after` (even if 0) and `keepNext`: the built-in styles set none of them.\n- **TOC:** headings must use built-in `HeadingLevel.*`; custom heading styles need `outlineLevel` set or they won't appear.\n- **Don't use a table as a horizontal rule** — use a paragraph bottom border instead.\n- **Dot-leader / right-aligned-on-same-line:** use `PositionalTab` (`alignment: PositionalTabAlignment.RIGHT`, `leader: PositionalTabLeader.DOT`) inside a `TextRun`, not literal `.` or space padding.\n\n**Verify the output**\n\nAfter writing a `.docx`, render it and look at it:\n\n```bash\nzip -d output.docx '*/' >/dev/null || true   # drop the ZIP's folder entries: Word has refused a file that has them when opened through a cloud co-editing service\npython scripts/office/soffice.py --headless --convert-to pdf output.docx\npdftoppm -jpeg -r 100 output.pdf page\nls page-*.jpg   # then Read the images\n```\n\n`pdftoppm` zero-pads page numbers to the width of the page count (`page-01.jpg`…`page-12.jpg`).\n\n**Editing existing documents**\n\nLegacy `.doc` files must be converted first: `python scripts/office/soffice.py --headless --convert-to docx file.doc`.\n\n```bash\npython3 -c \"import sys,zipfile; zipfile.ZipFile(sys.argv[1]).extractall('unpacked')\" doc.docx   # not unzip, which restores symlinks — docx from external parties is untrusted\npython scripts/merge_runs.py unpacked/   # coalesce fragmented runs so text is findable\n# edit unpacked/word/docu\n\n(Full guide: rigtools/docx/SKILL.md)"
+  },
+  "dependencies": {
+    "npm": [
+      "docx"
+    ],
+    "pip": []
+  },
+  "mcp_servers": [],
+  "gitignore": [
+    "rigtools/"
+  ],
+  "files_to_copy": [
+    {
+      "source": "scripts/docx/SKILL.md",
+      "destination": "rigtools/docx/SKILL.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/SKILL.md"
+    },
+    {
+      "source": "scripts/docx/LICENSE.txt",
+      "destination": "rigtools/docx/LICENSE.txt",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/LICENSE.txt"
+    },
+    {
+      "source": "scripts/docx/scripts/__init__.py",
+      "destination": "rigtools/docx/scripts/__init__.py",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/__init__.py"
+    },
+    {
+      "source": "scripts/docx/scripts/accept_changes.py",
+      "destination": "rigtools/docx/scripts/accept_changes.py",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/accept_changes.py"
+    },
+    {
+      "source": "scripts/docx/scripts/comment.py",
+      "destination": "rigtools/docx/scripts/comment.py",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/comment.py"
+    },
+    {
+      "source": "scripts/docx/scripts/merge_runs.py",
+      "destination": "rigtools/docx/scripts/merge_runs.py",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/merge_runs.py"
+    },
+    {
+      "source": "scripts/docx/scripts/office/helpers/__init__.py",
+      "destination": "rigtools/docx/scripts/office/helpers/__init__.py",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/helpers/__init__.py"
+    },
+    {
+      "source": "scripts/docx/scripts/office/helpers/pptx_chart.py",
+      "destination": "rigtools/docx/scripts/office/helpers/pptx_chart.py",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/helpers/pptx_chart.py"
+    },
+    {
+      "source": "scripts/docx/scripts/office/helpers/pptx_slide.py",
+      "destination": "rigtools/docx/scripts/office/helpers/pptx_slide.py",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/helpers/pptx_slide.py"
+    },
+    {
+      "source": "scripts/docx/scripts/office/helpers/pptx_theme.py",
+      "destination": "rigtools/docx/scripts/office/helpers/pptx_theme.py",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/helpers/pptx_theme.py"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-chart.xsd",
+      "destination": "rigtools/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-chart.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-chart.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-chartDrawing.xsd",
+      "destination": "rigtools/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-chartDrawing.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-chartDrawing.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-diagram.xsd",
+      "destination": "rigtools/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-diagram.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-diagram.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-lockedCanvas.xsd",
+      "destination": "rigtools/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-lockedCanvas.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-lockedCanvas.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-main.xsd",
+      "destination": "rigtools/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-main.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-main.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-picture.xsd",
+      "destination": "rigtools/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-picture.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-picture.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-spreadsheetDrawing.xsd",
+      "destination": "rigtools/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-spreadsheetDrawing.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-spreadsheetDrawing.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-wordprocessingDrawing.xsd",
+      "destination": "rigtools/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-wordprocessingDrawing.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-wordprocessingDrawing.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/ISO-IEC29500-4_2016/pml.xsd",
+      "destination": "rigtools/docx/scripts/office/schemas/ISO-IEC29500-4_2016/pml.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/pml.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-additionalCharacteristics.xsd",
+      "destination": "rigtools/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-additionalCharacteristics.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-additionalCharacteristics.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-bibliography.xsd",
+      "destination": "rigtools/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-bibliography.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-bibliography.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-commonSimpleTypes.xsd",
+      "destination": "rigtools/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-commonSimpleTypes.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-commonSimpleTypes.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlDataProperties.xsd",
+      "destination": "rigtools/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlDataProperties.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlDataProperties.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlSchemaProperties.xsd",
+      "destination": "rigtools/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlSchemaProperties.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-customXmlSchemaProperties.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesCustom.xsd",
+      "destination": "rigtools/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesCustom.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesCustom.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesExtended.xsd",
+      "destination": "rigtools/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesExtended.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesExtended.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesVariantTypes.xsd",
+      "destination": "rigtools/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesVariantTypes.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-documentPropertiesVariantTypes.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-math.xsd",
+      "destination": "rigtools/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-math.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-math.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-relationshipReference.xsd",
+      "destination": "rigtools/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-relationshipReference.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/shared-relationshipReference.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/ISO-IEC29500-4_2016/sml.xsd",
+      "destination": "rigtools/docx/scripts/office/schemas/ISO-IEC29500-4_2016/sml.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/sml.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-main.xsd",
+      "destination": "rigtools/docx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-main.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-main.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-officeDrawing.xsd",
+      "destination": "rigtools/docx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-officeDrawing.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-officeDrawing.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-presentationDrawing.xsd",
+      "destination": "rigtools/docx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-presentationDrawing.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-presentationDrawing.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-spreadsheetDrawing.xsd",
+      "destination": "rigtools/docx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-spreadsheetDrawing.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-spreadsheetDrawing.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-wordprocessingDrawing.xsd",
+      "destination": "rigtools/docx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-wordprocessingDrawing.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/vml-wordprocessingDrawing.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/ISO-IEC29500-4_2016/wml.xsd",
+      "destination": "rigtools/docx/scripts/office/schemas/ISO-IEC29500-4_2016/wml.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/wml.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/ISO-IEC29500-4_2016/xml.xsd",
+      "destination": "rigtools/docx/scripts/office/schemas/ISO-IEC29500-4_2016/xml.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/ISO-IEC29500-4_2016/xml.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/ecma/fouth-edition/opc-contentTypes.xsd",
+      "destination": "rigtools/docx/scripts/office/schemas/ecma/fouth-edition/opc-contentTypes.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/ecma/fouth-edition/opc-contentTypes.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/ecma/fouth-edition/opc-coreProperties.xsd",
+      "destination": "rigtools/docx/scripts/office/schemas/ecma/fouth-edition/opc-coreProperties.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/ecma/fouth-edition/opc-coreProperties.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/ecma/fouth-edition/opc-digSig.xsd",
+      "destination": "rigtools/docx/scripts/office/schemas/ecma/fouth-edition/opc-digSig.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/ecma/fouth-edition/opc-digSig.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/ecma/fouth-edition/opc-relationships.xsd",
+      "destination": "rigtools/docx/scripts/office/schemas/ecma/fouth-edition/opc-relationships.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/ecma/fouth-edition/opc-relationships.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/mce/mc.xsd",
+      "destination": "rigtools/docx/scripts/office/schemas/mce/mc.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/mce/mc.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/microsoft/wml-2010.xsd",
+      "destination": "rigtools/docx/scripts/office/schemas/microsoft/wml-2010.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/microsoft/wml-2010.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/microsoft/wml-2012.xsd",
+      "destination": "rigtools/docx/scripts/office/schemas/microsoft/wml-2012.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/microsoft/wml-2012.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/microsoft/wml-2018.xsd",
+      "destination": "rigtools/docx/scripts/office/schemas/microsoft/wml-2018.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/microsoft/wml-2018.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/microsoft/wml-cex-2018.xsd",
+      "destination": "rigtools/docx/scripts/office/schemas/microsoft/wml-cex-2018.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/microsoft/wml-cex-2018.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/microsoft/wml-cid-2016.xsd",
+      "destination": "rigtools/docx/scripts/office/schemas/microsoft/wml-cid-2016.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/microsoft/wml-cid-2016.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/microsoft/wml-sdtdatahash-2020.xsd",
+      "destination": "rigtools/docx/scripts/office/schemas/microsoft/wml-sdtdatahash-2020.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/microsoft/wml-sdtdatahash-2020.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/schemas/microsoft/wml-symex-2015.xsd",
+      "destination": "rigtools/docx/scripts/office/schemas/microsoft/wml-symex-2015.xsd",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/schemas/microsoft/wml-symex-2015.xsd"
+    },
+    {
+      "source": "scripts/docx/scripts/office/soffice.py",
+      "destination": "rigtools/docx/scripts/office/soffice.py",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/soffice.py"
+    },
+    {
+      "source": "scripts/docx/scripts/office/validate.py",
+      "destination": "rigtools/docx/scripts/office/validate.py",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/validate.py"
+    },
+    {
+      "source": "scripts/docx/scripts/office/validators/__init__.py",
+      "destination": "rigtools/docx/scripts/office/validators/__init__.py",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/validators/__init__.py"
+    },
+    {
+      "source": "scripts/docx/scripts/office/validators/base.py",
+      "destination": "rigtools/docx/scripts/office/validators/base.py",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/validators/base.py"
+    },
+    {
+      "source": "scripts/docx/scripts/office/validators/docx.py",
+      "destination": "rigtools/docx/scripts/office/validators/docx.py",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/validators/docx.py"
+    },
+    {
+      "source": "scripts/docx/scripts/office/validators/pptx.py",
+      "destination": "rigtools/docx/scripts/office/validators/pptx.py",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/validators/pptx.py"
+    },
+    {
+      "source": "scripts/docx/scripts/office/validators/redlining.py",
+      "destination": "rigtools/docx/scripts/office/validators/redlining.py",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/office/validators/redlining.py"
+    },
+    {
+      "source": "scripts/docx/scripts/templates/comments.xml",
+      "destination": "rigtools/docx/scripts/templates/comments.xml",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/templates/comments.xml"
+    },
+    {
+      "source": "scripts/docx/scripts/templates/commentsExtended.xml",
+      "destination": "rigtools/docx/scripts/templates/commentsExtended.xml",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/templates/commentsExtended.xml"
+    },
+    {
+      "source": "scripts/docx/scripts/templates/commentsExtensible.xml",
+      "destination": "rigtools/docx/scripts/templates/commentsExtensible.xml",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/templates/commentsExtensible.xml"
+    },
+    {
+      "source": "scripts/docx/scripts/templates/commentsIds.xml",
+      "destination": "rigtools/docx/scripts/templates/commentsIds.xml",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/templates/commentsIds.xml"
+    },
+    {
+      "source": "scripts/docx/scripts/templates/people.xml",
+      "destination": "rigtools/docx/scripts/templates/people.xml",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/docx/scripts/templates/people.xml"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "id": "threejs_geometry",
+  "name": "threejs-geometry",
+  "description": "Creating and shaping three.js geometry: built-in shapes, 3D text, vertex buffers and attributes, merging, instancing, batching, point clouds and lines, on WebGL or with WebGPU and TSL. Use when building 3D shapes or text, custom vertex data, custom meshes, instanced meshes, or point clouds.",
+  "category": "video",
+  "token_saver": true,
+  "origin": "upstream",
+  "author": "CloudAI-X",
+  "repo": "CloudAI-X/threejs-skills",
+  "url": "https://github.com/CloudAI-X/threejs-skills",
+  "license": "MIT",
+  "upstream_skill": "skills/threejs-geometry/SKILL.md",
+  "upstream_skill_url": "https://raw.githubusercontent.com/CloudAI-X/threejs-skills/main/skills/threejs-geometry/SKILL.md",
+  "refresh_instructions": true,
+  "upstream_base": "https://raw.githubusercontent.com/CloudAI-X/threejs-skills/main/skills/threejs-geometry/",
+  "upstream_sha": "722be186c897c2daad78b96f851d1cf445896a2349842d5e83dede73d42b6d7e",
+  "upstream_files": [
+    {
+      "source": "scripts/threejs_geometry/SKILL.md",
+      "rel": "SKILL.md",
+      "url": "https://raw.githubusercontent.com/CloudAI-X/threejs-skills/main/skills/threejs-geometry/SKILL.md"
+    }
+  ],
+  "ai_instructions": "# Three.js Geometry\n\nTargets three.js r186. Examples use WebGLRenderer; the WebGPU and TSL section uses WebGPURenderer.\n\n**Quick Start**\n\n```javascript\nimport * as THREE from \"three\";\n\nconst renderer = new THREE.WebGLRenderer({ antialias: true });\nrenderer.setPixelRatio(window.devicePixelRatio);\nrenderer.setSize(window.innerWidth, window.innerHeight);\ndocument.body.appendChild(renderer.domElement);\n\nconst scene = new THREE.Scene();\n\nconst camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 100);\ncamera.position.set(0, 0, 5);\n\n// A geometry is the shape; many meshes can share one geometry instance\nconst mesh = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshNormalMaterial());\nscene.add(mesh);\n\nrenderer.setAnimationLoop(animate);\n\nfunction animate() {\n  mesh.rotation.y += 0.01;\n  renderer.render(scene, camera);\n}\n```\n\n**Built-in Geometries**\n\n**Basic Shapes**\n\n```javascript\nnew THREE.BoxGeometry(1, 1, 1); // width, height, depth, widthSegments, heightSegments, depthSegments\nnew THREE.SphereGeometry(1, 32, 16); // radius, widthSegments, heightSegments, phiStart, phiLength, thetaStart, thetaLength\nnew THREE.SphereGeometry(1, 32, 16, 0, Math.PI); // half sphere (phi sweep, cut through the poles)\nnew THREE.SphereGeometry(1, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2); // dome (cut at the equator)\nnew THREE.PlaneGeometry(10, 10, 1, 1); // width, height, widthSegments, heightSegments\nnew THREE.CircleGeometry(1, 32); // radius, segments, thetaStart, thetaLength\nnew THREE.CylinderGeometry(1, 1, 2, 32); // radiusTop, radiusBottom, height, radialSegments, heightSegments, openEnded, thetaStart, thetaLength\nnew THREE.CylinderGeometry(1, 1, 2, 6); // hexagonal prism\nnew THREE.ConeGeometry(1, 2, 32); // radius, height, radialSegments, heightSegments, openEnded, thetaStart, thetaLength\nnew THREE.TorusGeometry(1, 0.4, 16, 100); // radius, tube, radialSegments, tubularSegments, arc, thetaStart, thetaLength\nnew THREE.TorusGeometry(1, 0.4, 16, 100, Math.PI); // half arc\nnew THREE.TorusKnotGeometry(1, 0.4, 100, 16, 2, 3); // radius, tube, tubularSegments, radialSegments, p, q\nnew THREE.RingGeometry(0.5, 1, 32, 1); // innerRadius, outerRadius, thetaSegments, phiSegments, thetaStart, thetaLength\n```\n\n**Advanced Shapes**\n\n```javascript\nnew THREE.CapsuleGeometry(0.5, 1, 4, 8, 1); // radius, height (the middle section only), capSegments, radialSegments, heightSegments\n\n// radius, detail - each detail level subdivides every face\nnew THREE.IcosahedronGeometry(1, 0); // 20 faces at detail 0\nnew THREE.DodecahedronGeometry(1, 0);\nnew THREE.OctahedronGeometry(1, 0);\nnew THREE.TetrahedronGeometry(1, 0);\n\n// Polyhedron - flat vertices array, indices, radius, detail\nconst vertices = [1, 1, 1, -1, -1, 1, -1, 1, -1, 1, -1, -1];\nconst indices = [2, 1, 0, 0, 3, 2, 1, 3, 0, 2, 3, 1];\nnew THREE.PolyhedronGeometry(vertices, indices, 1, 0);\n```\n\n**Path-Based Shapes**\n\n```javascript\n// Lathe - a Vector2 profile rotated around the Y axis: points, segments, phiStart, phiLength\nconst profile = [\n  new THREE.Vector2(0, 0), new THREE.Vector2(0.5, 0), new THREE.Vector2(0.5, 1), new THREE.Vector2(0, 1),\n];\nnew THREE.LatheGeometry(profile, 32);\n\n// Extru\n\n(Full guide: rigtools/threejs_geometry/SKILL.md)",
+  "claude_command": {
+    "name": "threejs-geometry",
+    "content": "# /threejs-geometry\n\n# Three.js Geometry\n\nTargets three.js r186. Examples use WebGLRenderer; the WebGPU and TSL section uses WebGPURenderer.\n\n**Quick Start**\n\n```javascript\nimport * as THREE from \"three\";\n\nconst renderer = new THREE.WebGLRenderer({ antialias: true });\nrenderer.setPixelRatio(window.devicePixelRatio);\nrenderer.setSize(window.innerWidth, window.innerHeight);\ndocument.body.appendChild(renderer.domElement);\n\nconst scene = new THREE.Scene();\n\nconst camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 100);\ncamera.position.set(0, 0, 5);\n\n// A geometry is the shape; many meshes can share one geometry instance\nconst mesh = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshNormalMaterial());\nscene.add(mesh);\n\nrenderer.setAnimationLoop(animate);\n\nfunction animate() {\n  mesh.rotation.y += 0.01;\n  renderer.render(scene, camera);\n}\n```\n\n**Built-in Geometries**\n\n**Basic Shapes**\n\n```javascript\nnew THREE.BoxGeometry(1, 1, 1); // width, height, depth, widthSegments, heightSegments, depthSegments\nnew THREE.SphereGeometry(1, 32, 16); // radius, widthSegments, heightSegments, phiStart, phiLength, thetaStart, thetaLength\nnew THREE.SphereGeometry(1, 32, 16, 0, Math.PI); // half sphere (phi sweep, cut through the poles)\nnew THREE.SphereGeometry(1, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2); // dome (cut at the equator)\nnew THREE.PlaneGeometry(10, 10, 1, 1); // width, height, widthSegments, heightSegments\nnew THREE.CircleGeometry(1, 32); // radius, segments, thetaStart, thetaLength\nnew THREE.CylinderGeometry(1, 1, 2, 32); // radiusTop, radiusBottom, height, radialSegments, heightSegments, openEnded, thetaStart, thetaLength\nnew THREE.CylinderGeometry(1, 1, 2, 6); // hexagonal prism\nnew THREE.ConeGeometry(1, 2, 32); // radius, height, radialSegments, heightSegments, openEnded, thetaStart, thetaLength\nnew THREE.TorusGeometry(1, 0.4, 16, 100); // radius, tube, radialSegments, tubularSegments, arc, thetaStart, thetaLength\nnew THREE.TorusGeometry(1, 0.4, 16, 100, Math.PI); // half arc\nnew THREE.TorusKnotGeometry(1, 0.4, 100, 16, 2, 3); // radius, tube, tubularSegments, radialSegments, p, q\nnew THREE.RingGeometry(0.5, 1, 32, 1); // innerRadius, outerRadius, thetaSegments, phiSegments, thetaStart, thetaLength\n```\n\n**Advanced Shapes**\n\n```javascript\nnew THREE.CapsuleGeometry(0.5, 1, 4, 8, 1); // radius, height (the middle section only), capSegments, radialSegments, heightSegments\n\n// radius, detail - each detail level subdivides every face\nnew THREE.IcosahedronGeometry(1, 0); // 20 faces at detail 0\nnew THREE.DodecahedronGeometry(1, 0);\nnew THREE.OctahedronGeometry(1, 0);\nnew THREE.TetrahedronGeometry(1, 0);\n\n// Polyhedron - flat vertices array, indices, radius, detail\nconst vertices = [1, 1, 1, -1, -1, 1, -1, 1, -1, 1, -1, -1];\nconst indices = [2, 1, 0, 0, 3, 2, 1, 3, 0, 2, 3, 1];\nnew THREE.PolyhedronGeometry(vertices, indices, 1, 0);\n```\n\n**Path-Based Shapes**\n\n```javascript\n// Lathe - a Vector2 profile rotated around the Y axis: points, segments, phiStart, phiLength\nconst profile = [\n  new THREE.Vector2(0, 0), new THREE.Vector2(0.5, 0), new THREE.Vector2(0.5, 1), new THREE.Vector2(0, 1),\n];\nnew THREE.LatheGeometry(profile, 32);\n\n// Extru\n\n(Full guide: rigtools/threejs_geometry/SKILL.md)"
+  },
+  "dependencies": {
+    "npm": [],
+    "pip": []
+  },
+  "mcp_servers": [],
+  "gitignore": [
+    "rigtools/"
+  ],
+  "files_to_copy": [
+    {
+      "source": "scripts/threejs_geometry/SKILL.md",
+      "destination": "rigtools/threejs_geometry/SKILL.md",
+      "remote_url": "https://raw.githubusercontent.com/CloudAI-X/threejs-skills/main/skills/threejs-geometry/SKILL.md"
+    }
+  ]
+}

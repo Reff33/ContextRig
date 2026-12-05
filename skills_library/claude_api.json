@@ -1,0 +1,1144 @@
+{
+  "id": "claude_api",
+  "name": "claude-api",
+  "description": "|-",
+  "category": "workflow",
+  "token_saver": true,
+  "origin": "upstream",
+  "author": "anthropics",
+  "repo": "anthropics/skills",
+  "url": "https://github.com/anthropics/skills",
+  "license": "see upstream",
+  "upstream_skill": "skills/claude-api/SKILL.md",
+  "upstream_skill_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/SKILL.md",
+  "refresh_instructions": true,
+  "upstream_base": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/",
+  "upstream_sha": "323c2915419368f9702822379dbb61740407eaf5315f88018d3d2da5a08c0fa9",
+  "upstream_files": [
+    {
+      "source": "scripts/claude_api/SKILL.md",
+      "rel": "SKILL.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/SKILL.md"
+    },
+    {
+      "source": "scripts/claude_api/LICENSE.txt",
+      "rel": "LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/LICENSE.txt"
+    },
+    {
+      "source": "scripts/claude_api/csharp/claude-api/README.md",
+      "rel": "csharp/claude-api/README.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/csharp/claude-api/README.md"
+    },
+    {
+      "source": "scripts/claude_api/csharp/claude-api/batches.md",
+      "rel": "csharp/claude-api/batches.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/csharp/claude-api/batches.md"
+    },
+    {
+      "source": "scripts/claude_api/csharp/claude-api/files-api.md",
+      "rel": "csharp/claude-api/files-api.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/csharp/claude-api/files-api.md"
+    },
+    {
+      "source": "scripts/claude_api/csharp/claude-api/opentelemetry.md",
+      "rel": "csharp/claude-api/opentelemetry.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/csharp/claude-api/opentelemetry.md"
+    },
+    {
+      "source": "scripts/claude_api/csharp/claude-api/streaming.md",
+      "rel": "csharp/claude-api/streaming.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/csharp/claude-api/streaming.md"
+    },
+    {
+      "source": "scripts/claude_api/csharp/claude-api/tool-use.md",
+      "rel": "csharp/claude-api/tool-use.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/csharp/claude-api/tool-use.md"
+    },
+    {
+      "source": "scripts/claude_api/curl/examples.md",
+      "rel": "curl/examples.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/curl/examples.md"
+    },
+    {
+      "source": "scripts/claude_api/curl/managed-agents.md",
+      "rel": "curl/managed-agents.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/curl/managed-agents.md"
+    },
+    {
+      "source": "scripts/claude_api/go/claude-api/README.md",
+      "rel": "go/claude-api/README.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/go/claude-api/README.md"
+    },
+    {
+      "source": "scripts/claude_api/go/claude-api/files-api.md",
+      "rel": "go/claude-api/files-api.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/go/claude-api/files-api.md"
+    },
+    {
+      "source": "scripts/claude_api/go/claude-api/opentelemetry.md",
+      "rel": "go/claude-api/opentelemetry.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/go/claude-api/opentelemetry.md"
+    },
+    {
+      "source": "scripts/claude_api/go/claude-api/streaming.md",
+      "rel": "go/claude-api/streaming.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/go/claude-api/streaming.md"
+    },
+    {
+      "source": "scripts/claude_api/go/claude-api/tool-use.md",
+      "rel": "go/claude-api/tool-use.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/go/claude-api/tool-use.md"
+    },
+    {
+      "source": "scripts/claude_api/go/managed-agents/README.md",
+      "rel": "go/managed-agents/README.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/go/managed-agents/README.md"
+    },
+    {
+      "source": "scripts/claude_api/java/claude-api/README.md",
+      "rel": "java/claude-api/README.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/java/claude-api/README.md"
+    },
+    {
+      "source": "scripts/claude_api/java/claude-api/files-api.md",
+      "rel": "java/claude-api/files-api.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/java/claude-api/files-api.md"
+    },
+    {
+      "source": "scripts/claude_api/java/claude-api/opentelemetry.md",
+      "rel": "java/claude-api/opentelemetry.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/java/claude-api/opentelemetry.md"
+    },
+    {
+      "source": "scripts/claude_api/java/claude-api/streaming.md",
+      "rel": "java/claude-api/streaming.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/java/claude-api/streaming.md"
+    },
+    {
+      "source": "scripts/claude_api/java/claude-api/tool-use.md",
+      "rel": "java/claude-api/tool-use.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/java/claude-api/tool-use.md"
+    },
+    {
+      "source": "scripts/claude_api/java/managed-agents/README.md",
+      "rel": "java/managed-agents/README.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/java/managed-agents/README.md"
+    },
+    {
+      "source": "scripts/claude_api/php/claude-api/README.md",
+      "rel": "php/claude-api/README.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/php/claude-api/README.md"
+    },
+    {
+      "source": "scripts/claude_api/php/claude-api/batches.md",
+      "rel": "php/claude-api/batches.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/php/claude-api/batches.md"
+    },
+    {
+      "source": "scripts/claude_api/php/claude-api/files-api.md",
+      "rel": "php/claude-api/files-api.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/php/claude-api/files-api.md"
+    },
+    {
+      "source": "scripts/claude_api/php/claude-api/opentelemetry.md",
+      "rel": "php/claude-api/opentelemetry.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/php/claude-api/opentelemetry.md"
+    },
+    {
+      "source": "scripts/claude_api/php/claude-api/streaming.md",
+      "rel": "php/claude-api/streaming.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/php/claude-api/streaming.md"
+    },
+    {
+      "source": "scripts/claude_api/php/claude-api/tool-use.md",
+      "rel": "php/claude-api/tool-use.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/php/claude-api/tool-use.md"
+    },
+    {
+      "source": "scripts/claude_api/php/managed-agents/README.md",
+      "rel": "php/managed-agents/README.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/php/managed-agents/README.md"
+    },
+    {
+      "source": "scripts/claude_api/python/claude-api/README.md",
+      "rel": "python/claude-api/README.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/python/claude-api/README.md"
+    },
+    {
+      "source": "scripts/claude_api/python/claude-api/batches.md",
+      "rel": "python/claude-api/batches.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/python/claude-api/batches.md"
+    },
+    {
+      "source": "scripts/claude_api/python/claude-api/files-api.md",
+      "rel": "python/claude-api/files-api.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/python/claude-api/files-api.md"
+    },
+    {
+      "source": "scripts/claude_api/python/claude-api/opentelemetry.md",
+      "rel": "python/claude-api/opentelemetry.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/python/claude-api/opentelemetry.md"
+    },
+    {
+      "source": "scripts/claude_api/python/claude-api/sdk-upgrade.md",
+      "rel": "python/claude-api/sdk-upgrade.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/python/claude-api/sdk-upgrade.md"
+    },
+    {
+      "source": "scripts/claude_api/python/claude-api/streaming.md",
+      "rel": "python/claude-api/streaming.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/python/claude-api/streaming.md"
+    },
+    {
+      "source": "scripts/claude_api/python/claude-api/tool-use.md",
+      "rel": "python/claude-api/tool-use.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/python/claude-api/tool-use.md"
+    },
+    {
+      "source": "scripts/claude_api/python/managed-agents/README.md",
+      "rel": "python/managed-agents/README.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/python/managed-agents/README.md"
+    },
+    {
+      "source": "scripts/claude_api/ruby/claude-api/README.md",
+      "rel": "ruby/claude-api/README.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/ruby/claude-api/README.md"
+    },
+    {
+      "source": "scripts/claude_api/ruby/claude-api/opentelemetry.md",
+      "rel": "ruby/claude-api/opentelemetry.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/ruby/claude-api/opentelemetry.md"
+    },
+    {
+      "source": "scripts/claude_api/ruby/claude-api/streaming.md",
+      "rel": "ruby/claude-api/streaming.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/ruby/claude-api/streaming.md"
+    },
+    {
+      "source": "scripts/claude_api/ruby/claude-api/tool-use.md",
+      "rel": "ruby/claude-api/tool-use.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/ruby/claude-api/tool-use.md"
+    },
+    {
+      "source": "scripts/claude_api/ruby/managed-agents/README.md",
+      "rel": "ruby/managed-agents/README.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/ruby/managed-agents/README.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/admin-api.md",
+      "rel": "shared/admin-api.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/admin-api.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/agent-design.md",
+      "rel": "shared/agent-design.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/agent-design.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/anthropic-cli.md",
+      "rel": "shared/anthropic-cli.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/anthropic-cli.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/api-version-migration.md",
+      "rel": "shared/api-version-migration.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/api-version-migration.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/claude-platform-on-aws.md",
+      "rel": "shared/claude-platform-on-aws.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/claude-platform-on-aws.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/cost-optimization.md",
+      "rel": "shared/cost-optimization.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/cost-optimization.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/error-codes.md",
+      "rel": "shared/error-codes.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/error-codes.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/evals/build-eval.md",
+      "rel": "shared/evals/build-eval.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/evals/build-eval.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/evals/cost-hillclimb.md",
+      "rel": "shared/evals/cost-hillclimb.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/evals/cost-hillclimb.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/evals/eval-audit.md",
+      "rel": "shared/evals/eval-audit.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/evals/eval-audit.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/evals/eval-hillclimb.md",
+      "rel": "shared/evals/eval-hillclimb.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/evals/eval-hillclimb.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/evals/report/SCHEMA.md",
+      "rel": "shared/evals/report/SCHEMA.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/evals/report/SCHEMA.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/evals/report/build-report-lite.mjs",
+      "rel": "shared/evals/report/build-report-lite.mjs",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/evals/report/build-report-lite.mjs"
+    },
+    {
+      "source": "scripts/claude_api/shared/evals/report/runner-scaffold.mjs",
+      "rel": "shared/evals/report/runner-scaffold.mjs",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/evals/report/runner-scaffold.mjs"
+    },
+    {
+      "source": "scripts/claude_api/shared/google-cloud-anthropic-managed.md",
+      "rel": "shared/google-cloud-anthropic-managed.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/google-cloud-anthropic-managed.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/latency-optimization.md",
+      "rel": "shared/latency-optimization.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/latency-optimization.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/latency-optimization/latency_probe.py",
+      "rel": "shared/latency-optimization/latency_probe.py",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/latency-optimization/latency_probe.py"
+    },
+    {
+      "source": "scripts/claude_api/shared/latency-optimization/levers.md",
+      "rel": "shared/latency-optimization/levers.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/latency-optimization/levers.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/latency-optimization/measuring.md",
+      "rel": "shared/latency-optimization/measuring.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/latency-optimization/measuring.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/latency-optimization/search.md",
+      "rel": "shared/latency-optimization/search.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/latency-optimization/search.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/live-sources.md",
+      "rel": "shared/live-sources.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/live-sources.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/managed-agents-api-reference.md",
+      "rel": "shared/managed-agents-api-reference.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-api-reference.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/managed-agents-client-patterns.md",
+      "rel": "shared/managed-agents-client-patterns.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-client-patterns.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/managed-agents-core.md",
+      "rel": "shared/managed-agents-core.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-core.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/managed-agents-environments.md",
+      "rel": "shared/managed-agents-environments.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-environments.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/managed-agents-events.md",
+      "rel": "shared/managed-agents-events.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-events.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/managed-agents-memory.md",
+      "rel": "shared/managed-agents-memory.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-memory.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/managed-agents-multiagent.md",
+      "rel": "shared/managed-agents-multiagent.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-multiagent.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/managed-agents-onboarding-from-quickstart.md",
+      "rel": "shared/managed-agents-onboarding-from-quickstart.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-onboarding-from-quickstart.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/managed-agents-onboarding-from-url.md",
+      "rel": "shared/managed-agents-onboarding-from-url.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-onboarding-from-url.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/managed-agents-onboarding.md",
+      "rel": "shared/managed-agents-onboarding.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-onboarding.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/managed-agents-outcomes.md",
+      "rel": "shared/managed-agents-outcomes.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-outcomes.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/managed-agents-overview.md",
+      "rel": "shared/managed-agents-overview.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-overview.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/managed-agents-quickstarts/bug-hunter.md",
+      "rel": "shared/managed-agents-quickstarts/bug-hunter.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-quickstarts/bug-hunter.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/managed-agents-quickstarts/contract-tracker.md",
+      "rel": "shared/managed-agents-quickstarts/contract-tracker.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-quickstarts/contract-tracker.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/managed-agents-quickstarts/data-analyst.md",
+      "rel": "shared/managed-agents-quickstarts/data-analyst.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-quickstarts/data-analyst.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/managed-agents-quickstarts/deep-researcher.md",
+      "rel": "shared/managed-agents-quickstarts/deep-researcher.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-quickstarts/deep-researcher.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/managed-agents-quickstarts/field-monitor.md",
+      "rel": "shared/managed-agents-quickstarts/field-monitor.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-quickstarts/field-monitor.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/managed-agents-quickstarts/incident-commander.md",
+      "rel": "shared/managed-agents-quickstarts/incident-commander.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-quickstarts/incident-commander.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/managed-agents-quickstarts/sprint-retro-facilitator.md",
+      "rel": "shared/managed-agents-quickstarts/sprint-retro-facilitator.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-quickstarts/sprint-retro-facilitator.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/managed-agents-quickstarts/stock-watchlist-scanner.md",
+      "rel": "shared/managed-agents-quickstarts/stock-watchlist-scanner.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-quickstarts/stock-watchlist-scanner.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/managed-agents-quickstarts/structured-extractor.md",
+      "rel": "shared/managed-agents-quickstarts/structured-extractor.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-quickstarts/structured-extractor.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/managed-agents-quickstarts/support-agent.md",
+      "rel": "shared/managed-agents-quickstarts/support-agent.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-quickstarts/support-agent.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/managed-agents-quickstarts/support-to-eng-escalator.md",
+      "rel": "shared/managed-agents-quickstarts/support-to-eng-escalator.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-quickstarts/support-to-eng-escalator.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/managed-agents-quickstarts/video-explainer-maker.md",
+      "rel": "shared/managed-agents-quickstarts/video-explainer-maker.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-quickstarts/video-explainer-maker.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/managed-agents-scheduled-deployments.md",
+      "rel": "shared/managed-agents-scheduled-deployments.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-scheduled-deployments.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/managed-agents-self-hosted-sandboxes.md",
+      "rel": "shared/managed-agents-self-hosted-sandboxes.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-self-hosted-sandboxes.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/managed-agents-tools.md",
+      "rel": "shared/managed-agents-tools.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-tools.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/managed-agents-webhooks.md",
+      "rel": "shared/managed-agents-webhooks.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-webhooks.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/message-threads.md",
+      "rel": "shared/message-threads.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/message-threads.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/model-migration.md",
+      "rel": "shared/model-migration.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/model-migration.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/models.md",
+      "rel": "shared/models.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/models.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/opentelemetry.md",
+      "rel": "shared/opentelemetry.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/opentelemetry.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/platform-availability.md",
+      "rel": "shared/platform-availability.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/platform-availability.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/preserved-thinking-migration.md",
+      "rel": "shared/preserved-thinking-migration.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/preserved-thinking-migration.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/preserved-thinking-migration/causes.md",
+      "rel": "shared/preserved-thinking-migration/causes.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/preserved-thinking-migration/causes.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/preserved-thinking-migration/drop_block_probe.py",
+      "rel": "shared/preserved-thinking-migration/drop_block_probe.py",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/preserved-thinking-migration/drop_block_probe.py"
+    },
+    {
+      "source": "scripts/claude_api/shared/preserved-thinking-migration/prefix_diff.py",
+      "rel": "shared/preserved-thinking-migration/prefix_diff.py",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/preserved-thinking-migration/prefix_diff.py"
+    },
+    {
+      "source": "scripts/claude_api/shared/prompt-audit.md",
+      "rel": "shared/prompt-audit.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/prompt-audit.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/prompt-caching.md",
+      "rel": "shared/prompt-caching.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/prompt-caching.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/token-counting.md",
+      "rel": "shared/token-counting.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/token-counting.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/tool-use-concepts.md",
+      "rel": "shared/tool-use-concepts.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/tool-use-concepts.md"
+    },
+    {
+      "source": "scripts/claude_api/typescript/claude-api/README.md",
+      "rel": "typescript/claude-api/README.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/typescript/claude-api/README.md"
+    },
+    {
+      "source": "scripts/claude_api/typescript/claude-api/batches.md",
+      "rel": "typescript/claude-api/batches.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/typescript/claude-api/batches.md"
+    },
+    {
+      "source": "scripts/claude_api/typescript/claude-api/files-api.md",
+      "rel": "typescript/claude-api/files-api.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/typescript/claude-api/files-api.md"
+    },
+    {
+      "source": "scripts/claude_api/typescript/claude-api/opentelemetry.md",
+      "rel": "typescript/claude-api/opentelemetry.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/typescript/claude-api/opentelemetry.md"
+    },
+    {
+      "source": "scripts/claude_api/typescript/claude-api/streaming.md",
+      "rel": "typescript/claude-api/streaming.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/typescript/claude-api/streaming.md"
+    },
+    {
+      "source": "scripts/claude_api/typescript/claude-api/tool-use.md",
+      "rel": "typescript/claude-api/tool-use.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/typescript/claude-api/tool-use.md"
+    },
+    {
+      "source": "scripts/claude_api/typescript/managed-agents/README.md",
+      "rel": "typescript/managed-agents/README.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/typescript/managed-agents/README.md"
+    }
+  ],
+  "ai_instructions": "# Building LLM-Powered Applications with Claude\n\nThis skill helps you build LLM-powered applications with Claude. Choose the right surface based on your needs, detect the project language, then read the relevant language-specific documentation.\n\n**Before You Start**\n\nScan the target file (or, if no target file, the prompt and project) for non-Anthropic provider markers - `import openai`, `from openai`, `langchain_openai`, `OpenAI(`, `gpt-4`, `gpt-5`, file names like `agent-openai.py` or `*-generic.py`, or any explicit instruction to keep the code provider-neutral. If you find any, stop and tell the user that this skill produces Claude/Anthropic SDK code; ask whether they want to switch the file to Claude or want a non-Claude implementation. Do not edit a non-Anthropic file with Anthropic SDK calls. (Exception: the `prompt-audit` subcommand is non-interactive and does not stop here - it records non-Anthropic provider markers in its report's stated assumptions and never proposes switching a non-Anthropic file to the Anthropic SDK.)\n\n**Output Requirement**\n\nWhen the user asks you to add, modify, or implement a Claude feature, your code must call Claude through one of:\n\n1. **The official Anthropic SDK** for the project's language (`anthropic`, `@anthropic-ai/sdk`, `com.anthropic.*`, etc.). This is the default whenever a supported SDK exists for the project.\n2. **Raw HTTP** (`curl`, `requests`, `fetch`, `httpx`, etc.) - only when the user explicitly asks for cURL/REST/raw HTTP, the project is a shell/cURL project, or the language has no official SDK.\n\nNever mix the two - don't reach for `requests`/`fetch` in a Python or TypeScript project just because it feels lighter. Never fall back to OpenAI-compatible shims.\n\n**Never guess SDK usage.** Function names, class names, namespaces, method signatures, and import paths must come from explicit documentation - either the `{lang}/` files in this skill or the official SDK repositories or documentation links listed in `shared/live-sources.md`. If the binding you need is not explicitly documented in the skill files, fetch the relevant SDK repo from `shared/live-sources.md` before writing code. Do not infer Ruby/Java/Go/PHP/C# APIs from cURL shapes or from another language's SDK.\n\nIf you cannot call WebFetch yet and ToolSearch is among your tools, call ToolSearch with `select:WebFetch` first; of the tools it loads, call only the one named exactly `WebFetch`.\n\n**If fetching or repository access fails** (network restricted, timeouts, clone blocked): do not keep retrying - write code from the patterns and namespace/package tables in the `{lang}/` file, run the compiler or interpreter on it, and iterate on the error output. For statically-typed SDKs (C#, Java, Go) a compile-fix loop against local errors reaches working code faster than blocked network research.\n\n**Defaults**\n\nUnless the user requests otherwise:\n\nFor the Claude model version, please use Claude Opus 5.5, which you can access via the exact model string `claude-opus-5-5`. Please default to using adaptive thinking (`thinking: {type: \"adaptive\"}`) for anything remotely complicated. And finally, please default to streaming for any request that may involve\n\n(Full guide: rigtools/claude_api/SKILL.md)",
+  "claude_command": {
+    "name": "claude-api",
+    "content": "# /claude-api\n\n# Building LLM-Powered Applications with Claude\n\nThis skill helps you build LLM-powered applications with Claude. Choose the right surface based on your needs, detect the project language, then read the relevant language-specific documentation.\n\n**Before You Start**\n\nScan the target file (or, if no target file, the prompt and project) for non-Anthropic provider markers - `import openai`, `from openai`, `langchain_openai`, `OpenAI(`, `gpt-4`, `gpt-5`, file names like `agent-openai.py` or `*-generic.py`, or any explicit instruction to keep the code provider-neutral. If you find any, stop and tell the user that this skill produces Claude/Anthropic SDK code; ask whether they want to switch the file to Claude or want a non-Claude implementation. Do not edit a non-Anthropic file with Anthropic SDK calls. (Exception: the `prompt-audit` subcommand is non-interactive and does not stop here - it records non-Anthropic provider markers in its report's stated assumptions and never proposes switching a non-Anthropic file to the Anthropic SDK.)\n\n**Output Requirement**\n\nWhen the user asks you to add, modify, or implement a Claude feature, your code must call Claude through one of:\n\n1. **The official Anthropic SDK** for the project's language (`anthropic`, `@anthropic-ai/sdk`, `com.anthropic.*`, etc.). This is the default whenever a supported SDK exists for the project.\n2. **Raw HTTP** (`curl`, `requests`, `fetch`, `httpx`, etc.) - only when the user explicitly asks for cURL/REST/raw HTTP, the project is a shell/cURL project, or the language has no official SDK.\n\nNever mix the two - don't reach for `requests`/`fetch` in a Python or TypeScript project just because it feels lighter. Never fall back to OpenAI-compatible shims.\n\n**Never guess SDK usage.** Function names, class names, namespaces, method signatures, and import paths must come from explicit documentation - either the `{lang}/` files in this skill or the official SDK repositories or documentation links listed in `shared/live-sources.md`. If the binding you need is not explicitly documented in the skill files, fetch the relevant SDK repo from `shared/live-sources.md` before writing code. Do not infer Ruby/Java/Go/PHP/C# APIs from cURL shapes or from another language's SDK.\n\nIf you cannot call WebFetch yet and ToolSearch is among your tools, call ToolSearch with `select:WebFetch` first; of the tools it loads, call only the one named exactly `WebFetch`.\n\n**If fetching or repository access fails** (network restricted, timeouts, clone blocked): do not keep retrying - write code from the patterns and namespace/package tables in the `{lang}/` file, run the compiler or interpreter on it, and iterate on the error output. For statically-typed SDKs (C#, Java, Go) a compile-fix loop against local errors reaches working code faster than blocked network research.\n\n**Defaults**\n\nUnless the user requests otherwise:\n\nFor the Claude model version, please use Claude Opus 5.5, which you can access via the exact model string `claude-opus-5-5`. Please default to using adaptive thinking (`thinking: {type: \"adaptive\"}`) for anything remotely complicated. And finally, please default to streaming for any request that may involve\n\n(Full guide: rigtools/claude_api/SKILL.md)"
+  },
+  "dependencies": {
+    "npm": [],
+    "pip": []
+  },
+  "mcp_servers": [],
+  "gitignore": [
+    "rigtools/"
+  ],
+  "files_to_copy": [
+    {
+      "source": "scripts/claude_api/SKILL.md",
+      "destination": "rigtools/claude_api/SKILL.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/SKILL.md"
+    },
+    {
+      "source": "scripts/claude_api/LICENSE.txt",
+      "destination": "rigtools/claude_api/LICENSE.txt",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/LICENSE.txt"
+    },
+    {
+      "source": "scripts/claude_api/csharp/claude-api/README.md",
+      "destination": "rigtools/claude_api/csharp/claude-api/README.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/csharp/claude-api/README.md"
+    },
+    {
+      "source": "scripts/claude_api/csharp/claude-api/batches.md",
+      "destination": "rigtools/claude_api/csharp/claude-api/batches.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/csharp/claude-api/batches.md"
+    },
+    {
+      "source": "scripts/claude_api/csharp/claude-api/files-api.md",
+      "destination": "rigtools/claude_api/csharp/claude-api/files-api.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/csharp/claude-api/files-api.md"
+    },
+    {
+      "source": "scripts/claude_api/csharp/claude-api/opentelemetry.md",
+      "destination": "rigtools/claude_api/csharp/claude-api/opentelemetry.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/csharp/claude-api/opentelemetry.md"
+    },
+    {
+      "source": "scripts/claude_api/csharp/claude-api/streaming.md",
+      "destination": "rigtools/claude_api/csharp/claude-api/streaming.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/csharp/claude-api/streaming.md"
+    },
+    {
+      "source": "scripts/claude_api/csharp/claude-api/tool-use.md",
+      "destination": "rigtools/claude_api/csharp/claude-api/tool-use.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/csharp/claude-api/tool-use.md"
+    },
+    {
+      "source": "scripts/claude_api/curl/examples.md",
+      "destination": "rigtools/claude_api/curl/examples.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/curl/examples.md"
+    },
+    {
+      "source": "scripts/claude_api/curl/managed-agents.md",
+      "destination": "rigtools/claude_api/curl/managed-agents.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/curl/managed-agents.md"
+    },
+    {
+      "source": "scripts/claude_api/go/claude-api/README.md",
+      "destination": "rigtools/claude_api/go/claude-api/README.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/go/claude-api/README.md"
+    },
+    {
+      "source": "scripts/claude_api/go/claude-api/files-api.md",
+      "destination": "rigtools/claude_api/go/claude-api/files-api.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/go/claude-api/files-api.md"
+    },
+    {
+      "source": "scripts/claude_api/go/claude-api/opentelemetry.md",
+      "destination": "rigtools/claude_api/go/claude-api/opentelemetry.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/go/claude-api/opentelemetry.md"
+    },
+    {
+      "source": "scripts/claude_api/go/claude-api/streaming.md",
+      "destination": "rigtools/claude_api/go/claude-api/streaming.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/go/claude-api/streaming.md"
+    },
+    {
+      "source": "scripts/claude_api/go/claude-api/tool-use.md",
+      "destination": "rigtools/claude_api/go/claude-api/tool-use.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/go/claude-api/tool-use.md"
+    },
+    {
+      "source": "scripts/claude_api/go/managed-agents/README.md",
+      "destination": "rigtools/claude_api/go/managed-agents/README.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/go/managed-agents/README.md"
+    },
+    {
+      "source": "scripts/claude_api/java/claude-api/README.md",
+      "destination": "rigtools/claude_api/java/claude-api/README.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/java/claude-api/README.md"
+    },
+    {
+      "source": "scripts/claude_api/java/claude-api/files-api.md",
+      "destination": "rigtools/claude_api/java/claude-api/files-api.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/java/claude-api/files-api.md"
+    },
+    {
+      "source": "scripts/claude_api/java/claude-api/opentelemetry.md",
+      "destination": "rigtools/claude_api/java/claude-api/opentelemetry.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/java/claude-api/opentelemetry.md"
+    },
+    {
+      "source": "scripts/claude_api/java/claude-api/streaming.md",
+      "destination": "rigtools/claude_api/java/claude-api/streaming.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/java/claude-api/streaming.md"
+    },
+    {
+      "source": "scripts/claude_api/java/claude-api/tool-use.md",
+      "destination": "rigtools/claude_api/java/claude-api/tool-use.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/java/claude-api/tool-use.md"
+    },
+    {
+      "source": "scripts/claude_api/java/managed-agents/README.md",
+      "destination": "rigtools/claude_api/java/managed-agents/README.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/java/managed-agents/README.md"
+    },
+    {
+      "source": "scripts/claude_api/php/claude-api/README.md",
+      "destination": "rigtools/claude_api/php/claude-api/README.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/php/claude-api/README.md"
+    },
+    {
+      "source": "scripts/claude_api/php/claude-api/batches.md",
+      "destination": "rigtools/claude_api/php/claude-api/batches.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/php/claude-api/batches.md"
+    },
+    {
+      "source": "scripts/claude_api/php/claude-api/files-api.md",
+      "destination": "rigtools/claude_api/php/claude-api/files-api.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/php/claude-api/files-api.md"
+    },
+    {
+      "source": "scripts/claude_api/php/claude-api/opentelemetry.md",
+      "destination": "rigtools/claude_api/php/claude-api/opentelemetry.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/php/claude-api/opentelemetry.md"
+    },
+    {
+      "source": "scripts/claude_api/php/claude-api/streaming.md",
+      "destination": "rigtools/claude_api/php/claude-api/streaming.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/php/claude-api/streaming.md"
+    },
+    {
+      "source": "scripts/claude_api/php/claude-api/tool-use.md",
+      "destination": "rigtools/claude_api/php/claude-api/tool-use.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/php/claude-api/tool-use.md"
+    },
+    {
+      "source": "scripts/claude_api/php/managed-agents/README.md",
+      "destination": "rigtools/claude_api/php/managed-agents/README.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/php/managed-agents/README.md"
+    },
+    {
+      "source": "scripts/claude_api/python/claude-api/README.md",
+      "destination": "rigtools/claude_api/python/claude-api/README.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/python/claude-api/README.md"
+    },
+    {
+      "source": "scripts/claude_api/python/claude-api/batches.md",
+      "destination": "rigtools/claude_api/python/claude-api/batches.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/python/claude-api/batches.md"
+    },
+    {
+      "source": "scripts/claude_api/python/claude-api/files-api.md",
+      "destination": "rigtools/claude_api/python/claude-api/files-api.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/python/claude-api/files-api.md"
+    },
+    {
+      "source": "scripts/claude_api/python/claude-api/opentelemetry.md",
+      "destination": "rigtools/claude_api/python/claude-api/opentelemetry.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/python/claude-api/opentelemetry.md"
+    },
+    {
+      "source": "scripts/claude_api/python/claude-api/sdk-upgrade.md",
+      "destination": "rigtools/claude_api/python/claude-api/sdk-upgrade.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/python/claude-api/sdk-upgrade.md"
+    },
+    {
+      "source": "scripts/claude_api/python/claude-api/streaming.md",
+      "destination": "rigtools/claude_api/python/claude-api/streaming.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/python/claude-api/streaming.md"
+    },
+    {
+      "source": "scripts/claude_api/python/claude-api/tool-use.md",
+      "destination": "rigtools/claude_api/python/claude-api/tool-use.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/python/claude-api/tool-use.md"
+    },
+    {
+      "source": "scripts/claude_api/python/managed-agents/README.md",
+      "destination": "rigtools/claude_api/python/managed-agents/README.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/python/managed-agents/README.md"
+    },
+    {
+      "source": "scripts/claude_api/ruby/claude-api/README.md",
+      "destination": "rigtools/claude_api/ruby/claude-api/README.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/ruby/claude-api/README.md"
+    },
+    {
+      "source": "scripts/claude_api/ruby/claude-api/opentelemetry.md",
+      "destination": "rigtools/claude_api/ruby/claude-api/opentelemetry.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/ruby/claude-api/opentelemetry.md"
+    },
+    {
+      "source": "scripts/claude_api/ruby/claude-api/streaming.md",
+      "destination": "rigtools/claude_api/ruby/claude-api/streaming.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/ruby/claude-api/streaming.md"
+    },
+    {
+      "source": "scripts/claude_api/ruby/claude-api/tool-use.md",
+      "destination": "rigtools/claude_api/ruby/claude-api/tool-use.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/ruby/claude-api/tool-use.md"
+    },
+    {
+      "source": "scripts/claude_api/ruby/managed-agents/README.md",
+      "destination": "rigtools/claude_api/ruby/managed-agents/README.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/ruby/managed-agents/README.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/admin-api.md",
+      "destination": "rigtools/claude_api/shared/admin-api.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/admin-api.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/agent-design.md",
+      "destination": "rigtools/claude_api/shared/agent-design.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/agent-design.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/anthropic-cli.md",
+      "destination": "rigtools/claude_api/shared/anthropic-cli.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/anthropic-cli.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/api-version-migration.md",
+      "destination": "rigtools/claude_api/shared/api-version-migration.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/api-version-migration.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/claude-platform-on-aws.md",
+      "destination": "rigtools/claude_api/shared/claude-platform-on-aws.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/claude-platform-on-aws.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/cost-optimization.md",
+      "destination": "rigtools/claude_api/shared/cost-optimization.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/cost-optimization.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/error-codes.md",
+      "destination": "rigtools/claude_api/shared/error-codes.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/error-codes.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/evals/build-eval.md",
+      "destination": "rigtools/claude_api/shared/evals/build-eval.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/evals/build-eval.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/evals/cost-hillclimb.md",
+      "destination": "rigtools/claude_api/shared/evals/cost-hillclimb.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/evals/cost-hillclimb.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/evals/eval-audit.md",
+      "destination": "rigtools/claude_api/shared/evals/eval-audit.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/evals/eval-audit.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/evals/eval-hillclimb.md",
+      "destination": "rigtools/claude_api/shared/evals/eval-hillclimb.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/evals/eval-hillclimb.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/evals/report/SCHEMA.md",
+      "destination": "rigtools/claude_api/shared/evals/report/SCHEMA.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/evals/report/SCHEMA.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/evals/report/build-report-lite.mjs",
+      "destination": "rigtools/claude_api/shared/evals/report/build-report-lite.mjs",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/evals/report/build-report-lite.mjs"
+    },
+    {
+      "source": "scripts/claude_api/shared/evals/report/runner-scaffold.mjs",
+      "destination": "rigtools/claude_api/shared/evals/report/runner-scaffold.mjs",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/evals/report/runner-scaffold.mjs"
+    },
+    {
+      "source": "scripts/claude_api/shared/google-cloud-anthropic-managed.md",
+      "destination": "rigtools/claude_api/shared/google-cloud-anthropic-managed.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/google-cloud-anthropic-managed.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/latency-optimization.md",
+      "destination": "rigtools/claude_api/shared/latency-optimization.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/latency-optimization.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/latency-optimization/latency_probe.py",
+      "destination": "rigtools/claude_api/shared/latency-optimization/latency_probe.py",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/latency-optimization/latency_probe.py"
+    },
+    {
+      "source": "scripts/claude_api/shared/latency-optimization/levers.md",
+      "destination": "rigtools/claude_api/shared/latency-optimization/levers.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/latency-optimization/levers.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/latency-optimization/measuring.md",
+      "destination": "rigtools/claude_api/shared/latency-optimization/measuring.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/latency-optimization/measuring.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/latency-optimization/search.md",
+      "destination": "rigtools/claude_api/shared/latency-optimization/search.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/latency-optimization/search.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/live-sources.md",
+      "destination": "rigtools/claude_api/shared/live-sources.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/live-sources.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/managed-agents-api-reference.md",
+      "destination": "rigtools/claude_api/shared/managed-agents-api-reference.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-api-reference.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/managed-agents-client-patterns.md",
+      "destination": "rigtools/claude_api/shared/managed-agents-client-patterns.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-client-patterns.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/managed-agents-core.md",
+      "destination": "rigtools/claude_api/shared/managed-agents-core.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-core.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/managed-agents-environments.md",
+      "destination": "rigtools/claude_api/shared/managed-agents-environments.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-environments.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/managed-agents-events.md",
+      "destination": "rigtools/claude_api/shared/managed-agents-events.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-events.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/managed-agents-memory.md",
+      "destination": "rigtools/claude_api/shared/managed-agents-memory.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-memory.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/managed-agents-multiagent.md",
+      "destination": "rigtools/claude_api/shared/managed-agents-multiagent.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-multiagent.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/managed-agents-onboarding-from-quickstart.md",
+      "destination": "rigtools/claude_api/shared/managed-agents-onboarding-from-quickstart.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-onboarding-from-quickstart.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/managed-agents-onboarding-from-url.md",
+      "destination": "rigtools/claude_api/shared/managed-agents-onboarding-from-url.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-onboarding-from-url.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/managed-agents-onboarding.md",
+      "destination": "rigtools/claude_api/shared/managed-agents-onboarding.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-onboarding.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/managed-agents-outcomes.md",
+      "destination": "rigtools/claude_api/shared/managed-agents-outcomes.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-outcomes.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/managed-agents-overview.md",
+      "destination": "rigtools/claude_api/shared/managed-agents-overview.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-overview.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/managed-agents-quickstarts/bug-hunter.md",
+      "destination": "rigtools/claude_api/shared/managed-agents-quickstarts/bug-hunter.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-quickstarts/bug-hunter.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/managed-agents-quickstarts/contract-tracker.md",
+      "destination": "rigtools/claude_api/shared/managed-agents-quickstarts/contract-tracker.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-quickstarts/contract-tracker.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/managed-agents-quickstarts/data-analyst.md",
+      "destination": "rigtools/claude_api/shared/managed-agents-quickstarts/data-analyst.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-quickstarts/data-analyst.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/managed-agents-quickstarts/deep-researcher.md",
+      "destination": "rigtools/claude_api/shared/managed-agents-quickstarts/deep-researcher.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-quickstarts/deep-researcher.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/managed-agents-quickstarts/field-monitor.md",
+      "destination": "rigtools/claude_api/shared/managed-agents-quickstarts/field-monitor.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-quickstarts/field-monitor.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/managed-agents-quickstarts/incident-commander.md",
+      "destination": "rigtools/claude_api/shared/managed-agents-quickstarts/incident-commander.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-quickstarts/incident-commander.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/managed-agents-quickstarts/sprint-retro-facilitator.md",
+      "destination": "rigtools/claude_api/shared/managed-agents-quickstarts/sprint-retro-facilitator.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-quickstarts/sprint-retro-facilitator.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/managed-agents-quickstarts/stock-watchlist-scanner.md",
+      "destination": "rigtools/claude_api/shared/managed-agents-quickstarts/stock-watchlist-scanner.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-quickstarts/stock-watchlist-scanner.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/managed-agents-quickstarts/structured-extractor.md",
+      "destination": "rigtools/claude_api/shared/managed-agents-quickstarts/structured-extractor.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-quickstarts/structured-extractor.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/managed-agents-quickstarts/support-agent.md",
+      "destination": "rigtools/claude_api/shared/managed-agents-quickstarts/support-agent.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-quickstarts/support-agent.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/managed-agents-quickstarts/support-to-eng-escalator.md",
+      "destination": "rigtools/claude_api/shared/managed-agents-quickstarts/support-to-eng-escalator.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-quickstarts/support-to-eng-escalator.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/managed-agents-quickstarts/video-explainer-maker.md",
+      "destination": "rigtools/claude_api/shared/managed-agents-quickstarts/video-explainer-maker.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-quickstarts/video-explainer-maker.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/managed-agents-scheduled-deployments.md",
+      "destination": "rigtools/claude_api/shared/managed-agents-scheduled-deployments.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-scheduled-deployments.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/managed-agents-self-hosted-sandboxes.md",
+      "destination": "rigtools/claude_api/shared/managed-agents-self-hosted-sandboxes.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-self-hosted-sandboxes.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/managed-agents-tools.md",
+      "destination": "rigtools/claude_api/shared/managed-agents-tools.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-tools.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/managed-agents-webhooks.md",
+      "destination": "rigtools/claude_api/shared/managed-agents-webhooks.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-webhooks.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/message-threads.md",
+      "destination": "rigtools/claude_api/shared/message-threads.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/message-threads.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/model-migration.md",
+      "destination": "rigtools/claude_api/shared/model-migration.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/model-migration.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/models.md",
+      "destination": "rigtools/claude_api/shared/models.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/models.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/opentelemetry.md",
+      "destination": "rigtools/claude_api/shared/opentelemetry.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/opentelemetry.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/platform-availability.md",
+      "destination": "rigtools/claude_api/shared/platform-availability.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/platform-availability.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/preserved-thinking-migration.md",
+      "destination": "rigtools/claude_api/shared/preserved-thinking-migration.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/preserved-thinking-migration.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/preserved-thinking-migration/causes.md",
+      "destination": "rigtools/claude_api/shared/preserved-thinking-migration/causes.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/preserved-thinking-migration/causes.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/preserved-thinking-migration/drop_block_probe.py",
+      "destination": "rigtools/claude_api/shared/preserved-thinking-migration/drop_block_probe.py",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/preserved-thinking-migration/drop_block_probe.py"
+    },
+    {
+      "source": "scripts/claude_api/shared/preserved-thinking-migration/prefix_diff.py",
+      "destination": "rigtools/claude_api/shared/preserved-thinking-migration/prefix_diff.py",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/preserved-thinking-migration/prefix_diff.py"
+    },
+    {
+      "source": "scripts/claude_api/shared/prompt-audit.md",
+      "destination": "rigtools/claude_api/shared/prompt-audit.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/prompt-audit.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/prompt-caching.md",
+      "destination": "rigtools/claude_api/shared/prompt-caching.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/prompt-caching.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/token-counting.md",
+      "destination": "rigtools/claude_api/shared/token-counting.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/token-counting.md"
+    },
+    {
+      "source": "scripts/claude_api/shared/tool-use-concepts.md",
+      "destination": "rigtools/claude_api/shared/tool-use-concepts.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/tool-use-concepts.md"
+    },
+    {
+      "source": "scripts/claude_api/typescript/claude-api/README.md",
+      "destination": "rigtools/claude_api/typescript/claude-api/README.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/typescript/claude-api/README.md"
+    },
+    {
+      "source": "scripts/claude_api/typescript/claude-api/batches.md",
+      "destination": "rigtools/claude_api/typescript/claude-api/batches.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/typescript/claude-api/batches.md"
+    },
+    {
+      "source": "scripts/claude_api/typescript/claude-api/files-api.md",
+      "destination": "rigtools/claude_api/typescript/claude-api/files-api.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/typescript/claude-api/files-api.md"
+    },
+    {
+      "source": "scripts/claude_api/typescript/claude-api/opentelemetry.md",
+      "destination": "rigtools/claude_api/typescript/claude-api/opentelemetry.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/typescript/claude-api/opentelemetry.md"
+    },
+    {
+      "source": "scripts/claude_api/typescript/claude-api/streaming.md",
+      "destination": "rigtools/claude_api/typescript/claude-api/streaming.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/typescript/claude-api/streaming.md"
+    },
+    {
+      "source": "scripts/claude_api/typescript/claude-api/tool-use.md",
+      "destination": "rigtools/claude_api/typescript/claude-api/tool-use.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/typescript/claude-api/tool-use.md"
+    },
+    {
+      "source": "scripts/claude_api/typescript/managed-agents/README.md",
+      "destination": "rigtools/claude_api/typescript/managed-agents/README.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/typescript/managed-agents/README.md"
+    }
+  ]
+}

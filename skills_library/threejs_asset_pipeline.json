@@ -1,0 +1,44 @@
+{
+  "id": "threejs_asset_pipeline",
+  "name": "threejs-asset-pipeline",
+  "description": "Shrinking glTF assets for three.js with gltf-transform: inspect, validate and optimize commands, Draco, meshopt and quantization, KTX2, WebP and AVIF textures, the loader setup each output needs, and gltfjsx for React. Use when compressing, optimizing or validating 3D models before loading them.",
+  "category": "video",
+  "token_saver": true,
+  "origin": "upstream",
+  "author": "CloudAI-X",
+  "repo": "CloudAI-X/threejs-skills",
+  "url": "https://github.com/CloudAI-X/threejs-skills",
+  "license": "MIT",
+  "upstream_skill": "skills/threejs-asset-pipeline/SKILL.md",
+  "upstream_skill_url": "https://raw.githubusercontent.com/CloudAI-X/threejs-skills/main/skills/threejs-asset-pipeline/SKILL.md",
+  "refresh_instructions": true,
+  "upstream_base": "https://raw.githubusercontent.com/CloudAI-X/threejs-skills/main/skills/threejs-asset-pipeline/",
+  "upstream_sha": "eb85f34474d72dfd85d90ab23d308ec76665aa486d070964ca61d37a3ea462b0",
+  "upstream_files": [
+    {
+      "source": "scripts/threejs_asset_pipeline/SKILL.md",
+      "rel": "SKILL.md",
+      "url": "https://raw.githubusercontent.com/CloudAI-X/threejs-skills/main/skills/threejs-asset-pipeline/SKILL.md"
+    }
+  ],
+  "ai_instructions": "# Three.js Asset Pipeline\n\nTargets three.js r186. Examples use WebGLRenderer; the WebGPU and TSL section uses WebGPURenderer.\n\n**Quick Start**\n\nCompress on the command line, then load the result. Run `inspect` before and after to see what the pass saved:\n\n```bash\nnpx @gltf-transform/cli inspect model.glb\nnpx @gltf-transform/cli optimize model.glb model.opt.glb --compress draco --texture-compress webp --texture-size 2048\nnpx @gltf-transform/cli inspect model.opt.glb\n```\n\nDraco output needs a DRACOLoader attached; WebP textures decode in the browser:\n\n```javascript\nimport * as THREE from \"three\";\nimport { GLTFLoader } from \"three/addons/loaders/GLTFLoader.js\";\nimport { DRACOLoader } from \"three/addons/loaders/DRACOLoader.js\";\n\nconst renderer = new THREE.WebGLRenderer({ antialias: true });\nrenderer.setPixelRatio(window.devicePixelRatio);\nrenderer.setSize(window.innerWidth, window.innerHeight);\ndocument.body.appendChild(renderer.domElement);\n\nconst scene = new THREE.Scene();\nconst sun = new THREE.DirectionalLight(0xffffff, 2); // glTF PBR materials render black without lights or an environment\nsun.position.set(3, 5, 2);\nscene.add(sun, new THREE.HemisphereLight(0xffffff, 0x444444, 1.5));\n\nconst camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 100);\ncamera.position.set(2, 1.5, 3);\ncamera.lookAt(0, 0, 0);\n\nconst gltf = await new GLTFLoader()\n  .setDRACOLoader(new DRACOLoader()) // the Draco WASM decoder loads from the three package\n  .loadAsync(\"model.opt.glb\");\nscene.add(gltf.scene);\n\nfunction animate() {\n  renderer.render(scene, camera);\n}\n\nrenderer.setAnimationLoop(animate);\n```\n\n**Inspect and Validate**\n\nNever guess where the bytes are. `inspect` prints an overview (generator, `extensionsUsed`, `extensionsRequired`) and one table each for scenes, meshes, materials, textures and animations, so a geometry-heavy file and a texture-heavy file are obvious at a glance.\n\n```bash\nnpx @gltf-transform/cli inspect model.glb\nnpx @gltf-transform/cli inspect model.opt.glb --format csv\nnpx @gltf-transform/cli validate model.glb --ignore ACCESSOR_WEIGHTS_NON_NORMALIZED\n```\n\n`extensionsRequired` is the runtime contract: `KHR_draco_mesh_compression`, `EXT_meshopt_compression` and `KHR_texture_basisu` each map to a piece of loader wiring below, while `KHR_mesh_quantization`, `EXT_mesh_gpu_instancing`, `EXT_texture_webp` and `EXT_texture_avif` need nothing at runtime. `validate` runs the official glTF validator and reports errors, warnings and hints; it exits nonzero when errors are found, so it works as a CI gate. The commands in this skill that write a file log the input and output sizes when they finish; `inspect` the output to see which table the savings came from.\n\n**The optimize Command**\n\n`optimize` chains the common passes in one run: dedup, instance, palette, flatten, join, weld, simplify, resample, prune and sparse data, then texture compression, and geometry compression last. With no flags it applies meshopt compression and recompresses textures in their original format. Defaults are aggressive but generic — `inspect` first, then tune:\n\n```bash\n# draco geometry + webp textures, capped at 2048px\nnpx @gltf-transform/cli op\n\n(Full guide: rigtools/threejs_asset_pipeline/SKILL.md)",
+  "claude_command": {
+    "name": "threejs-asset-pipeline",
+    "content": "# /threejs-asset-pipeline\n\n# Three.js Asset Pipeline\n\nTargets three.js r186. Examples use WebGLRenderer; the WebGPU and TSL section uses WebGPURenderer.\n\n**Quick Start**\n\nCompress on the command line, then load the result. Run `inspect` before and after to see what the pass saved:\n\n```bash\nnpx @gltf-transform/cli inspect model.glb\nnpx @gltf-transform/cli optimize model.glb model.opt.glb --compress draco --texture-compress webp --texture-size 2048\nnpx @gltf-transform/cli inspect model.opt.glb\n```\n\nDraco output needs a DRACOLoader attached; WebP textures decode in the browser:\n\n```javascript\nimport * as THREE from \"three\";\nimport { GLTFLoader } from \"three/addons/loaders/GLTFLoader.js\";\nimport { DRACOLoader } from \"three/addons/loaders/DRACOLoader.js\";\n\nconst renderer = new THREE.WebGLRenderer({ antialias: true });\nrenderer.setPixelRatio(window.devicePixelRatio);\nrenderer.setSize(window.innerWidth, window.innerHeight);\ndocument.body.appendChild(renderer.domElement);\n\nconst scene = new THREE.Scene();\nconst sun = new THREE.DirectionalLight(0xffffff, 2); // glTF PBR materials render black without lights or an environment\nsun.position.set(3, 5, 2);\nscene.add(sun, new THREE.HemisphereLight(0xffffff, 0x444444, 1.5));\n\nconst camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 100);\ncamera.position.set(2, 1.5, 3);\ncamera.lookAt(0, 0, 0);\n\nconst gltf = await new GLTFLoader()\n  .setDRACOLoader(new DRACOLoader()) // the Draco WASM decoder loads from the three package\n  .loadAsync(\"model.opt.glb\");\nscene.add(gltf.scene);\n\nfunction animate() {\n  renderer.render(scene, camera);\n}\n\nrenderer.setAnimationLoop(animate);\n```\n\n**Inspect and Validate**\n\nNever guess where the bytes are. `inspect` prints an overview (generator, `extensionsUsed`, `extensionsRequired`) and one table each for scenes, meshes, materials, textures and animations, so a geometry-heavy file and a texture-heavy file are obvious at a glance.\n\n```bash\nnpx @gltf-transform/cli inspect model.glb\nnpx @gltf-transform/cli inspect model.opt.glb --format csv\nnpx @gltf-transform/cli validate model.glb --ignore ACCESSOR_WEIGHTS_NON_NORMALIZED\n```\n\n`extensionsRequired` is the runtime contract: `KHR_draco_mesh_compression`, `EXT_meshopt_compression` and `KHR_texture_basisu` each map to a piece of loader wiring below, while `KHR_mesh_quantization`, `EXT_mesh_gpu_instancing`, `EXT_texture_webp` and `EXT_texture_avif` need nothing at runtime. `validate` runs the official glTF validator and reports errors, warnings and hints; it exits nonzero when errors are found, so it works as a CI gate. The commands in this skill that write a file log the input and output sizes when they finish; `inspect` the output to see which table the savings came from.\n\n**The optimize Command**\n\n`optimize` chains the common passes in one run: dedup, instance, palette, flatten, join, weld, simplify, resample, prune and sparse data, then texture compression, and geometry compression last. With no flags it applies meshopt compression and recompresses textures in their original format. Defaults are aggressive but generic — `inspect` first, then tune:\n\n```bash\n# draco geometry + webp textures, capped at 2048px\nnpx @gltf-transform/cli op\n\n(Full guide: rigtools/threejs_asset_pipeline/SKILL.md)"
+  },
+  "dependencies": {
+    "npm": [],
+    "pip": []
+  },
+  "mcp_servers": [],
+  "gitignore": [
+    "rigtools/"
+  ],
+  "files_to_copy": [
+    {
+      "source": "scripts/threejs_asset_pipeline/SKILL.md",
+      "destination": "rigtools/threejs_asset_pipeline/SKILL.md",
+      "remote_url": "https://raw.githubusercontent.com/CloudAI-X/threejs-skills/main/skills/threejs-asset-pipeline/SKILL.md"
+    }
+  ]
+}

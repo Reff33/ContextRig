@@ -9,6 +9,46 @@ import { logger } from '../utils/logger.js';
 const execAsync = promisify(exec);
 
 /**
+ * Detects which skills need an external tool that is not installed yet.
+ * A skill like rea-video is useless without its CLI; without this check the
+ * agent just fails mid-task and the user has no idea what to install.
+ * @param {Array<Object>} skills
+ * @returns {Array<{ skill: Object, tool: Object, present: boolean }>}
+ */
+export function detectMissingTools(skills) {
+  const out = [];
+  for (const skill of skills) {
+    const tool = skill.tool_install;
+    if (!tool || !tool.probe) continue;
+    // probe is a whole command line ("python -c \"import librosa\"" or
+    // "rea-video --help"), so it runs through the shell and reports presence by
+    // exit status — a bare binary name would falsely pass for python3 stubs.
+    const probe = spawnSync(tool.probe, {
+      encoding: 'utf8',
+      shell: true,
+      timeout: 20000
+    });
+    const present = !probe.error && probe.status === 0;
+    out.push({ skill, tool, present });
+  }
+  return out;
+}
+
+/**
+ * Builds the install command for a declared tool, respecting the package manager
+ * the skill itself documents. pipx is preferred for git-installed CLIs so they do
+ * not pollute the project's Python environment.
+ * @param {Object} tool
+ * @returns {string}
+ */
+export function buildToolInstallCommand(tool) {
+  if (tool.manager === 'pipx') return `pipx install ${tool.spec}`;
+  if (tool.manager === 'npm') return `npm install -g ${tool.spec}`;
+  if (tool.manager === 'winget') return `winget install --accept-package-agreements --accept-source-agreements ${tool.spec}`;
+  return `python -m pip install ${tool.spec}`;
+}
+
+/**
  * Collects and deduplicates dependencies from a list of selected skills.
  * @param {Array<Object>} skills
  * @returns {{ npm: string[], pip: string[] }}

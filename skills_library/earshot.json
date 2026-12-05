@@ -1,0 +1,55 @@
+{
+  "id": "earshot",
+  "name": "earshot",
+  "description": "Make sounds with earshot whenever a product, game, page, animation or film needs a sound and no recording is at hand - interface sounds (taps, toggles, hovers, typing, success, error, notifications), everyday foley for games, 3D and video (footsteps, doors, drawers, switches, keys, cloth, glass, water, metal, swings, punches, explosions, animals, kitchen and street sounds), ambience beds (fire, sea, rain, wind, crickets, a cafe, a street), game sounds (coins, fanfares, 8-bit), drums, motion-design effects and a few short music loops, one at a time (earshot make) or as one family (earshot make --set / make_set), and build what the catalogue lacks from recorded parts named in words, heard and tuned by earshot's ears (earshot build, recipes). Listen with earshot whenever you must judge, choose, trim, verify or compare sound you cannot hear - picking a sound effect, music or ambience from candidates, finding the cleanest moment in a recording, checking whether audio reads as a real recording or as code-synthesized, reviewing a soundtrack or a video's audio (what happens when, sync to picture, loudness, mix), A/B-ing a mix change, searching a recipe by listening (earshot forge), or giving a code-made film its sound effects from the shipped bank (earshot sfx / kit). Use it before telling anyone how audio sounds.",
+  "category": "video",
+  "token_saver": true,
+  "origin": "upstream",
+  "author": "Leonxlnx",
+  "repo": "Leonxlnx/earshot",
+  "url": "https://github.com/Leonxlnx/earshot",
+  "license": "MIT",
+  "upstream_skill": "skills/earshot/SKILL.md",
+  "upstream_skill_url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/earshot/SKILL.md",
+  "refresh_instructions": true,
+  "upstream_base": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/earshot/",
+  "upstream_sha": "dfe4b8bea9e2eaa51c527ad062c95fce51b413848239023fa53ccf58cfbed48a",
+  "upstream_files": [
+    {
+      "source": "scripts/earshot/SKILL.md",
+      "rel": "SKILL.md",
+      "url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/earshot/SKILL.md"
+    }
+  ],
+  "ai_instructions": "# earshot: making and hearing sound\n\n**Making sounds**\n\nearshot turns a request in words into a sound file: it picks a design from its catalogue and renders a new take. No\nmodel is loaded and nothing is downloaded; a one-shot takes a few seconds. When the catalogue lacks the thing, the\nanswer says so, and you build it from recorded parts with `earshot build` (below). If the `earshot` command is\nmissing, see Setup at the end.\n\nThe shortest path: `earshot make \"WORDS\" -o FILE`; read the first line (`clean` or not) and any `earshot makes no X`\nline; if it says that, `earshot build \"WORDS\" -o FILE --part \"...\" --part \"...\"`, read `fit:` and `still off:`, and\nhand it over as what `fit` says.\n\nThe catalogue holds 922 designs. Realistic things are learned from recordings in the public domain (309 things:\nfootsteps on many surfaces, doors, drawers, switches, keyboards, cloth, paper, glass, water, metal, punches, falls,\nexplosions, animals, people without words, street, house and kitchen sounds) and so are 25 ambience beds (fire,\nshores, crickets, a brook, a cafe, a street, rain on wood, on a tin roof and on an umbrella), the acoustic drums and\nthe four real instruments that play tonal figures (marimba, harp, pizzicato strings, upright piano). The interface\nsounds and the film and motion effects are built from those recordings. Written in code: the tonal figures (success,\ncoin, level up), chip sound, the drum-machine voices, some beds made from rules, three short music loops and the\nfilm sound bank. Only numbers ship, no audio file: every sound is computed when it is asked for. Invented designs of\nreal things (jumps, magic, game hits) sound clearly less real: prefer a learned thing when one fits.\n\n**When a sound, and when none**\n\nMost moments get none. A sound belongs where something happened that a person should notice without looking.\nWhat follows is common practice; only the motion-video numbers are measured.\n\n- A page or an app: a sound for what the user did on purpose and for what came of it (a switch thrown, a form sent,\n  a payment gone through, an error, a message arriving). None for what happens by itself or all the time: the page\n  loading, scrolling, an animation, the pointer crossing links. A landing page needs three to six of the `ui` roles,\n  not all 17; `hover` is for tools in which hovering is a choice.\n- A game: every action the player repeats gets a short sound in several takes (steps, jumps, hits, coins); a reward\n  and the end of a level get the longer figures on an instrument; a menu gets one small sound for moving and one for\n  choosing.\n- A motion video (a launch film, a product demo): two to five effects in a film that music leads (below).\n- A scene of real footage: one bed for the place, then the real sound of each thing the picture shows being done,\n  asked for as that thing. A thing the catalogue has no recording of is better recorded, built or left silent than\n  replaced by a stand-in.\n\n**How to ask**\n\n**One sound**: `earshot make \"WORDS\" -o sounds/success.ogg` (MCP `make`: `want`, `out`; optional `sound`, `n`,\n`theme`, `pitch`, `dur`, `voice`, `material`, `loop`, `events`, `seed`, `recipe`; MCP paths absolute). One call per\n\n(Full guide: rigtools/earshot/SKILL.md)",
+  "claude_command": {
+    "name": "earshot",
+    "content": "# /earshot\n\n# earshot: making and hearing sound\n\n**Making sounds**\n\nearshot turns a request in words into a sound file: it picks a design from its catalogue and renders a new take. No\nmodel is loaded and nothing is downloaded; a one-shot takes a few seconds. When the catalogue lacks the thing, the\nanswer says so, and you build it from recorded parts with `earshot build` (below). If the `earshot` command is\nmissing, see Setup at the end.\n\nThe shortest path: `earshot make \"WORDS\" -o FILE`; read the first line (`clean` or not) and any `earshot makes no X`\nline; if it says that, `earshot build \"WORDS\" -o FILE --part \"...\" --part \"...\"`, read `fit:` and `still off:`, and\nhand it over as what `fit` says.\n\nThe catalogue holds 922 designs. Realistic things are learned from recordings in the public domain (309 things:\nfootsteps on many surfaces, doors, drawers, switches, keyboards, cloth, paper, glass, water, metal, punches, falls,\nexplosions, animals, people without words, street, house and kitchen sounds) and so are 25 ambience beds (fire,\nshores, crickets, a brook, a cafe, a street, rain on wood, on a tin roof and on an umbrella), the acoustic drums and\nthe four real instruments that play tonal figures (marimba, harp, pizzicato strings, upright piano). The interface\nsounds and the film and motion effects are built from those recordings. Written in code: the tonal figures (success,\ncoin, level up), chip sound, the drum-machine voices, some beds made from rules, three short music loops and the\nfilm sound bank. Only numbers ship, no audio file: every sound is computed when it is asked for. Invented designs of\nreal things (jumps, magic, game hits) sound clearly less real: prefer a learned thing when one fits.\n\n**When a sound, and when none**\n\nMost moments get none. A sound belongs where something happened that a person should notice without looking.\nWhat follows is common practice; only the motion-video numbers are measured.\n\n- A page or an app: a sound for what the user did on purpose and for what came of it (a switch thrown, a form sent,\n  a payment gone through, an error, a message arriving). None for what happens by itself or all the time: the page\n  loading, scrolling, an animation, the pointer crossing links. A landing page needs three to six of the `ui` roles,\n  not all 17; `hover` is for tools in which hovering is a choice.\n- A game: every action the player repeats gets a short sound in several takes (steps, jumps, hits, coins); a reward\n  and the end of a level get the longer figures on an instrument; a menu gets one small sound for moving and one for\n  choosing.\n- A motion video (a launch film, a product demo): two to five effects in a film that music leads (below).\n- A scene of real footage: one bed for the place, then the real sound of each thing the picture shows being done,\n  asked for as that thing. A thing the catalogue has no recording of is better recorded, built or left silent than\n  replaced by a stand-in.\n\n**How to ask**\n\n**One sound**: `earshot make \"WORDS\" -o sounds/success.ogg` (MCP `make`: `want`, `out`; optional `sound`, `n`,\n`theme`, `pitch`, `dur`, `voice`, `material`, `loop`, `events`, `seed`, `recipe`; MCP paths absolute). One call per\n\n(Full guide: rigtools/earshot/SKILL.md)"
+  },
+  "dependencies": {
+    "npm": [],
+    "pip": []
+  },
+  "mcp_servers": [],
+  "gitignore": [
+    "rigtools/"
+  ],
+  "files_to_copy": [
+    {
+      "source": "scripts/earshot/SKILL.md",
+      "destination": "rigtools/earshot/SKILL.md",
+      "remote_url": "https://raw.githubusercontent.com/Leonxlnx/earshot/main/skills/earshot/SKILL.md"
+    }
+  ],
+  "system_requirements": [
+    "ffmpeg",
+    "ffprobe"
+  ],
+  "tool_install": {
+    "binary": "earshot",
+    "probe": "earshot --help",
+    "manager": "pip",
+    "spec": "\"earshot @ git+https://github.com/Leonxlnx/earshot\"",
+    "note": "Needs ffmpeg"
+  }
+}

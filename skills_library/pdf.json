@@ -1,0 +1,154 @@
+{
+  "id": "pdf",
+  "name": "pdf",
+  "description": "Use this skill whenever the user wants to do anything with PDF files. This includes reading or extracting text/tables from PDFs, combining or merging multiple PDFs into one, splitting PDFs apart, rotating pages, adding watermarks, creating new PDFs, filling PDF forms, encrypting/decrypting PDFs, extracting images, and OCR on scanned PDFs to make them searchable. If the user mentions a .pdf file or asks to produce one, use this skill.",
+  "category": "workflow",
+  "token_saver": true,
+  "origin": "upstream",
+  "author": "anthropics",
+  "repo": "anthropics/skills",
+  "url": "https://github.com/anthropics/skills",
+  "license": "see upstream",
+  "upstream_skill": "skills/pdf/SKILL.md",
+  "upstream_skill_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pdf/SKILL.md",
+  "refresh_instructions": true,
+  "upstream_base": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pdf/",
+  "upstream_sha": "a0b7693ae36afef88b92fad7ef42ddce880e76418090e8be12a4922522423589",
+  "upstream_files": [
+    {
+      "source": "scripts/pdf/SKILL.md",
+      "rel": "SKILL.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pdf/SKILL.md"
+    },
+    {
+      "source": "scripts/pdf/FORMS.md",
+      "rel": "FORMS.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pdf/FORMS.md"
+    },
+    {
+      "source": "scripts/pdf/LICENSE.txt",
+      "rel": "LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pdf/LICENSE.txt"
+    },
+    {
+      "source": "scripts/pdf/REFERENCE.md",
+      "rel": "REFERENCE.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pdf/REFERENCE.md"
+    },
+    {
+      "source": "scripts/pdf/scripts/check_bounding_boxes.py",
+      "rel": "scripts/check_bounding_boxes.py",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pdf/scripts/check_bounding_boxes.py"
+    },
+    {
+      "source": "scripts/pdf/scripts/check_fillable_fields.py",
+      "rel": "scripts/check_fillable_fields.py",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pdf/scripts/check_fillable_fields.py"
+    },
+    {
+      "source": "scripts/pdf/scripts/convert_pdf_to_images.py",
+      "rel": "scripts/convert_pdf_to_images.py",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pdf/scripts/convert_pdf_to_images.py"
+    },
+    {
+      "source": "scripts/pdf/scripts/create_validation_image.py",
+      "rel": "scripts/create_validation_image.py",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pdf/scripts/create_validation_image.py"
+    },
+    {
+      "source": "scripts/pdf/scripts/extract_form_field_info.py",
+      "rel": "scripts/extract_form_field_info.py",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pdf/scripts/extract_form_field_info.py"
+    },
+    {
+      "source": "scripts/pdf/scripts/extract_form_structure.py",
+      "rel": "scripts/extract_form_structure.py",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pdf/scripts/extract_form_structure.py"
+    },
+    {
+      "source": "scripts/pdf/scripts/fill_fillable_fields.py",
+      "rel": "scripts/fill_fillable_fields.py",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pdf/scripts/fill_fillable_fields.py"
+    },
+    {
+      "source": "scripts/pdf/scripts/fill_pdf_form_with_annotations.py",
+      "rel": "scripts/fill_pdf_form_with_annotations.py",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pdf/scripts/fill_pdf_form_with_annotations.py"
+    }
+  ],
+  "ai_instructions": "# PDF Processing Guide\n\n**Overview**\n\nThis guide covers essential PDF processing operations using Python libraries and command-line tools. For advanced features, JavaScript libraries, and detailed examples, see REFERENCE.md. If you need to fill out a PDF form, read FORMS.md and follow its instructions.\n\n**Quick Start**\n\n```python\nfrom pypdf import PdfReader, PdfWriter\n\n# Read a PDF\nreader = PdfReader(\"document.pdf\")\nprint(f\"Pages: {len(reader.pages)}\")\n\n# Extract text\ntext = \"\"\nfor page in reader.pages:\n    text += page.extract_text()\n```\n\n**Python Libraries**\n\n**pypdf - Basic Operations**\n\n**Merge PDFs**\n```python\nfrom pypdf import PdfWriter, PdfReader\n\nwriter = PdfWriter()\nfor pdf_file in [\"doc1.pdf\", \"doc2.pdf\", \"doc3.pdf\"]:\n    reader = PdfReader(pdf_file)\n    for page in reader.pages:\n        writer.add_page(page)\n\nwith open(\"merged.pdf\", \"wb\") as output:\n    writer.write(output)\n```\n\n**Split PDF**\n```python\nreader = PdfReader(\"input.pdf\")\nfor i, page in enumerate(reader.pages):\n    writer = PdfWriter()\n    writer.add_page(page)\n    with open(f\"page_{i+1}.pdf\", \"wb\") as output:\n        writer.write(output)\n```\n\n**Extract Metadata**\n```python\nreader = PdfReader(\"document.pdf\")\nmeta = reader.metadata\nprint(f\"Title: {meta.title}\")\nprint(f\"Author: {meta.author}\")\nprint(f\"Subject: {meta.subject}\")\nprint(f\"Creator: {meta.creator}\")\n```\n\n**Rotate Pages**\n```python\nreader = PdfReader(\"input.pdf\")\nwriter = PdfWriter()\n\npage = reader.pages[0]\npage.rotate(90)  # Rotate 90 degrees clockwise\nwriter.add_page(page)\n\nwith open(\"rotated.pdf\", \"wb\") as output:\n    writer.write(output)\n```\n\n**pdfplumber - Text and Table Extraction**\n\n**Extract Text with Layout**\n```python\nimport pdfplumber\n\nwith pdfplumber.open(\"document.pdf\") as pdf:\n    for page in pdf.pages:\n        text = page.extract_text()\n        print(text)\n```\n\n**Extract Tables**\n```python\nwith pdfplumber.open(\"document.pdf\") as pdf:\n    for i, page in enumerate(pdf.pages):\n        tables = page.extract_tables()\n        for j, table in enumerate(tables):\n            print(f\"Table {j+1} on page {i+1}:\")\n            for row in table:\n                print(row)\n```\n\n**Advanced Table Extraction**\n```python\nimport pandas as pd\n\nwith pdfplumber.open(\"document.pdf\") as pdf:\n    all_tables = []\n    for page in pdf.pages:\n        tables = page.extract_tables()\n        for table in tables:\n            if table:  # Check if table is not empty\n                df = pd.DataFrame(table[1:], columns=table[0])\n                all_tables.append(df)\n\n# Combine all tables\nif all_tables:\n    combined_df = pd.concat(all_tables, ignore_index=True)\n    combined_df.to_excel(\"extracted_tables.xlsx\", index=False)\n```\n\n**reportlab - Create PDFs**\n\n**Basic PDF Creation**\n```python\nfrom reportlab.lib.pagesizes import letter\nfrom reportlab.pdfgen import canvas\n\nc = canvas.Canvas(\"hello.pdf\", pagesize=letter)\nwidth, height = letter\n\n# Add text\nc.drawString(100, height - 100, \"Hello World!\")\nc.drawString(100, height - 120, \"This is a PDF created with reportlab\")\n\n# Add a line\nc.line(100, height - 140, 400, height - 140)\n\n# Save\nc.save()\n```\n\n**Create PDF with Multiple Pages**\n```python\nfrom reportlab.lib.pagesizes import le\n\n(Full guide: rigtools/pdf/SKILL.md)",
+  "claude_command": {
+    "name": "pdf",
+    "content": "# /pdf\n\n# PDF Processing Guide\n\n**Overview**\n\nThis guide covers essential PDF processing operations using Python libraries and command-line tools. For advanced features, JavaScript libraries, and detailed examples, see REFERENCE.md. If you need to fill out a PDF form, read FORMS.md and follow its instructions.\n\n**Quick Start**\n\n```python\nfrom pypdf import PdfReader, PdfWriter\n\n# Read a PDF\nreader = PdfReader(\"document.pdf\")\nprint(f\"Pages: {len(reader.pages)}\")\n\n# Extract text\ntext = \"\"\nfor page in reader.pages:\n    text += page.extract_text()\n```\n\n**Python Libraries**\n\n**pypdf - Basic Operations**\n\n**Merge PDFs**\n```python\nfrom pypdf import PdfWriter, PdfReader\n\nwriter = PdfWriter()\nfor pdf_file in [\"doc1.pdf\", \"doc2.pdf\", \"doc3.pdf\"]:\n    reader = PdfReader(pdf_file)\n    for page in reader.pages:\n        writer.add_page(page)\n\nwith open(\"merged.pdf\", \"wb\") as output:\n    writer.write(output)\n```\n\n**Split PDF**\n```python\nreader = PdfReader(\"input.pdf\")\nfor i, page in enumerate(reader.pages):\n    writer = PdfWriter()\n    writer.add_page(page)\n    with open(f\"page_{i+1}.pdf\", \"wb\") as output:\n        writer.write(output)\n```\n\n**Extract Metadata**\n```python\nreader = PdfReader(\"document.pdf\")\nmeta = reader.metadata\nprint(f\"Title: {meta.title}\")\nprint(f\"Author: {meta.author}\")\nprint(f\"Subject: {meta.subject}\")\nprint(f\"Creator: {meta.creator}\")\n```\n\n**Rotate Pages**\n```python\nreader = PdfReader(\"input.pdf\")\nwriter = PdfWriter()\n\npage = reader.pages[0]\npage.rotate(90)  # Rotate 90 degrees clockwise\nwriter.add_page(page)\n\nwith open(\"rotated.pdf\", \"wb\") as output:\n    writer.write(output)\n```\n\n**pdfplumber - Text and Table Extraction**\n\n**Extract Text with Layout**\n```python\nimport pdfplumber\n\nwith pdfplumber.open(\"document.pdf\") as pdf:\n    for page in pdf.pages:\n        text = page.extract_text()\n        print(text)\n```\n\n**Extract Tables**\n```python\nwith pdfplumber.open(\"document.pdf\") as pdf:\n    for i, page in enumerate(pdf.pages):\n        tables = page.extract_tables()\n        for j, table in enumerate(tables):\n            print(f\"Table {j+1} on page {i+1}:\")\n            for row in table:\n                print(row)\n```\n\n**Advanced Table Extraction**\n```python\nimport pandas as pd\n\nwith pdfplumber.open(\"document.pdf\") as pdf:\n    all_tables = []\n    for page in pdf.pages:\n        tables = page.extract_tables()\n        for table in tables:\n            if table:  # Check if table is not empty\n                df = pd.DataFrame(table[1:], columns=table[0])\n                all_tables.append(df)\n\n# Combine all tables\nif all_tables:\n    combined_df = pd.concat(all_tables, ignore_index=True)\n    combined_df.to_excel(\"extracted_tables.xlsx\", index=False)\n```\n\n**reportlab - Create PDFs**\n\n**Basic PDF Creation**\n```python\nfrom reportlab.lib.pagesizes import letter\nfrom reportlab.pdfgen import canvas\n\nc = canvas.Canvas(\"hello.pdf\", pagesize=letter)\nwidth, height = letter\n\n# Add text\nc.drawString(100, height - 100, \"Hello World!\")\nc.drawString(100, height - 120, \"This is a PDF created with reportlab\")\n\n# Add a line\nc.line(100, height - 140, 400, height - 140)\n\n# Save\nc.save()\n```\n\n**Create PDF with Multiple Pages**\n```python\nfrom reportlab.lib.pagesizes import le\n\n(Full guide: rigtools/pdf/SKILL.md)"
+  },
+  "dependencies": {
+    "npm": [],
+    "pip": []
+  },
+  "mcp_servers": [],
+  "gitignore": [
+    "rigtools/"
+  ],
+  "files_to_copy": [
+    {
+      "source": "scripts/pdf/SKILL.md",
+      "destination": "rigtools/pdf/SKILL.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pdf/SKILL.md"
+    },
+    {
+      "source": "scripts/pdf/FORMS.md",
+      "destination": "rigtools/pdf/FORMS.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pdf/FORMS.md"
+    },
+    {
+      "source": "scripts/pdf/LICENSE.txt",
+      "destination": "rigtools/pdf/LICENSE.txt",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pdf/LICENSE.txt"
+    },
+    {
+      "source": "scripts/pdf/REFERENCE.md",
+      "destination": "rigtools/pdf/REFERENCE.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pdf/REFERENCE.md"
+    },
+    {
+      "source": "scripts/pdf/scripts/check_bounding_boxes.py",
+      "destination": "rigtools/pdf/scripts/check_bounding_boxes.py",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pdf/scripts/check_bounding_boxes.py"
+    },
+    {
+      "source": "scripts/pdf/scripts/check_fillable_fields.py",
+      "destination": "rigtools/pdf/scripts/check_fillable_fields.py",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pdf/scripts/check_fillable_fields.py"
+    },
+    {
+      "source": "scripts/pdf/scripts/convert_pdf_to_images.py",
+      "destination": "rigtools/pdf/scripts/convert_pdf_to_images.py",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pdf/scripts/convert_pdf_to_images.py"
+    },
+    {
+      "source": "scripts/pdf/scripts/create_validation_image.py",
+      "destination": "rigtools/pdf/scripts/create_validation_image.py",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pdf/scripts/create_validation_image.py"
+    },
+    {
+      "source": "scripts/pdf/scripts/extract_form_field_info.py",
+      "destination": "rigtools/pdf/scripts/extract_form_field_info.py",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pdf/scripts/extract_form_field_info.py"
+    },
+    {
+      "source": "scripts/pdf/scripts/extract_form_structure.py",
+      "destination": "rigtools/pdf/scripts/extract_form_structure.py",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pdf/scripts/extract_form_structure.py"
+    },
+    {
+      "source": "scripts/pdf/scripts/fill_fillable_fields.py",
+      "destination": "rigtools/pdf/scripts/fill_fillable_fields.py",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pdf/scripts/fill_fillable_fields.py"
+    },
+    {
+      "source": "scripts/pdf/scripts/fill_pdf_form_with_annotations.py",
+      "destination": "rigtools/pdf/scripts/fill_pdf_form_with_annotations.py",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pdf/scripts/fill_pdf_form_with_annotations.py"
+    }
+  ]
+}

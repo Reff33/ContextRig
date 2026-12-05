@@ -1,0 +1,94 @@
+{
+  "id": "internal_comms",
+  "name": "internal-comms",
+  "description": "A set of resources to help me write all kinds of internal communications, using the formats that my company likes to use. Claude should use this skill whenever asked to write some sort of internal communications (status reports, leadership updates, 3P updates, company newsletters, FAQs, incident reports, project updates, etc.).",
+  "category": "workflow",
+  "token_saver": true,
+  "origin": "upstream",
+  "author": "anthropics",
+  "repo": "anthropics/skills",
+  "url": "https://github.com/anthropics/skills",
+  "license": "see upstream",
+  "upstream_skill": "skills/internal-comms/SKILL.md",
+  "upstream_skill_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/internal-comms/SKILL.md",
+  "refresh_instructions": true,
+  "upstream_base": "https://raw.githubusercontent.com/anthropics/skills/main/skills/internal-comms/",
+  "upstream_sha": "6c5721a4357fd5a6aacef9cf1f8cc197425a0f0d5c9e341b3449448e6d307679",
+  "upstream_files": [
+    {
+      "source": "scripts/internal_comms/SKILL.md",
+      "rel": "SKILL.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/internal-comms/SKILL.md"
+    },
+    {
+      "source": "scripts/internal_comms/LICENSE.txt",
+      "rel": "LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/internal-comms/LICENSE.txt"
+    },
+    {
+      "source": "scripts/internal_comms/examples/3p-updates.md",
+      "rel": "examples/3p-updates.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/internal-comms/examples/3p-updates.md"
+    },
+    {
+      "source": "scripts/internal_comms/examples/company-newsletter.md",
+      "rel": "examples/company-newsletter.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/internal-comms/examples/company-newsletter.md"
+    },
+    {
+      "source": "scripts/internal_comms/examples/faq-answers.md",
+      "rel": "examples/faq-answers.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/internal-comms/examples/faq-answers.md"
+    },
+    {
+      "source": "scripts/internal_comms/examples/general-comms.md",
+      "rel": "examples/general-comms.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/internal-comms/examples/general-comms.md"
+    }
+  ],
+  "ai_instructions": "**When to use this skill**\nTo write internal communications, use this skill for:\n- 3P updates (Progress, Plans, Problems)\n- Company newsletters\n- FAQ responses\n- Status reports\n- Leadership updates\n- Project updates\n- Incident reports\n\n**How to use this skill**\n\nTo write any internal communication:\n\n1. **Identify the communication type** from the request\n2. **Load the appropriate guideline file** from the `examples/` directory:\n    - `examples/3p-updates.md` - For Progress/Plans/Problems team updates\n    - `examples/company-newsletter.md` - For company-wide newsletters\n    - `examples/faq-answers.md` - For answering frequently asked questions\n    - `examples/general-comms.md` - For anything else that doesn't explicitly match one of the above\n3. **Follow the specific instructions** in that file for formatting, tone, and content gathering\n\nIf the communication type doesn't match any existing guideline, ask for clarification or more context about the desired format.\n\n**Keywords**\n3P updates, company newsletter, company comms, weekly update, faqs, common questions, updates, internal comms",
+  "claude_command": {
+    "name": "internal-comms",
+    "content": "# /internal-comms\n\n**When to use this skill**\nTo write internal communications, use this skill for:\n- 3P updates (Progress, Plans, Problems)\n- Company newsletters\n- FAQ responses\n- Status reports\n- Leadership updates\n- Project updates\n- Incident reports\n\n**How to use this skill**\n\nTo write any internal communication:\n\n1. **Identify the communication type** from the request\n2. **Load the appropriate guideline file** from the `examples/` directory:\n    - `examples/3p-updates.md` - For Progress/Plans/Problems team updates\n    - `examples/company-newsletter.md` - For company-wide newsletters\n    - `examples/faq-answers.md` - For answering frequently asked questions\n    - `examples/general-comms.md` - For anything else that doesn't explicitly match one of the above\n3. **Follow the specific instructions** in that file for formatting, tone, and content gathering\n\nIf the communication type doesn't match any existing guideline, ask for clarification or more context about the desired format.\n\n**Keywords**\n3P updates, company newsletter, company comms, weekly update, faqs, common questions, updates, internal comms"
+  },
+  "dependencies": {
+    "npm": [],
+    "pip": []
+  },
+  "mcp_servers": [],
+  "gitignore": [
+    "rigtools/"
+  ],
+  "files_to_copy": [
+    {
+      "source": "scripts/internal_comms/SKILL.md",
+      "destination": "rigtools/internal_comms/SKILL.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/internal-comms/SKILL.md"
+    },
+    {
+      "source": "scripts/internal_comms/LICENSE.txt",
+      "destination": "rigtools/internal_comms/LICENSE.txt",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/internal-comms/LICENSE.txt"
+    },
+    {
+      "source": "scripts/internal_comms/examples/3p-updates.md",
+      "destination": "rigtools/internal_comms/examples/3p-updates.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/internal-comms/examples/3p-updates.md"
+    },
+    {
+      "source": "scripts/internal_comms/examples/company-newsletter.md",
+      "destination": "rigtools/internal_comms/examples/company-newsletter.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/internal-comms/examples/company-newsletter.md"
+    },
+    {
+      "source": "scripts/internal_comms/examples/faq-answers.md",
+      "destination": "rigtools/internal_comms/examples/faq-answers.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/internal-comms/examples/faq-answers.md"
+    },
+    {
+      "source": "scripts/internal_comms/examples/general-comms.md",
+      "destination": "rigtools/internal_comms/examples/general-comms.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/internal-comms/examples/general-comms.md"
+    }
+  ]
+}

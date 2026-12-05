@@ -1,0 +1,185 @@
+{
+  "id": "watch",
+  "name": "watch",
+  "description": "Watch a video (URL or local path). Downloads with yt-dlp, extracts auto-scaled frames with ffmpeg, pulls the transcript from captions (or local WhisperX / cloud Whisper fallback), and hands the result to the agent so it can answer questions about what's in the video. With a Gemini API key, Google's agentic video model watches the full video instead.",
+  "category": "video",
+  "token_saver": true,
+  "origin": "upstream",
+  "author": "bradautomates",
+  "repo": "bradautomates/claude-video",
+  "url": "https://github.com/bradautomates/claude-video",
+  "license": "MIT",
+  "upstream_skill": "skills/watch/SKILL.md",
+  "upstream_skill_url": "https://raw.githubusercontent.com/bradautomates/claude-video/main/skills/watch/SKILL.md",
+  "refresh_instructions": true,
+  "upstream_base": "https://raw.githubusercontent.com/bradautomates/claude-video/main/skills/watch/",
+  "upstream_sha": "07dcf3872abc24b6ea81e792b5e1e57273f80672a0180ec333f9f00555f9df51",
+  "upstream_files": [
+    {
+      "source": "scripts/watch/SKILL.md",
+      "rel": "SKILL.md",
+      "url": "https://raw.githubusercontent.com/bradautomates/claude-video/main/skills/watch/SKILL.md"
+    },
+    {
+      "source": "scripts/watch/.gitattributes",
+      "rel": ".gitattributes",
+      "url": "https://raw.githubusercontent.com/bradautomates/claude-video/main/skills/watch/.gitattributes"
+    },
+    {
+      "source": "scripts/watch/.skillignore",
+      "rel": ".skillignore",
+      "url": "https://raw.githubusercontent.com/bradautomates/claude-video/main/skills/watch/.skillignore"
+    },
+    {
+      "source": "scripts/watch/scripts/build-skill.sh",
+      "rel": "scripts/build-skill.sh",
+      "url": "https://raw.githubusercontent.com/bradautomates/claude-video/main/skills/watch/scripts/build-skill.sh"
+    },
+    {
+      "source": "scripts/watch/scripts/config.py",
+      "rel": "scripts/config.py",
+      "url": "https://raw.githubusercontent.com/bradautomates/claude-video/main/skills/watch/scripts/config.py"
+    },
+    {
+      "source": "scripts/watch/scripts/download.py",
+      "rel": "scripts/download.py",
+      "url": "https://raw.githubusercontent.com/bradautomates/claude-video/main/skills/watch/scripts/download.py"
+    },
+    {
+      "source": "scripts/watch/scripts/frames.py",
+      "rel": "scripts/frames.py",
+      "url": "https://raw.githubusercontent.com/bradautomates/claude-video/main/skills/watch/scripts/frames.py"
+    },
+    {
+      "source": "scripts/watch/scripts/gemini.py",
+      "rel": "scripts/gemini.py",
+      "url": "https://raw.githubusercontent.com/bradautomates/claude-video/main/skills/watch/scripts/gemini.py"
+    },
+    {
+      "source": "scripts/watch/scripts/local_whisperx.py",
+      "rel": "scripts/local_whisperx.py",
+      "url": "https://raw.githubusercontent.com/bradautomates/claude-video/main/skills/watch/scripts/local_whisperx.py"
+    },
+    {
+      "source": "scripts/watch/scripts/runtime.py",
+      "rel": "scripts/runtime.py",
+      "url": "https://raw.githubusercontent.com/bradautomates/claude-video/main/skills/watch/scripts/runtime.py"
+    },
+    {
+      "source": "scripts/watch/scripts/setup.py",
+      "rel": "scripts/setup.py",
+      "url": "https://raw.githubusercontent.com/bradautomates/claude-video/main/skills/watch/scripts/setup.py"
+    },
+    {
+      "source": "scripts/watch/scripts/transcribe.py",
+      "rel": "scripts/transcribe.py",
+      "url": "https://raw.githubusercontent.com/bradautomates/claude-video/main/skills/watch/scripts/transcribe.py"
+    },
+    {
+      "source": "scripts/watch/scripts/watch.py",
+      "rel": "scripts/watch.py",
+      "url": "https://raw.githubusercontent.com/bradautomates/claude-video/main/skills/watch/scripts/watch.py"
+    },
+    {
+      "source": "scripts/watch/scripts/whisper.py",
+      "rel": "scripts/whisper.py",
+      "url": "https://raw.githubusercontent.com/bradautomates/claude-video/main/skills/watch/scripts/whisper.py"
+    }
+  ],
+  "ai_instructions": "# /watch\n\nRun the bundled Python script. With the **gemini** engine (a `GEMINI_API_KEY` is configured) Google's video model watches the video and the report carries its timestamped answer for you to relay. With the **local** engine the script produces timestamped frames and a transcript; view the frames and answer from that evidence. Native captions come first; the chosen local or cloud backend is only a fallback. Transcript-only evidence cannot establish visual facts.\n\n**Resolve the skill and interpreter**\n\n`SKILL_DIR` is the absolute directory containing this SKILL.md; `scripts/` sits beside it.\n\nCommands below use `python3` for macOS/Linux. On Windows, verify a working Python 3.10+ with `python --version` or `py -3 --version` and use that interpreter. `python3` is not always a Store alias; inspect the actual result. In PowerShell use `$SKILL_DIR` rather than Bash variable syntax, for example:\n\n```powershell\npython \"$SKILL_DIR/scripts/setup.py\" --json\n```\n\nUse the host's available shell, image viewer, and question tool. `AskUserQuestion` and Bash are examples, not requirements for every host.\n\n**First run and setup**\n\nOn the first invocation in a session:\n\n```bash\npython3 \"${SKILL_DIR}/scripts/setup.py\" --json\n```\n\n- `can_proceed` depends on base binaries for the local engine, not optional credentials. If it is false, run `setup.py` and confirm the binaries become available. macOS uses Homebrew; other systems get package commands. Do not use sudo automatically. With the Gemini engine (`engine` is `gemini`, `binaries_required` false), missing `ffmpeg`/`yt-dlp` do not block YouTube URLs but are still needed for other URLs and for `--engine local`; mention `missing_binaries` only when that matters.\n- If `first_run` is false, proceed without announcing successful setup or asking preferences again. Existing installations without a backend setting retain `auto` (Groq key first, then OpenAI).\n- If `first_run` is true, ask the engine question first, then (local engine only) the two choices below it. The wizard does not inspect RAM, disk, CPU, browser sessions, or other machine state; the user decides from the stated requirements.\n\n**Question 1 — \"How should watch view videos?\"**\n\n- `gemini` (recommended) — Google's Gemini model watches the whole video, including audio, and answers directly. Needs a free key from https://aistudio.google.com/apikey. YouTube URLs are sent to Google; local or downloaded videos are uploaded to Google, then deleted after the answer.\n- `local` — frames + transcript extracted on this machine and read by you. No key needed.\n\nIf `gemini`, run:\n\n```bash\npython3 \"${SKILL_DIR}/scripts/setup.py\" --engine gemini\n```\n\nExit 3 means the key is missing; the command has created `~/.config/watch/.env` for it. Point the user to https://aistudio.google.com/apikey for a free key and let them choose how to add it:\n\n- **Paste it in chat.** Write it on the `GEMINI_API_KEY=` line of the config file (add the line if it is missing) with a file-editing tool, preserving the other lines.\n- **Add it themselves.** Offer to open the config file in their text editor (`open -t` on macOS, `notepad` on Windows, `xdg-open` on Linux) so they can paste the ke\n\n(Full guide: rigtools/watch/SKILL.md)",
+  "claude_command": {
+    "name": "watch",
+    "content": "# /watch\n\n# /watch\n\nRun the bundled Python script. With the **gemini** engine (a `GEMINI_API_KEY` is configured) Google's video model watches the video and the report carries its timestamped answer for you to relay. With the **local** engine the script produces timestamped frames and a transcript; view the frames and answer from that evidence. Native captions come first; the chosen local or cloud backend is only a fallback. Transcript-only evidence cannot establish visual facts.\n\n**Resolve the skill and interpreter**\n\n`SKILL_DIR` is the absolute directory containing this SKILL.md; `scripts/` sits beside it.\n\nCommands below use `python3` for macOS/Linux. On Windows, verify a working Python 3.10+ with `python --version` or `py -3 --version` and use that interpreter. `python3` is not always a Store alias; inspect the actual result. In PowerShell use `$SKILL_DIR` rather than Bash variable syntax, for example:\n\n```powershell\npython \"$SKILL_DIR/scripts/setup.py\" --json\n```\n\nUse the host's available shell, image viewer, and question tool. `AskUserQuestion` and Bash are examples, not requirements for every host.\n\n**First run and setup**\n\nOn the first invocation in a session:\n\n```bash\npython3 \"${SKILL_DIR}/scripts/setup.py\" --json\n```\n\n- `can_proceed` depends on base binaries for the local engine, not optional credentials. If it is false, run `setup.py` and confirm the binaries become available. macOS uses Homebrew; other systems get package commands. Do not use sudo automatically. With the Gemini engine (`engine` is `gemini`, `binaries_required` false), missing `ffmpeg`/`yt-dlp` do not block YouTube URLs but are still needed for other URLs and for `--engine local`; mention `missing_binaries` only when that matters.\n- If `first_run` is false, proceed without announcing successful setup or asking preferences again. Existing installations without a backend setting retain `auto` (Groq key first, then OpenAI).\n- If `first_run` is true, ask the engine question first, then (local engine only) the two choices below it. The wizard does not inspect RAM, disk, CPU, browser sessions, or other machine state; the user decides from the stated requirements.\n\n**Question 1 — \"How should watch view videos?\"**\n\n- `gemini` (recommended) — Google's Gemini model watches the whole video, including audio, and answers directly. Needs a free key from https://aistudio.google.com/apikey. YouTube URLs are sent to Google; local or downloaded videos are uploaded to Google, then deleted after the answer.\n- `local` — frames + transcript extracted on this machine and read by you. No key needed.\n\nIf `gemini`, run:\n\n```bash\npython3 \"${SKILL_DIR}/scripts/setup.py\" --engine gemini\n```\n\nExit 3 means the key is missing; the command has created `~/.config/watch/.env` for it. Point the user to https://aistudio.google.com/apikey for a free key and let them choose how to add it:\n\n- **Paste it in chat.** Write it on the `GEMINI_API_KEY=` line of the config file (add the line if it is missing) with a file-editing tool, preserving the other lines.\n- **Add it themselves.** Offer to open the config file in their text editor (`open -t` on macOS, `notepad` on Windows, `xdg-open` on Linux) so they can paste the ke\n\n(Full guide: rigtools/watch/SKILL.md)"
+  },
+  "dependencies": {
+    "npm": [],
+    "pip": []
+  },
+  "mcp_servers": [],
+  "gitignore": [
+    "rigtools/"
+  ],
+  "files_to_copy": [
+    {
+      "source": "scripts/watch/SKILL.md",
+      "destination": "rigtools/watch/SKILL.md",
+      "remote_url": "https://raw.githubusercontent.com/bradautomates/claude-video/main/skills/watch/SKILL.md"
+    },
+    {
+      "source": "scripts/watch/.gitattributes",
+      "destination": "rigtools/watch/.gitattributes",
+      "remote_url": "https://raw.githubusercontent.com/bradautomates/claude-video/main/skills/watch/.gitattributes"
+    },
+    {
+      "source": "scripts/watch/.skillignore",
+      "destination": "rigtools/watch/.skillignore",
+      "remote_url": "https://raw.githubusercontent.com/bradautomates/claude-video/main/skills/watch/.skillignore"
+    },
+    {
+      "source": "scripts/watch/scripts/build-skill.sh",
+      "destination": "rigtools/watch/scripts/build-skill.sh",
+      "remote_url": "https://raw.githubusercontent.com/bradautomates/claude-video/main/skills/watch/scripts/build-skill.sh"
+    },
+    {
+      "source": "scripts/watch/scripts/config.py",
+      "destination": "rigtools/watch/scripts/config.py",
+      "remote_url": "https://raw.githubusercontent.com/bradautomates/claude-video/main/skills/watch/scripts/config.py"
+    },
+    {
+      "source": "scripts/watch/scripts/download.py",
+      "destination": "rigtools/watch/scripts/download.py",
+      "remote_url": "https://raw.githubusercontent.com/bradautomates/claude-video/main/skills/watch/scripts/download.py"
+    },
+    {
+      "source": "scripts/watch/scripts/frames.py",
+      "destination": "rigtools/watch/scripts/frames.py",
+      "remote_url": "https://raw.githubusercontent.com/bradautomates/claude-video/main/skills/watch/scripts/frames.py"
+    },
+    {
+      "source": "scripts/watch/scripts/gemini.py",
+      "destination": "rigtools/watch/scripts/gemini.py",
+      "remote_url": "https://raw.githubusercontent.com/bradautomates/claude-video/main/skills/watch/scripts/gemini.py"
+    },
+    {
+      "source": "scripts/watch/scripts/local_whisperx.py",
+      "destination": "rigtools/watch/scripts/local_whisperx.py",
+      "remote_url": "https://raw.githubusercontent.com/bradautomates/claude-video/main/skills/watch/scripts/local_whisperx.py"
+    },
+    {
+      "source": "scripts/watch/scripts/runtime.py",
+      "destination": "rigtools/watch/scripts/runtime.py",
+      "remote_url": "https://raw.githubusercontent.com/bradautomates/claude-video/main/skills/watch/scripts/runtime.py"
+    },
+    {
+      "source": "scripts/watch/scripts/setup.py",
+      "destination": "rigtools/watch/scripts/setup.py",
+      "remote_url": "https://raw.githubusercontent.com/bradautomates/claude-video/main/skills/watch/scripts/setup.py"
+    },
+    {
+      "source": "scripts/watch/scripts/transcribe.py",
+      "destination": "rigtools/watch/scripts/transcribe.py",
+      "remote_url": "https://raw.githubusercontent.com/bradautomates/claude-video/main/skills/watch/scripts/transcribe.py"
+    },
+    {
+      "source": "scripts/watch/scripts/watch.py",
+      "destination": "rigtools/watch/scripts/watch.py",
+      "remote_url": "https://raw.githubusercontent.com/bradautomates/claude-video/main/skills/watch/scripts/watch.py"
+    },
+    {
+      "source": "scripts/watch/scripts/whisper.py",
+      "destination": "rigtools/watch/scripts/whisper.py",
+      "remote_url": "https://raw.githubusercontent.com/bradautomates/claude-video/main/skills/watch/scripts/whisper.py"
+    }
+  ],
+  "system_requirements": [
+    "ffmpeg",
+    "GEMINI_API_KEY (optional, for AI frame description)"
+  ],
+  "tool_install": {
+    "binary": "yt-dlp",
+    "probe": "yt-dlp --version",
+    "manager": "pip",
+    "spec": "yt-dlp",
+    "note": "ffmpeg on PATH for frame extraction"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "id": "threejs_materials",
+  "name": "threejs-materials",
+  "description": "Choosing and configuring three.js materials - unlit, diffuse, specular, PBR, toon, point and line materials - shared properties like blending and stencil, environment response, and the WebGPU node-material and TSL equivalents. Use when styling meshes or tuning material behavior.",
+  "category": "video",
+  "token_saver": true,
+  "origin": "upstream",
+  "author": "CloudAI-X",
+  "repo": "CloudAI-X/threejs-skills",
+  "url": "https://github.com/CloudAI-X/threejs-skills",
+  "license": "MIT",
+  "upstream_skill": "skills/threejs-materials/SKILL.md",
+  "upstream_skill_url": "https://raw.githubusercontent.com/CloudAI-X/threejs-skills/main/skills/threejs-materials/SKILL.md",
+  "refresh_instructions": true,
+  "upstream_base": "https://raw.githubusercontent.com/CloudAI-X/threejs-skills/main/skills/threejs-materials/",
+  "upstream_sha": "bd27c9fbf4833edc574ec4853dda23d07988a1cb76ae696d7004736b3becff2b",
+  "upstream_files": [
+    {
+      "source": "scripts/threejs_materials/SKILL.md",
+      "rel": "SKILL.md",
+      "url": "https://raw.githubusercontent.com/CloudAI-X/threejs-skills/main/skills/threejs-materials/SKILL.md"
+    }
+  ],
+  "ai_instructions": "# Three.js Materials\n\nTargets three.js r186. Examples use WebGLRenderer; the WebGPU and TSL section uses WebGPURenderer.\n\n**Quick Start**\n\n```javascript\nimport * as THREE from \"three\";\n\nconst renderer = new THREE.WebGLRenderer({ antialias: true });\nrenderer.setPixelRatio(window.devicePixelRatio);\nrenderer.setSize(window.innerWidth, window.innerHeight);\ndocument.body.appendChild(renderer.domElement);\n\nconst scene = new THREE.Scene();\n\nconst camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 100);\ncamera.position.set(0, 0, 3);\n\n// PBR material - the default choice for lit, realistic surfaces\nconst material = new THREE.MeshStandardMaterial({\n  color: 0x00aaff,\n  roughness: 0.35,\n  metalness: 0.1,\n});\nconst mesh = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32), material);\nscene.add(mesh);\nscene.add(new THREE.HemisphereLight(0xffffff, 0x444444, 1)); // lit materials render black without lights\nconst light = new THREE.DirectionalLight(0xffffff, 2);\nlight.position.set(3, 3, 3);\nscene.add(light);\n\nfunction animate() {\n  mesh.rotation.y += 0.01;\n  renderer.render(scene, camera);\n}\n\nrenderer.setAnimationLoop(animate);\n```\n\n**Material Types Overview**\n\n| Material | Use case | Lighting |\n| -------------------- | ------------------------------------- | ------------------ |\n| MeshBasicMaterial | Unlit color, textures, wireframes | None |\n| MeshLambertMaterial | Matte diffuse surfaces | Diffuse |\n| MeshPhongMaterial | Shiny plastic, cheap specular | Diffuse + specular |\n| MeshStandardMaterial | PBR metal/rough workflow | PBR |\n| MeshPhysicalMaterial | PBR plus clearcoat, transmission, sheen, iridescence | PBR |\n| MeshToonMaterial | Cel shading | Toon steps |\n| MeshMatcapMaterial | Lit look baked into a matcap texture, no lights needed | Baked |\n| ShadowMaterial | Transparent surface that shows only the shadows it receives | Shadows only |\n| PointsMaterial | Point clouds | None |\n| LineBasicMaterial / LineDashedMaterial | Lines | None |\n| ShaderMaterial / RawShaderMaterial | Custom GLSL, WebGLRenderer only | Custom |\n\nColor data textures (map, emissiveMap, specularMap, sheenColorMap, specularColorMap, LDR matcap, a canvas or video used as color) need `texture.colorSpace = THREE.SRGBColorSpace`, or colors render washed out. Scalar maps (normal, bump, displacement, roughness, metalness, ao, alpha, toon gradientMap) keep the default. HDR loaders set their own color space.\n\n**MeshBasicMaterial**\n\nNo lighting calculations. Fast, always visible. Supports `envMap` with `reflectivity` (0 to 1) and `combine` (`THREE.MultiplyOperation`, `THREE.MixOperation`, `THREE.AddOperation`); `specularMap` (sRGB) masks the env-map contribution.\n\n```javascript\nconst map = await new THREE.TextureLoader().loadAsync(\"color.jpg\");\nmap.colorSpace = THREE.SRGBColorSpace;\n\nconst material = new THREE.MeshBasicMaterial({\n  color: 0xffffff, // multiplied with the map\n  map,\n  transparent: true,\n  opacity: 0.5,\n  side: THREE.DoubleSide, // FrontSide (default), BackSide, DoubleSide\n  fog: true, // affected by scene fog\n});\n```\n\n**MeshLambertMaterial and MeshPhongMaterial**\n\nLambert is diffuse-only. Phong adds a specular highlight; it is the cheap alternative\n\n(Full guide: rigtools/threejs_materials/SKILL.md)",
+  "claude_command": {
+    "name": "threejs-materials",
+    "content": "# /threejs-materials\n\n# Three.js Materials\n\nTargets three.js r186. Examples use WebGLRenderer; the WebGPU and TSL section uses WebGPURenderer.\n\n**Quick Start**\n\n```javascript\nimport * as THREE from \"three\";\n\nconst renderer = new THREE.WebGLRenderer({ antialias: true });\nrenderer.setPixelRatio(window.devicePixelRatio);\nrenderer.setSize(window.innerWidth, window.innerHeight);\ndocument.body.appendChild(renderer.domElement);\n\nconst scene = new THREE.Scene();\n\nconst camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 100);\ncamera.position.set(0, 0, 3);\n\n// PBR material - the default choice for lit, realistic surfaces\nconst material = new THREE.MeshStandardMaterial({\n  color: 0x00aaff,\n  roughness: 0.35,\n  metalness: 0.1,\n});\nconst mesh = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32), material);\nscene.add(mesh);\nscene.add(new THREE.HemisphereLight(0xffffff, 0x444444, 1)); // lit materials render black without lights\nconst light = new THREE.DirectionalLight(0xffffff, 2);\nlight.position.set(3, 3, 3);\nscene.add(light);\n\nfunction animate() {\n  mesh.rotation.y += 0.01;\n  renderer.render(scene, camera);\n}\n\nrenderer.setAnimationLoop(animate);\n```\n\n**Material Types Overview**\n\n| Material | Use case | Lighting |\n| -------------------- | ------------------------------------- | ------------------ |\n| MeshBasicMaterial | Unlit color, textures, wireframes | None |\n| MeshLambertMaterial | Matte diffuse surfaces | Diffuse |\n| MeshPhongMaterial | Shiny plastic, cheap specular | Diffuse + specular |\n| MeshStandardMaterial | PBR metal/rough workflow | PBR |\n| MeshPhysicalMaterial | PBR plus clearcoat, transmission, sheen, iridescence | PBR |\n| MeshToonMaterial | Cel shading | Toon steps |\n| MeshMatcapMaterial | Lit look baked into a matcap texture, no lights needed | Baked |\n| ShadowMaterial | Transparent surface that shows only the shadows it receives | Shadows only |\n| PointsMaterial | Point clouds | None |\n| LineBasicMaterial / LineDashedMaterial | Lines | None |\n| ShaderMaterial / RawShaderMaterial | Custom GLSL, WebGLRenderer only | Custom |\n\nColor data textures (map, emissiveMap, specularMap, sheenColorMap, specularColorMap, LDR matcap, a canvas or video used as color) need `texture.colorSpace = THREE.SRGBColorSpace`, or colors render washed out. Scalar maps (normal, bump, displacement, roughness, metalness, ao, alpha, toon gradientMap) keep the default. HDR loaders set their own color space.\n\n**MeshBasicMaterial**\n\nNo lighting calculations. Fast, always visible. Supports `envMap` with `reflectivity` (0 to 1) and `combine` (`THREE.MultiplyOperation`, `THREE.MixOperation`, `THREE.AddOperation`); `specularMap` (sRGB) masks the env-map contribution.\n\n```javascript\nconst map = await new THREE.TextureLoader().loadAsync(\"color.jpg\");\nmap.colorSpace = THREE.SRGBColorSpace;\n\nconst material = new THREE.MeshBasicMaterial({\n  color: 0xffffff, // multiplied with the map\n  map,\n  transparent: true,\n  opacity: 0.5,\n  side: THREE.DoubleSide, // FrontSide (default), BackSide, DoubleSide\n  fog: true, // affected by scene fog\n});\n```\n\n**MeshLambertMaterial and MeshPhongMaterial**\n\nLambert is diffuse-only. Phong adds a specular highlight; it is the cheap alternative\n\n(Full guide: rigtools/threejs_materials/SKILL.md)"
+  },
+  "dependencies": {
+    "npm": [],
+    "pip": []
+  },
+  "mcp_servers": [],
+  "gitignore": [
+    "rigtools/"
+  ],
+  "files_to_copy": [
+    {
+      "source": "scripts/threejs_materials/SKILL.md",
+      "destination": "rigtools/threejs_materials/SKILL.md",
+      "remote_url": "https://raw.githubusercontent.com/CloudAI-X/threejs-skills/main/skills/threejs-materials/SKILL.md"
+    }
+  ]
+}

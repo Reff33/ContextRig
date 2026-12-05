@@ -1,0 +1,44 @@
+{
+  "id": "threejs_interaction",
+  "name": "threejs-interaction",
+  "description": "Picking with raycasting, camera controls, transform gizmos, drag, hover and box selection for three.js, identical under WebGL and WebGPU. Use when handling mouse, touch or keyboard input, detecting clicks on 3D objects, adding camera controls, or making scene objects interactive.",
+  "category": "video",
+  "token_saver": true,
+  "origin": "upstream",
+  "author": "CloudAI-X",
+  "repo": "CloudAI-X/threejs-skills",
+  "url": "https://github.com/CloudAI-X/threejs-skills",
+  "license": "MIT",
+  "upstream_skill": "skills/threejs-interaction/SKILL.md",
+  "upstream_skill_url": "https://raw.githubusercontent.com/CloudAI-X/threejs-skills/main/skills/threejs-interaction/SKILL.md",
+  "refresh_instructions": true,
+  "upstream_base": "https://raw.githubusercontent.com/CloudAI-X/threejs-skills/main/skills/threejs-interaction/",
+  "upstream_sha": "bafe3815331ea2c96a6a47f796a02fedf118b7e4ff95408a71c9c7a8f830b75c",
+  "upstream_files": [
+    {
+      "source": "scripts/threejs_interaction/SKILL.md",
+      "rel": "SKILL.md",
+      "url": "https://raw.githubusercontent.com/CloudAI-X/threejs-skills/main/skills/threejs-interaction/SKILL.md"
+    }
+  ],
+  "ai_instructions": "# Three.js Interaction\n\nTargets three.js r186. Examples use WebGLRenderer; the WebGPU and TSL section uses WebGPURenderer.\n\n**Quick Start**\n\n```javascript\nimport * as THREE from \"three\";\nimport { OrbitControls } from \"three/addons/controls/OrbitControls.js\";\n\nconst renderer = new THREE.WebGLRenderer({ antialias: true });\nrenderer.setPixelRatio(window.devicePixelRatio);\nrenderer.setSize(window.innerWidth, window.innerHeight);\ndocument.body.appendChild(renderer.domElement);\n\nconst scene = new THREE.Scene();\nscene.background = new THREE.Color(0x111318);\n\nconst camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 100);\ncamera.position.set(0, 1.5, 5);\n\nconst mesh = new THREE.Mesh(\n  new THREE.BoxGeometry(1, 1, 1),\n  new THREE.MeshStandardMaterial({ color: 0x3a86ff }),\n);\nscene.add(mesh);\nconst light = new THREE.DirectionalLight(0xffffff, 2);\nlight.position.set(3, 5, 4);\nscene.add(light, new THREE.AmbientLight(0xffffff, 0.4));\n\nconst controls = new OrbitControls(camera, renderer.domElement); // connects itself\ncontrols.enableDamping = true; // requires controls.update() every frame\n\nconst timer = new THREE.Timer();\ntimer.connect(document); // freezes the delta while the tab is hidden\n\nconst raycaster = new THREE.Raycaster();\nconst pointer = new THREE.Vector2();\n\nfunction setPointer(event) {\n  // NDC coordinates relative to the canvas, so the page can scroll or embed it\n  const rect = renderer.domElement.getBoundingClientRect();\n  pointer.set(\n    ((event.clientX - rect.left) / rect.width) * 2 - 1,\n    -((event.clientY - rect.top) / rect.height) * 2 + 1,\n  );\n}\n\nrenderer.domElement.addEventListener(\"pointerdown\", (event) => {\n  setPointer(event);\n  raycaster.setFromCamera(pointer, camera);\n  const hits = raycaster.intersectObject(mesh); // also tests children (recursive by default), as a loaded model needs\n  if (hits.length > 0) console.log(\"clicked\", hits[0].object);\n});\n\nfunction animate() {\n  timer.update();\n  controls.update(timer.getDelta());\n  renderer.render(scene, camera);\n}\nrenderer.setAnimationLoop(animate);\n```\n\nPointer events (`pointerdown`, `pointermove`, `pointerup`) cover mouse, touch and pen in one listener set, so no separate touch handlers are needed.\n\n**Raycasting**\n\nFaces pointing away from the ray origin are not hit; set `material.side = THREE.DoubleSide` to catch both sides. A ray that grazes an edge shared by two faces can produce two coincident hits. Invisible meshes are still raycast — the Raycaster tests layers, not visibility — so an invisible simple proxy can stand in for a complex model.\n\n**What an intersection contains**\n\n```javascript\nconst raycaster = new THREE.Raycaster();\nconst clickables = [mesh]; // the smallest list you can: the meshes, not scene.children\nconst hits = raycaster.intersectObjects(clickables, false); // sorted, closest first\n// Each hit:\n// {\n//   distance: number,                          // from the ray origin, world units\n//   point: THREE.Vector3,                      // hit point in world space\n//   face: { a, b, c, normal, materialIndex },  // plain object; a, b, c are vertex indices; normal in object space\n//   faceIndex: number,\n//   object: THREE.Object3D,\n//\n\n(Full guide: rigtools/threejs_interaction/SKILL.md)",
+  "claude_command": {
+    "name": "threejs-interaction",
+    "content": "# /threejs-interaction\n\n# Three.js Interaction\n\nTargets three.js r186. Examples use WebGLRenderer; the WebGPU and TSL section uses WebGPURenderer.\n\n**Quick Start**\n\n```javascript\nimport * as THREE from \"three\";\nimport { OrbitControls } from \"three/addons/controls/OrbitControls.js\";\n\nconst renderer = new THREE.WebGLRenderer({ antialias: true });\nrenderer.setPixelRatio(window.devicePixelRatio);\nrenderer.setSize(window.innerWidth, window.innerHeight);\ndocument.body.appendChild(renderer.domElement);\n\nconst scene = new THREE.Scene();\nscene.background = new THREE.Color(0x111318);\n\nconst camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 100);\ncamera.position.set(0, 1.5, 5);\n\nconst mesh = new THREE.Mesh(\n  new THREE.BoxGeometry(1, 1, 1),\n  new THREE.MeshStandardMaterial({ color: 0x3a86ff }),\n);\nscene.add(mesh);\nconst light = new THREE.DirectionalLight(0xffffff, 2);\nlight.position.set(3, 5, 4);\nscene.add(light, new THREE.AmbientLight(0xffffff, 0.4));\n\nconst controls = new OrbitControls(camera, renderer.domElement); // connects itself\ncontrols.enableDamping = true; // requires controls.update() every frame\n\nconst timer = new THREE.Timer();\ntimer.connect(document); // freezes the delta while the tab is hidden\n\nconst raycaster = new THREE.Raycaster();\nconst pointer = new THREE.Vector2();\n\nfunction setPointer(event) {\n  // NDC coordinates relative to the canvas, so the page can scroll or embed it\n  const rect = renderer.domElement.getBoundingClientRect();\n  pointer.set(\n    ((event.clientX - rect.left) / rect.width) * 2 - 1,\n    -((event.clientY - rect.top) / rect.height) * 2 + 1,\n  );\n}\n\nrenderer.domElement.addEventListener(\"pointerdown\", (event) => {\n  setPointer(event);\n  raycaster.setFromCamera(pointer, camera);\n  const hits = raycaster.intersectObject(mesh); // also tests children (recursive by default), as a loaded model needs\n  if (hits.length > 0) console.log(\"clicked\", hits[0].object);\n});\n\nfunction animate() {\n  timer.update();\n  controls.update(timer.getDelta());\n  renderer.render(scene, camera);\n}\nrenderer.setAnimationLoop(animate);\n```\n\nPointer events (`pointerdown`, `pointermove`, `pointerup`) cover mouse, touch and pen in one listener set, so no separate touch handlers are needed.\n\n**Raycasting**\n\nFaces pointing away from the ray origin are not hit; set `material.side = THREE.DoubleSide` to catch both sides. A ray that grazes an edge shared by two faces can produce two coincident hits. Invisible meshes are still raycast — the Raycaster tests layers, not visibility — so an invisible simple proxy can stand in for a complex model.\n\n**What an intersection contains**\n\n```javascript\nconst raycaster = new THREE.Raycaster();\nconst clickables = [mesh]; // the smallest list you can: the meshes, not scene.children\nconst hits = raycaster.intersectObjects(clickables, false); // sorted, closest first\n// Each hit:\n// {\n//   distance: number,                          // from the ray origin, world units\n//   point: THREE.Vector3,                      // hit point in world space\n//   face: { a, b, c, normal, materialIndex },  // plain object; a, b, c are vertex indices; normal in object space\n//   faceIndex: number,\n//   object: THREE.Object3D,\n//\n\n(Full guide: rigtools/threejs_interaction/SKILL.md)"
+  },
+  "dependencies": {
+    "npm": [],
+    "pip": []
+  },
+  "mcp_servers": [],
+  "gitignore": [
+    "rigtools/"
+  ],
+  "files_to_copy": [
+    {
+      "source": "scripts/threejs_interaction/SKILL.md",
+      "destination": "rigtools/threejs_interaction/SKILL.md",
+      "remote_url": "https://raw.githubusercontent.com/CloudAI-X/threejs-skills/main/skills/threejs-interaction/SKILL.md"
+    }
+  ]
+}

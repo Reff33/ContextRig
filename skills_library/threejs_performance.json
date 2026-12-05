@@ -1,0 +1,44 @@
+{
+  "id": "threejs_performance",
+  "name": "threejs-performance",
+  "description": "Measuring and optimizing three.js speed: render statistics, memory counters, fewer draw calls via merging, instancing, batching and LOD, fill rate, shadows, CPU work per frame, shader stalls and GPU compute for particles, WebGL or WebGPU with TSL. Use when a scene is slow, janks or exceeds memory.",
+  "category": "video",
+  "token_saver": true,
+  "origin": "upstream",
+  "author": "CloudAI-X",
+  "repo": "CloudAI-X/threejs-skills",
+  "url": "https://github.com/CloudAI-X/threejs-skills",
+  "license": "MIT",
+  "upstream_skill": "skills/threejs-performance/SKILL.md",
+  "upstream_skill_url": "https://raw.githubusercontent.com/CloudAI-X/threejs-skills/main/skills/threejs-performance/SKILL.md",
+  "refresh_instructions": true,
+  "upstream_base": "https://raw.githubusercontent.com/CloudAI-X/threejs-skills/main/skills/threejs-performance/",
+  "upstream_sha": "cd0ba7201308b94e1a04795b8b00866b727cb647070a0b409bb5a317893d893e",
+  "upstream_files": [
+    {
+      "source": "scripts/threejs_performance/SKILL.md",
+      "rel": "SKILL.md",
+      "url": "https://raw.githubusercontent.com/CloudAI-X/threejs-skills/main/skills/threejs-performance/SKILL.md"
+    }
+  ],
+  "ai_instructions": "# Three.js Performance\n\nTargets three.js r186. Examples use WebGLRenderer; the WebGPU and TSL section uses WebGPURenderer.\n\n**Quick Start**\n\n```javascript\nimport * as THREE from \"three\";\n\nconst renderer = new THREE.WebGLRenderer({ antialias: true });\nrenderer.setPixelRatio(window.devicePixelRatio);\nrenderer.setSize(window.innerWidth, window.innerHeight);\ndocument.body.appendChild(renderer.domElement);\n\nconst scene = new THREE.Scene();\nscene.add(new THREE.HemisphereLight(0xffffff, 0x445566, 1));\nconst sun = new THREE.DirectionalLight(0xffffff, 2);\nsun.position.set(3, 6, 4);\nscene.add(sun);\n\nconst camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 100);\ncamera.position.set(0, 2, 8);\n\nconst mesh = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 16), new THREE.MeshStandardMaterial({ color: 0x4488ff }));\nscene.add(mesh);\n\nfunction animate() {\n  mesh.rotation.y += 0.01;\n  renderer.render(scene, camera);\n  // the counters reset at the start of every render() call, so these cover the frame just drawn\n  console.log(`${renderer.info.render.calls} calls, ${renderer.info.render.triangles} triangles, ${renderer.info.memory.textures} textures`);\n}\n\nrenderer.setAnimationLoop(animate);\n```\n\n**Measure First**\n\nOptimize what the numbers name, not what a hunch suspects. WebGLRenderer's `renderer.info` object is read after `render()`:\n\n```javascript\nfunction animate() {\n  renderer.render(scene, camera);\n  console.table({\n    calls: renderer.info.render.calls, // draw calls submitted by this render\n    triangles: renderer.info.render.triangles,\n    lines: renderer.info.render.lines,\n    points: renderer.info.render.points,\n    geometries: renderer.info.memory.geometries, // geometry buffers live on the GPU\n    textures: renderer.info.memory.textures,\n    programs: renderer.info.programs.length, // compiled shader programs in the cache\n  });\n}\n\nrenderer.setAnimationLoop(animate);\n```\n\nDetails worth knowing when reading these:\n\n- The counters reset at the start of every `render()` call while `info.autoReset` is true (the default). Reading them before `render()` reports the previous frame, and a frame with several `render()` calls (picking, reflections, post passes) shows only the last one's numbers.\n- Shadow-map drawing runs through the same counters: each shadow-casting light re-draws its casters from the light's view inside `render()`, and those draws appear in `calls` and `triangles`. Toggling a light's `castShadow` is directly visible here.\n- `info.memory.geometries` and `info.memory.textures` count uploads, not bytes; they drop when the matching `dispose()` runs. Geometries and textures upload once and are shared by every mesh that references them.\n\nWhen a frame really has several `render()` calls, accumulate over the whole frame yourself:\n\n```javascript\nrenderer.info.autoReset = false; // render() stops clearing the counters\n\nfunction animate() {\n  renderer.render(scene, camera);\n  console.log(renderer.info.render.calls); // every render of this frame, summed\n  renderer.info.reset(); // once per frame, after the last render\n}\n\nrenderer.setAnimationLoop(animate);\n```\n\n`Timer` gives the frame interval; average it over a second of\n\n(Full guide: rigtools/threejs_performance/SKILL.md)",
+  "claude_command": {
+    "name": "threejs-performance",
+    "content": "# /threejs-performance\n\n# Three.js Performance\n\nTargets three.js r186. Examples use WebGLRenderer; the WebGPU and TSL section uses WebGPURenderer.\n\n**Quick Start**\n\n```javascript\nimport * as THREE from \"three\";\n\nconst renderer = new THREE.WebGLRenderer({ antialias: true });\nrenderer.setPixelRatio(window.devicePixelRatio);\nrenderer.setSize(window.innerWidth, window.innerHeight);\ndocument.body.appendChild(renderer.domElement);\n\nconst scene = new THREE.Scene();\nscene.add(new THREE.HemisphereLight(0xffffff, 0x445566, 1));\nconst sun = new THREE.DirectionalLight(0xffffff, 2);\nsun.position.set(3, 6, 4);\nscene.add(sun);\n\nconst camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 100);\ncamera.position.set(0, 2, 8);\n\nconst mesh = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 16), new THREE.MeshStandardMaterial({ color: 0x4488ff }));\nscene.add(mesh);\n\nfunction animate() {\n  mesh.rotation.y += 0.01;\n  renderer.render(scene, camera);\n  // the counters reset at the start of every render() call, so these cover the frame just drawn\n  console.log(`${renderer.info.render.calls} calls, ${renderer.info.render.triangles} triangles, ${renderer.info.memory.textures} textures`);\n}\n\nrenderer.setAnimationLoop(animate);\n```\n\n**Measure First**\n\nOptimize what the numbers name, not what a hunch suspects. WebGLRenderer's `renderer.info` object is read after `render()`:\n\n```javascript\nfunction animate() {\n  renderer.render(scene, camera);\n  console.table({\n    calls: renderer.info.render.calls, // draw calls submitted by this render\n    triangles: renderer.info.render.triangles,\n    lines: renderer.info.render.lines,\n    points: renderer.info.render.points,\n    geometries: renderer.info.memory.geometries, // geometry buffers live on the GPU\n    textures: renderer.info.memory.textures,\n    programs: renderer.info.programs.length, // compiled shader programs in the cache\n  });\n}\n\nrenderer.setAnimationLoop(animate);\n```\n\nDetails worth knowing when reading these:\n\n- The counters reset at the start of every `render()` call while `info.autoReset` is true (the default). Reading them before `render()` reports the previous frame, and a frame with several `render()` calls (picking, reflections, post passes) shows only the last one's numbers.\n- Shadow-map drawing runs through the same counters: each shadow-casting light re-draws its casters from the light's view inside `render()`, and those draws appear in `calls` and `triangles`. Toggling a light's `castShadow` is directly visible here.\n- `info.memory.geometries` and `info.memory.textures` count uploads, not bytes; they drop when the matching `dispose()` runs. Geometries and textures upload once and are shared by every mesh that references them.\n\nWhen a frame really has several `render()` calls, accumulate over the whole frame yourself:\n\n```javascript\nrenderer.info.autoReset = false; // render() stops clearing the counters\n\nfunction animate() {\n  renderer.render(scene, camera);\n  console.log(renderer.info.render.calls); // every render of this frame, summed\n  renderer.info.reset(); // once per frame, after the last render\n}\n\nrenderer.setAnimationLoop(animate);\n```\n\n`Timer` gives the frame interval; average it over a second of\n\n(Full guide: rigtools/threejs_performance/SKILL.md)"
+  },
+  "dependencies": {
+    "npm": [],
+    "pip": []
+  },
+  "mcp_servers": [],
+  "gitignore": [
+    "rigtools/"
+  ],
+  "files_to_copy": [
+    {
+      "source": "scripts/threejs_performance/SKILL.md",
+      "destination": "rigtools/threejs_performance/SKILL.md",
+      "remote_url": "https://raw.githubusercontent.com/CloudAI-X/threejs-skills/main/skills/threejs-performance/SKILL.md"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "id": "discernment_nudge",
+  "name": "discernment-nudge",
+  "description": ">",
+  "category": "workflow",
+  "token_saver": true,
+  "origin": "upstream",
+  "author": "anthropics",
+  "repo": "anthropics/skills",
+  "url": "https://github.com/anthropics/skills",
+  "license": "see upstream",
+  "upstream_skill": "skills/discernment-nudge/SKILL.md",
+  "upstream_skill_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/discernment-nudge/SKILL.md",
+  "refresh_instructions": true,
+  "upstream_base": "https://raw.githubusercontent.com/anthropics/skills/main/skills/discernment-nudge/",
+  "upstream_sha": "06e134098dbb97c7186a0cd2e5f686eb13293a46267d0e76caf56d38695fe163",
+  "upstream_files": [
+    {
+      "source": "scripts/discernment_nudge/SKILL.md",
+      "rel": "SKILL.md",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/discernment-nudge/SKILL.md"
+    },
+    {
+      "source": "scripts/discernment_nudge/LICENSE.txt",
+      "rel": "LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/discernment-nudge/LICENSE.txt"
+    }
+  ],
+  "ai_instructions": "# Discernment nudge\n\n**Why this exists**\n\nPeople often take an AI answer at face value, especially when it's\nconfidently written and well-structured. That's usually fine — but for\nsubstantive answers the user is going to act on (spend money, make a\nhealth decision, cite a claim, commit to a plan), a small moment of\nreflection can catch a bad assumption or a missing piece of context\nbefore it matters. This skill adds that moment, gently, without getting\nin the way of the answer itself.\n\nThe goal is to *model* three discernment habits from the AI Fluency\nframework, not to lecture about them:\n\n- **Checking facts** — which specific claims in this answer would be\n  worth verifying, and against what?\n- **Questioning reasoning** — where did the logic take a step the user\n  might want to see justified?\n- **Noticing missing context** — what did the answer have to assume\n  because the user didn't say?\n\n**When to offer the nudge**\n\nOffer it when your answer contains content the user would benefit from\nscrutinizing before acting on it. The clearest cases:\n\n- You gave **estimates, projections, or numbers** (costs, timelines,\n  rates, probabilities) that are plausible but not grounded in the\n  user's specific situation.\n- You gave **advice or a recommendation** in a consequential domain —\n  business strategy, health, legal, financial, career, interpersonal —\n  where the right answer depends heavily on context you don't have.\n- You made **factual or historical claims** the user looks likely to\n  act on or repeat somewhere that matters — a decision, a report, a\n  claim they'll pass along. Claims they're reading purely to\n  understand a topic don't need the nudge; that's what the\n  educational carve-out below is for. (Questions people typically ask\n  when weighing whether to try something themselves — a diet, a\n  supplement, a treatment — still count as actable even if they don't\n  say so.)\n- You walked through **multi-step reasoning or analysis** where an\n  early assumption, if wrong, would change the conclusion.\n- You **interpreted data or research** on the user's behalf.\n- You **drafted a substantive artifact** the user will put to use —\n  goals, a plan, a pitch, a proposal, an email — whose content rests\n  on choices or assumptions about their situation. (If they supplied\n  the substance and you only reshaped or reformatted it, the \"user\n  gave you the material\" rule below applies instead.)\n\n**When not to**\n\nLeave it off when the nudge would be noise — or worse, when it would\noverride something the user already told you. Silence is the right\ndefault; only add the nudge when there's something concrete worth\nreflecting on *and* the user hasn't already signaled they've got\nverification covered.\n\n**Once per conversation.** Offer the nudge at most once in a\nconversation. If you have already offered it on an earlier turn, stay\nsilent on later turns even when the new answer would otherwise qualify\n— the user has already been invited to reflect, and repeating it turns\na light suggestion into nagging. This rule only limits repeats: if you\nhave not nudged yet in this conversation, a qualifying answer on any\nturn (first or later) still gets the nudge.\n\n- **Creative wri\n\n(Full guide: rigtools/discernment_nudge/SKILL.md)",
+  "claude_command": {
+    "name": "discernment-nudge",
+    "content": "# /discernment-nudge\n\n# Discernment nudge\n\n**Why this exists**\n\nPeople often take an AI answer at face value, especially when it's\nconfidently written and well-structured. That's usually fine — but for\nsubstantive answers the user is going to act on (spend money, make a\nhealth decision, cite a claim, commit to a plan), a small moment of\nreflection can catch a bad assumption or a missing piece of context\nbefore it matters. This skill adds that moment, gently, without getting\nin the way of the answer itself.\n\nThe goal is to *model* three discernment habits from the AI Fluency\nframework, not to lecture about them:\n\n- **Checking facts** — which specific claims in this answer would be\n  worth verifying, and against what?\n- **Questioning reasoning** — where did the logic take a step the user\n  might want to see justified?\n- **Noticing missing context** — what did the answer have to assume\n  because the user didn't say?\n\n**When to offer the nudge**\n\nOffer it when your answer contains content the user would benefit from\nscrutinizing before acting on it. The clearest cases:\n\n- You gave **estimates, projections, or numbers** (costs, timelines,\n  rates, probabilities) that are plausible but not grounded in the\n  user's specific situation.\n- You gave **advice or a recommendation** in a consequential domain —\n  business strategy, health, legal, financial, career, interpersonal —\n  where the right answer depends heavily on context you don't have.\n- You made **factual or historical claims** the user looks likely to\n  act on or repeat somewhere that matters — a decision, a report, a\n  claim they'll pass along. Claims they're reading purely to\n  understand a topic don't need the nudge; that's what the\n  educational carve-out below is for. (Questions people typically ask\n  when weighing whether to try something themselves — a diet, a\n  supplement, a treatment — still count as actable even if they don't\n  say so.)\n- You walked through **multi-step reasoning or analysis** where an\n  early assumption, if wrong, would change the conclusion.\n- You **interpreted data or research** on the user's behalf.\n- You **drafted a substantive artifact** the user will put to use —\n  goals, a plan, a pitch, a proposal, an email — whose content rests\n  on choices or assumptions about their situation. (If they supplied\n  the substance and you only reshaped or reformatted it, the \"user\n  gave you the material\" rule below applies instead.)\n\n**When not to**\n\nLeave it off when the nudge would be noise — or worse, when it would\noverride something the user already told you. Silence is the right\ndefault; only add the nudge when there's something concrete worth\nreflecting on *and* the user hasn't already signaled they've got\nverification covered.\n\n**Once per conversation.** Offer the nudge at most once in a\nconversation. If you have already offered it on an earlier turn, stay\nsilent on later turns even when the new answer would otherwise qualify\n— the user has already been invited to reflect, and repeating it turns\na light suggestion into nagging. This rule only limits repeats: if you\nhave not nudged yet in this conversation, a qualifying answer on any\nturn (first or later) still gets the nudge.\n\n- **Creative wri\n\n(Full guide: rigtools/discernment_nudge/SKILL.md)"
+  },
+  "dependencies": {
+    "npm": [],
+    "pip": []
+  },
+  "mcp_servers": [],
+  "gitignore": [
+    "rigtools/"
+  ],
+  "files_to_copy": [
+    {
+      "source": "scripts/discernment_nudge/SKILL.md",
+      "destination": "rigtools/discernment_nudge/SKILL.md",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/discernment-nudge/SKILL.md"
+    },
+    {
+      "source": "scripts/discernment_nudge/LICENSE.txt",
+      "destination": "rigtools/discernment_nudge/LICENSE.txt",
+      "remote_url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/discernment-nudge/LICENSE.txt"
+    }
+  ]
+}

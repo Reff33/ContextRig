@@ -1,0 +1,44 @@
+{
+  "id": "threejs_shaders",
+  "name": "threejs-shaders",
+  "description": "Custom GLSL vertex and fragment shaders: uniforms, varyings, shader chunks, extending built-in materials, instanced attributes, plus the same effects as node materials with TSL on WebGPU. Use when writing a shader, a custom material or effect, moving vertices in a shader, or porting GLSL to TSL.",
+  "category": "video",
+  "token_saver": true,
+  "origin": "upstream",
+  "author": "CloudAI-X",
+  "repo": "CloudAI-X/threejs-skills",
+  "url": "https://github.com/CloudAI-X/threejs-skills",
+  "license": "MIT",
+  "upstream_skill": "skills/threejs-shaders/SKILL.md",
+  "upstream_skill_url": "https://raw.githubusercontent.com/CloudAI-X/threejs-skills/main/skills/threejs-shaders/SKILL.md",
+  "refresh_instructions": true,
+  "upstream_base": "https://raw.githubusercontent.com/CloudAI-X/threejs-skills/main/skills/threejs-shaders/",
+  "upstream_sha": "ebf76a5bb29d9a53950b73fbe161dc6fba200439341f9aa82d69ba3d379a4a39",
+  "upstream_files": [
+    {
+      "source": "scripts/threejs_shaders/SKILL.md",
+      "rel": "SKILL.md",
+      "url": "https://raw.githubusercontent.com/CloudAI-X/threejs-skills/main/skills/threejs-shaders/SKILL.md"
+    }
+  ],
+  "ai_instructions": "# Three.js Shaders\n\nTargets three.js r186. Examples use WebGLRenderer; the WebGPU and TSL section uses WebGPURenderer.\n\n**Quick Start**\n\n```javascript\nimport * as THREE from \"three\";\n\nconst renderer = new THREE.WebGLRenderer({ antialias: true });\nrenderer.setPixelRatio(window.devicePixelRatio);\nrenderer.setSize(window.innerWidth, window.innerHeight);\ndocument.body.appendChild(renderer.domElement);\n\nconst scene = new THREE.Scene();\nconst camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);\ncamera.position.set(0, 0, 2);\n\nconst material = new THREE.ShaderMaterial({\n  uniforms: {\n    time: { value: 0 },\n    color: { value: new THREE.Color(0x0066ff) }, // hex converted to the linear working space\n  },\n  vertexShader: /* glsl */ `\n    varying vec2 vUv;\n\n    void main() {\n      vUv = uv;\n      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);\n    }\n  `,\n  fragmentShader: /* glsl */ `\n    uniform float time;\n    uniform vec3 color;\n    varying vec2 vUv;\n\n    void main() {\n      float wave = sin(vUv.x * 10.0 + time * 2.0) * 0.5 + 0.5;\n      gl_FragColor = vec4(color * wave, 1.0);\n      #include <tonemapping_fragment>\n      #include <colorspace_fragment>\n    }\n  `,\n});\n\nconst mesh = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), material);\nscene.add(mesh);\n\nconst timer = new THREE.Timer();\ntimer.connect(document);\n\nrenderer.setAnimationLoop(animate);\n\nfunction animate() {\n  timer.update();\n  material.uniforms.time.value = timer.getElapsed();\n  renderer.render(scene, camera);\n}\n```\n\n**ShaderMaterial vs RawShaderMaterial**\n\nEvery `ShaderMaterial` compiles as GLSL ES 3.00 — three.js always prepends `#version 300 es` (WebGL 1 support is gone). `texture()`, `textureLod()`, `textureSize()` and `dFdx`/`fwidth` work with no flags; `texture2D`, `textureCube`, `attribute`, `varying` and `gl_FragColor` are `#define` aliases, so most GLSL ES 1.00 shaders compile unchanged (not ones that name a variable `texture`, write `gl_FragData` or keep an `#extension` line, which fails because three.js puts declarations before your source; delete it, the features are core). Leave `glslVersion` unset: setting `THREE.GLSL3` only removes the `gl_FragColor` alias, forcing you to declare your own output variable. ShaderMaterial injects the usual declarations:\n\n```javascript\nconst material = new THREE.ShaderMaterial({\n  vertexShader: /* glsl */ `\n    // Declared for you: uniforms modelMatrix, modelViewMatrix, projectionMatrix,\n    // viewMatrix, normalMatrix, cameraPosition; attributes position, normal, uv,\n    // instanceMatrix (InstancedMesh) and color (vertexColors: true)\n\n    varying vec3 vNormal;\n\n    void main() {\n      vNormal = normalize(normalMatrix * normal); // view-space normal\n      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);\n    }\n  `,\n  fragmentShader: /* glsl */ `\n    varying vec3 vNormal;\n\n    void main() {\n      gl_FragColor = vec4(vNormal * 0.5 + 0.5, 1.0);\n      #include <tonemapping_fragment>\n      #include <colorspace_fragment>\n    }\n  `,\n});\n```\n\nRawShaderMaterial gets only `#define SHADER_TYPE`, `#define SHADER_NAME` and your `defines` (plus `#version 300 es` once `glslVers\n\n(Full guide: rigtools/threejs_shaders/SKILL.md)",
+  "claude_command": {
+    "name": "threejs-shaders",
+    "content": "# /threejs-shaders\n\n# Three.js Shaders\n\nTargets three.js r186. Examples use WebGLRenderer; the WebGPU and TSL section uses WebGPURenderer.\n\n**Quick Start**\n\n```javascript\nimport * as THREE from \"three\";\n\nconst renderer = new THREE.WebGLRenderer({ antialias: true });\nrenderer.setPixelRatio(window.devicePixelRatio);\nrenderer.setSize(window.innerWidth, window.innerHeight);\ndocument.body.appendChild(renderer.domElement);\n\nconst scene = new THREE.Scene();\nconst camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);\ncamera.position.set(0, 0, 2);\n\nconst material = new THREE.ShaderMaterial({\n  uniforms: {\n    time: { value: 0 },\n    color: { value: new THREE.Color(0x0066ff) }, // hex converted to the linear working space\n  },\n  vertexShader: /* glsl */ `\n    varying vec2 vUv;\n\n    void main() {\n      vUv = uv;\n      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);\n    }\n  `,\n  fragmentShader: /* glsl */ `\n    uniform float time;\n    uniform vec3 color;\n    varying vec2 vUv;\n\n    void main() {\n      float wave = sin(vUv.x * 10.0 + time * 2.0) * 0.5 + 0.5;\n      gl_FragColor = vec4(color * wave, 1.0);\n      #include <tonemapping_fragment>\n      #include <colorspace_fragment>\n    }\n  `,\n});\n\nconst mesh = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), material);\nscene.add(mesh);\n\nconst timer = new THREE.Timer();\ntimer.connect(document);\n\nrenderer.setAnimationLoop(animate);\n\nfunction animate() {\n  timer.update();\n  material.uniforms.time.value = timer.getElapsed();\n  renderer.render(scene, camera);\n}\n```\n\n**ShaderMaterial vs RawShaderMaterial**\n\nEvery `ShaderMaterial` compiles as GLSL ES 3.00 — three.js always prepends `#version 300 es` (WebGL 1 support is gone). `texture()`, `textureLod()`, `textureSize()` and `dFdx`/`fwidth` work with no flags; `texture2D`, `textureCube`, `attribute`, `varying` and `gl_FragColor` are `#define` aliases, so most GLSL ES 1.00 shaders compile unchanged (not ones that name a variable `texture`, write `gl_FragData` or keep an `#extension` line, which fails because three.js puts declarations before your source; delete it, the features are core). Leave `glslVersion` unset: setting `THREE.GLSL3` only removes the `gl_FragColor` alias, forcing you to declare your own output variable. ShaderMaterial injects the usual declarations:\n\n```javascript\nconst material = new THREE.ShaderMaterial({\n  vertexShader: /* glsl */ `\n    // Declared for you: uniforms modelMatrix, modelViewMatrix, projectionMatrix,\n    // viewMatrix, normalMatrix, cameraPosition; attributes position, normal, uv,\n    // instanceMatrix (InstancedMesh) and color (vertexColors: true)\n\n    varying vec3 vNormal;\n\n    void main() {\n      vNormal = normalize(normalMatrix * normal); // view-space normal\n      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);\n    }\n  `,\n  fragmentShader: /* glsl */ `\n    varying vec3 vNormal;\n\n    void main() {\n      gl_FragColor = vec4(vNormal * 0.5 + 0.5, 1.0);\n      #include <tonemapping_fragment>\n      #include <colorspace_fragment>\n    }\n  `,\n});\n```\n\nRawShaderMaterial gets only `#define SHADER_TYPE`, `#define SHADER_NAME` and your `defines` (plus `#version 300 es` once `glslVers\n\n(Full guide: rigtools/threejs_shaders/SKILL.md)"
+  },
+  "dependencies": {
+    "npm": [],
+    "pip": []
+  },
+  "mcp_servers": [],
+  "gitignore": [
+    "rigtools/"
+  ],
+  "files_to_copy": [
+    {
+      "source": "scripts/threejs_shaders/SKILL.md",
+      "destination": "rigtools/threejs_shaders/SKILL.md",
+      "remote_url": "https://raw.githubusercontent.com/CloudAI-X/threejs-skills/main/skills/threejs-shaders/SKILL.md"
+    }
+  ]
+}

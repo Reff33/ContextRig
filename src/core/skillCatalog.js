@@ -14,6 +14,32 @@ import { parseSkillMarkdown } from './skillImporter.js';
 
 const FETCH_CONCURRENCY = 8;
 
+/**
+ * Some skills ship assets that are not UTF-8 text (fonts, images, PDFs, zipped
+ * fixtures). Reading those as a string corrupts them, so fetch them as bytes.
+ * @param {string} relPath destination or source path
+ */
+function isBinaryAsset(relPath) {
+  return /\.(ttf|otf|woff2?|png|jpe?g|gif|webp|avif|ico|pdf|zip|gz|tgz|mp3|wav|mp4|mov|webm|glb|gltf|bin|wasm)$/i.test(String(relPath || ''));
+}
+
+/** Fetch a URL as bytes, trying each candidate until one answers. */
+async function fetchBinaryWithCandidates(urls, headers) {
+  const seen = new Set();
+  for (const url of urls) {
+    if (!url || seen.has(url)) continue;
+    seen.add(url);
+    try {
+      const res = await fetch(url, { headers: { ...headers, Accept: '*/*' } });
+      if (!res.ok) continue;
+      return Buffer.from(await res.arrayBuffer());
+    } catch {
+      // try next candidate
+    }
+  }
+  return null;
+}
+
 function normalizeMainUrl(rawUrl) {
   if (!rawUrl || typeof rawUrl !== 'string') return null;
   return rawUrl.replace(
@@ -154,6 +180,10 @@ export async function getCatalogAndDeviceSkills() {
         related_project_url: installed.related_project_url || cat.related_project_url || '',
         related_license: installed.related_license || cat.related_license || '',
         related_note: installed.related_note || cat.related_note || '',
+        // Tool requirements live in the shipped catalog; a manifest installed before
+        // this field existed would otherwise look like it needs nothing.
+        tool_install: installed.tool_install || cat.tool_install || null,
+        system_requirements: installed.system_requirements || cat.system_requirements || [],
         on_device: true,
         files_count: Array.isArray(installed.files_to_copy) ? installed.files_to_copy.length : (cat.files_count || 0),
         size_bytes: sizeBytes || Number(cat.size_bytes) || 0,
@@ -192,6 +222,8 @@ export async function getCatalogAndDeviceSkills() {
         related_project_url: cat.related_project_url || '',
         related_license: cat.related_license || '',
         related_note: cat.related_note || '',
+        tool_install: cat.tool_install || null,
+        system_requirements: cat.system_requirements || [],
         on_device: false,
         in_catalog: true
       });
@@ -272,6 +304,18 @@ export async function installSkillToDevice(skillId) {
         item.remote_url,
         mainAssetUrl
       ];
+
+      if (isBinaryAsset(item.destination) || isBinaryAsset(item.source)) {
+        const bytes = await fetchBinaryWithCandidates(assetCandidates, headers);
+        if (bytes === null) failedFiles.push(item.source);
+        else {
+          await fs.mkdir(path.dirname(destPath), { recursive: true });
+          await fs.writeFile(destPath, bytes);
+          downloadedCount++;
+        }
+        return;
+      }
+
       let content = await fetchTextWithCandidates(assetCandidates, headers);
       if (content === null) {
         const localSeedAsset = path.resolve(ROOT_DIR, item.source);
@@ -449,10 +493,21 @@ export async function updateSkillOnDevice(skillId) {
       if (!isInsideDir(destPath, deviceDir)) return;
 
       const mainAssetUrl = `https://raw.githubusercontent.com/Reff33/ContextRig/main/${String(item.source).replace(/^[/\\]+/, '')}`;
-      const remoteContent = await fetchTextWithCandidates(
-        [normalizeMainUrl(item.remote_url), item.remote_url, mainAssetUrl],
-        headers
-      );
+      const candidates = [normalizeMainUrl(item.remote_url), item.remote_url, mainAssetUrl];
+
+      if (isBinaryAsset(item.destination) || isBinaryAsset(item.source)) {
+        const bytes = await fetchBinaryWithCandidates(candidates, headers);
+        if (bytes === null) { failedFiles.push(item.source); return; }
+        const same = existsSync(destPath) && Buffer.compare(await fs.readFile(destPath), bytes) === 0;
+        if (!same) {
+          await fs.mkdir(path.dirname(destPath), { recursive: true });
+          await fs.writeFile(destPath, bytes);
+          updatedCount++;
+        }
+        return;
+      }
+
+      const remoteContent = await fetchTextWithCandidates(candidates, headers);
       if (remoteContent === null) {
         failedFiles.push(item.source);
         return;
