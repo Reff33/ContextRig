@@ -1,0 +1,10 @@
+# Skill assets are documentation and payloads, not this project's code.
+# Indexing them buried the real source: 3,689 nodes from scripts/ and 1,622
+# from skills_library/ against 224 from src/. The graph crossed the 5,000-node
+# HTML viz limit, so graph.html silently stopped being generated.
+
+scripts/
+skills_library/
+skills_catalog.json
+graphify-out/
+package-lock.json

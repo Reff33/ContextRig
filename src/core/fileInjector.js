@@ -7,6 +7,7 @@ import { TEMPLATES_DIR, ROOT_DIR, resolveAssetSourcePath } from '../config.js';
 import { logger } from '../utils/logger.js';
 import { applySettingsToSkills, syncProjectSkillConfigs } from './skillSettings.js';
 import { getSkillCommands } from './slashCommands.js';
+import { summariseInstructions } from './progressiveContext.js';
 
 function getCommonDestFolder(items) {
   const dirs = items
@@ -36,15 +37,39 @@ function flattenHeadings(text) {
 
 /**
  * Formats a skill object into markdown for injection into AI rule files.
+ *
+ * One pointer line per skill, not the whole body: the Agent Skills spec loads a
+ * skill's instructions only when it is activated, and the full guide already
+ * ships at `rigtools/<id>/SKILL.md`. Set `skill.full_bodies` to restore the old
+ * eager behaviour for a skill the user pinned open.
  * @param {Object} skill
  * @returns {string}
  */
 export function formatSkillBlock(skill) {
-  const lines = [
-    `### ${skill.name}`,
-    `- **Description:** ${skill.description}`,
-    `- **Usage Instructions:**\n  ${flattenHeadings(skill.ai_instructions)}`
-  ];
+  const eager = Boolean(skill.full_bodies);
+  const body = String(skill.ai_instructions || '').trim();
+  const guidePath = `rigtools/${skill.id}/SKILL.md`;
+  const hasGuide = Array.isArray(skill.files_to_copy)
+    && skill.files_to_copy.some((f) => String(f.destination || '').endsWith(`/${skill.id}/SKILL.md`));
+  const desc = String(skill.description || '').trim();
+
+  const lines = [`### ${skill.name}`, `- **Description:** ${desc}`];
+  if (eager) {
+    lines.push(`- **Usage Instructions:**\n  ${flattenHeadings(body)}`);
+  } else {
+    // Only pad when the description is a bare label; a descriptive sentence
+    // already covers "what it does and when", and repeating it doubled the block.
+    const pad = desc.length < 140 ? summariseInstructions(body, 160) : '';
+    if (pad && !desc.includes(pad.slice(0, 40))) lines.push(`- **Use when:** ${pad}`);
+    lines.push(hasGuide
+      ? `- **Full guide:** \`${guidePath}\` — read it before acting on this skill.`
+      : `- **Slash command:** \`/${String(skill.claude_command?.name || skill.id).replace(/_/g, '-')}\``);
+    // Settings overrides live at the tail of the body; dropping the body must not
+    // drop them.
+    for (const line of body.match(/^\s*-\s\*\*(Configured Defaults|Custom Rule):\*\*.*$/gm) || []) {
+      lines.push(line.trim());
+    }
+  }
   if (skill.dependencies?.npm?.length) {
     lines.push(`- **NPM Dependencies:** \`${skill.dependencies.npm.join(', ')}\``);
   }
@@ -147,12 +172,31 @@ export async function injectTemplate({
   mergeMode = 'overwrite',
   copyAssets = true
 }) {
-  const resolvedSkills = (await applySettingsToSkills(skillsInstructions)).map((s) => ({
-    ...s,
-    // The template renders instructions verbatim, so headings inside them must be
-    // flattened here too — otherwise stripManagedSection() ends the block early.
-    ai_instructions: flattenHeadings(s.ai_instructions)
-  }));
+  const resolvedSkills = (await applySettingsToSkills(skillsInstructions)).map((s) => {
+    const body = flattenHeadings(s.ai_instructions);
+    // Every template renders `ai_instructions` in the block, so the switch from
+    // eager bodies to a pointer line happens here, once, for all five profiles.
+    const eager = Boolean(s.full_bodies);
+    const hasGuide = Array.isArray(s.files_to_copy)
+      && s.files_to_copy.some((f) => String(f.destination || '').endsWith(`/${s.id}/SKILL.md`));
+    const pointer = hasGuide
+      ? `Read \`rigtools/${s.id}/SKILL.md\` before acting on this skill.`
+      : `Run \`/${String(s.claude_command?.name || s.id).replace(/_/g, '-')}\` when this skill applies.`;
+    // User overrides live at the tail of the body; dropping the body must not
+    // drop them, so carry those two lines into the pointer.
+    const custom = (body.match(/^\s*-\s\*\*(Configured Defaults|Custom Rule):\*\*.*$/gm) || [])
+      .map((l) => l.trim())
+      .join('\n  ');
+    if (eager) return { ...s, ai_instructions: body };
+
+    // A rich description already says what the skill does and when to use it.
+    // Only pad it when the description is a short label ("Code dependency graph"),
+    // and cap that padding so the block stays a pointer, not a summary dump.
+    const desc = String(s.description || '').trim();
+    const pad = desc.length < 140 ? summariseInstructions(body, 160) : '';
+    const useWhen = pad && !desc.includes(pad.slice(0, 40)) ? `${pad}\n  ` : '';
+    return { ...s, ai_instructions: `${useWhen}${pointer}${custom ? '\n  ' + custom : ''}` };
+  });
   const templatePath = path.join(TEMPLATES_DIR, templateFileName);
   const rawTemplate = await fs.readFile(templatePath, 'utf8');
 

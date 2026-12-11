@@ -1,9 +1,8 @@
 {
   "id": "claude_api",
   "name": "claude-api",
-  "description": "|-",
+  "description": "Reference for building LLM applications on the Claude API: model ids, pricing, streaming, tool use, MCP, agents, caching and token counting.",
   "category": "workflow",
-  "token_saver": true,
   "origin": "upstream",
   "author": "anthropics",
   "repo": "anthropics/skills",
