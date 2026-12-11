@@ -3,7 +3,6 @@
   "name": "FigCraft Script-First",
   "description": "Plan a FigCraft screen as a JSON command script, run it headlessly in one undoable batch, then verify",
   "category": "design",
-  "token_saver": true,
   "origin": "own",
   "author": "Reff33",
   "repo": "Reff33/ContextRig",

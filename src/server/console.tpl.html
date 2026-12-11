@@ -1188,6 +1188,35 @@
     }
     .inject-payload-note svg { flex: 0 0 auto; margin-top: 1px; }
 
+    /* Inject list grouped by source repository */
+    .inj-family { border-bottom: 1px solid var(--border-subtle); }
+    .inj-family:last-child { border-bottom: none; }
+    .inj-family-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px 7px 6px;
+      background: var(--bg-subtle);
+    }
+    .inj-family-toggle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 0;
+      padding: 2px 4px;
+      text-align: left;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+    .inj-family-toggle .cr-name { font-weight: 600; font-size: 12px; color: var(--text-1); }
+    .inj-family-toggle .cr-id { font-family: var(--font-mono); font-size: 10.5px; color: var(--text-3); }
+    .inj-caret { display: inline-flex; color: var(--text-3); transition: transform 130ms ease; }
+    .inj-family.open .inj-caret { transform: rotate(90deg); }
+    .inj-family-body { background: var(--bg-card); }
+    .inj-family-body .check-row { padding-left: 24px; }
+
     /* Configuration preview: chips for summary, one row per file */
     .pv-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 9px; }
     .pv-chip {
@@ -1942,6 +1971,181 @@
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 12px;
       padding: 16px;
+      background: var(--bg-subtle);
+    }
+
+    /* Families view: one row per repository instead of one card per skill. */
+    /* Skills tab: main column + right filter rail */
+    .skills-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 232px;
+      gap: 14px;
+      align-items: start;
+    }
+    .skills-main { min-width: 0; }
+    .skills-rail {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      /* Topbar is 68px and sticky; offset by it so the rail never slides under. */
+      position: sticky;
+      top: 84px;
+      max-height: calc(100vh - 100px);
+      overflow-y: auto;
+      padding-bottom: 8px;
+    }
+    .rail-pad { padding: 10px 12px; }
+    .rail-pills { margin-top: 8px; }
+    .rail-box {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--bg-card);
+      overflow: hidden;
+    }
+    .rail-head {
+      padding: 9px 12px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-1);
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+    }
+    .rail-field {
+      display: block;
+      padding: 8px 12px 4px;
+    }
+    .rail-field > span {
+      display: block;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-3);
+      margin-bottom: 4px;
+    }
+    .rail-field .field-input { width: 100%; height: 30px; font-size: 12px; }
+    .rail-check {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      font-size: 12px;
+      color: var(--text-2);
+      cursor: pointer;
+      border-radius: 6px;
+    }
+    .rail-check:hover { background: var(--bg-hover); }
+    .rail-check input { accent-color: var(--accent); }
+    .rail-cats {
+      display: flex;
+      flex-direction: column;
+      padding: 4px 0 6px;
+      max-height: 340px;
+      overflow-y: auto;
+    }
+    .rail-cat {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      font-size: 12px;
+      color: var(--text-2);
+      text-align: left;
+      border-radius: 6px;
+      background: none;
+    }
+    .rail-cat:hover { background: var(--bg-hover); color: var(--text-1); }
+    .rail-cat[aria-pressed="true"] { color: var(--accent); font-weight: 600; }
+    .rail-cat .rc-count { margin-left: auto; font-family: var(--font-mono); font-size: 10.5px; color: var(--text-3); }
+    @media (max-width: 1000px) {
+      .skills-layout { grid-template-columns: 1fr; }
+      .skills-rail { position: static; }
+    }
+
+    /* Sectioned catalog view: Popular strip, one section per repository,
+       Everything else. Rows, not cards, and no pagination. */
+    .skills-grid.families-mode {
+      display: block;
+      padding: 6px 16px 22px;
+      background: var(--bg-subtle);
+    }
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      padding: 14px 2px 7px;
+    }
+    .sec-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-1);
+      letter-spacing: -0.01em;
+    }
+    .sec-title svg { color: var(--accent); }
+    .sec-sub { font-size: 11px; color: var(--text-3); }
+    .sr-block {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--bg-card);
+      overflow: hidden;
+    }
+    .sr-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      cursor: pointer;
+      transition: background 110ms;
+    }
+    .sr-row:last-child { border-bottom: none; }
+    .sr-row:hover { background: var(--bg-hover); }
+    .sr-indent { padding-left: 22px; }
+    .sr-ico { flex: 0 0 auto; display: flex; align-items: center; }
+    .sr-main { min-width: 0; flex: 1; }
+    .sr-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-1);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sr-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--ok-dot); flex: 0 0 auto; }
+    .sr-badge {
+      flex: 0 0 auto;
+      padding: 1px 6px;
+      border-radius: 99px;
+      border: 1px solid var(--warn-border);
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      font-size: 9.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .sr-sub { font-size: 11px; color: var(--text-3); margin-top: 1px; }
+    .sr-actions { flex: 0 0 auto; display: flex; gap: 6px; }
+    .sr-more {
+      width: 100%;
+      padding: 7px 12px;
+      font-size: 11.5px;
+      color: var(--accent);
+      text-align: left;
+      background: none;
+    }
+    .sr-more:hover { background: var(--bg-hover); }
+    .belt-label {
+      padding: 8px 22px 4px;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-3);
       background: var(--bg-subtle);
     }
     .skill-card {
@@ -2970,6 +3174,10 @@
                     <button id="injectSelectVisibleBtn" type="button" class="btn btn-sm" title="Tick every skill matching the current filters">Select shown</button>
                     <button id="injectSelectAllBtn" type="button" class="btn btn-sm" title="Tick every skill installed on this device">Select all</button>
                     <button id="injectFilterClear" type="button" class="btn btn-sm btn-ghost" hidden>Clear filter</button>
+                    <div class="segmented" style="width:132px;height:28px" role="group" aria-label="Group skills by family">
+                      <button id="injectGroupFamilies" type="button" class="seg-btn" data-inject-group="families" aria-pressed="true">Families</button>
+                      <button id="injectGroupFlat" type="button" class="seg-btn" data-inject-group="flat" aria-pressed="false">Flat</button>
+                    </div>
                   </div>
                   <div id="injectPayloadNote" class="inject-payload-note" hidden></div>
                   <div id="injectSkillList" class="check-list"></div>
@@ -3153,28 +3361,71 @@
         <!-- ==================== TAB 4: SKILLS ==================== -->
         <section id="pane-skills" class="tab-pane" role="tabpanel" aria-label="Skills">
           
-          <div class="card">
-            <div class="toolbar">
-              <div class="search-box">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
-                <input id="skillSearch" type="search" placeholder="Search skill name, id, or description…" aria-label="Search skills" />
-              </div>
-              <div id="skillCategoryFilters" class="filter-pills" role="group" aria-label="Filter skill categories"></div>
-
-              <select id="skillCatFilter" class="select-ctrl" aria-label="Filter by skill category">
-                <option value="all">All categories</option>
-              </select>
-
-              <select id="skillSort" class="select-ctrl" aria-label="Sort skills">
-                <option value="installed">Installed First</option>
-                <option value="name">Name A–Z</option>
-                <option value="deployed">Most Deployed</option>
-                <option value="custom">Customized First</option>
-              </select>
+          <div class="skills-layout">
+            <div class="card skills-main">
+              <div id="skillsGrid" class="skills-grid"></div>
+              <div id="skillsPager"></div>
             </div>
 
-            <div id="skillsGrid" class="skills-grid"></div>
-            <div id="skillsPager"></div>
+            <!-- Right rail: search, view mode, sort, and filters. Everything that
+                 used to sit in the toolbar above now lives here, so the list starts
+                 at the top of the pane with no wasted strip. -->
+            <aside class="skills-rail">
+              <div class="rail-box">
+                <div class="rail-head">Search</div>
+                <div class="rail-pad">
+                  <div class="search-box" style="height:30px">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+                    <input id="skillSearch" type="search" placeholder="Name, id or description…" aria-label="Search skills" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="rail-box">
+                <div class="rail-head">View</div>
+                <div class="rail-pad">
+                  <div class="segmented" style="width:100%" role="group" aria-label="Skills view">
+                    <button id="skillsViewFamilies" type="button" class="seg-btn" data-skills-view="families" aria-pressed="true">Families</button>
+                    <button id="skillsViewCards" type="button" class="seg-btn" data-skills-view="cards" aria-pressed="false">Cards</button>
+                  </div>
+                  <div id="skillCategoryFilters" class="filter-pills rail-pills" role="group" aria-label="Filter skill categories"></div>
+                </div>
+              </div>
+
+              <div class="rail-box">
+                <div class="rail-head">Filter &amp; Sort</div>
+                <label class="rail-field">
+                  <span>Sort</span>
+                  <select id="skillSort" class="field-input">
+                    <option value="installed">Installed First</option>
+                    <option value="name">Name A–Z</option>
+                    <option value="deployed">Most Deployed</option>
+                    <option value="custom">Customized First</option>
+                  </select>
+                </label>
+                <label class="rail-check">
+                  <input type="checkbox" id="railOnlyDevice" />
+                  <span>On device only</span>
+                </label>
+                <label class="rail-check">
+                  <input type="checkbox" id="railOnlyTokenSaver" />
+                  <span>Cuts token spend</span>
+                </label>
+                <label class="rail-check">
+                  <input type="checkbox" id="railOnlyUpdates" />
+                  <span>Has an update</span>
+                </label>
+                <div class="rail-pad" style="padding-top:4px">
+                  <button id="railUpdateAllBtn" type="button" class="btn btn-sm btn-warn" style="width:100%" title="Update every on-device skill whose author’s repo moved">Update all on device</button>
+                  <div id="railUpdateAllNote" class="field-hint" style="margin:5px 0 0"></div>
+                </div>
+              </div>
+
+              <div class="rail-box">
+                <div class="rail-head">Categories</div>
+                <div id="railCategories" class="rail-cats"></div>
+              </div>
+            </aside>
           </div>
         </section>
 
@@ -3425,6 +3676,9 @@
         skillCat: 'all',
         skillSort: 'installed',
         skillPage: 1,
+        skillView: 'families',
+        familyOpen: null,
+        skillOnlyUpdates: false,
 
         // Settings Studio
         settingsQuery: '',
@@ -3445,6 +3699,8 @@
         injectSearch: '',
         injectCat: 'all',
         injectSource: 'all',
+        injectGroup: 'families',
+        injectFamilyOpen: null,
 
         // Drawer & Command Palette
         drawerProjectId: null,
@@ -4699,6 +4955,11 @@
         const filtering = Boolean(state.injectSearch.trim()) || state.injectCat !== 'all' || state.injectSource !== 'all';
         if (clearBtn) clearBtn.hidden = !filtering;
 
+        const gFam = document.getElementById('injectGroupFamilies');
+        const gFlat = document.getElementById('injectGroupFlat');
+        if (gFam) gFam.setAttribute('aria-pressed', String(state.injectGroup === 'families'));
+        if (gFlat) gFlat.setAttribute('aria-pressed', String(state.injectGroup !== 'families'));
+
         // Source dropdown: one entry per repository, biggest families first, so
         // "CloudAI-X/threejs-skills (13)" is one pick instead of thirteen.
         const srcSel = document.getElementById('injectSkillSource');
@@ -4724,13 +4985,13 @@
           injectBox.innerHTML = '<div class="empty-state" style="padding:14px"><strong>No skills match</strong>Clear the search or pick another category.</div>';
         } else {
           const selected = new Set(state.injectSelected);
-          injectBox.innerHTML = visible.map((s) => {
+          const rowFor = (s) => {
             const onDevice = s.on_device !== false;
             const fileCnt = typeof s.files_count === 'number' ? s.files_count : ((s.files_to_copy || []).length);
             if (!onDevice) {
               // Not installed: one click installs it, then it ticks itself.
-              // Only show the Install button on the hovered row so 15 remote rows
-              // do not read as 15 buttons.
+              // The Install button only shows on hover so 15 remote rows do not
+              // read as 15 buttons.
               return '<div class="check-row check-row-remote" data-remote-skill="' + esc(s.id) + '">' +
                 '<input type="checkbox" value="' + esc(s.id) + '" disabled aria-label="' + esc(s.name) + ' — install first" />' +
                 '<span class="cr-name">' + esc(s.name) + '</span>' +
@@ -4744,7 +5005,46 @@
               (fileCnt ? '<span class="cr-id">' + fileCnt + ' files</span>' : '') +
               '<span class="cr-id">' + esc(s.id) + '</span>' +
             '</label>';
-          }).join('');
+          };
+
+          // Group by source repository, same unit as the Skills tab's Families
+          // view. In Families mode each group is a collapsible block with a
+          // "select all in family" control; in Cards mode the flat list stays.
+          if (state.injectGroup !== 'families') {
+            injectBox.innerHTML = visible.map(rowFor).join('');
+          } else {
+            const groups = new Map();
+            for (const s of visible) {
+              const k = skillSourceKey(s);
+              if (!groups.has(k)) groups.set(k, []);
+              groups.get(k).push(s);
+            }
+            const ordered = Array.from(groups.entries())
+              .sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
+
+            injectBox.innerHTML = ordered.map(([key, items]) => {
+              const open = state.injectFamilyOpen === key;
+              const installedCount = items.filter((s) => s.on_device !== false).length;
+              const pickedCount = items.filter((s) => selected.has(s.id)).length;
+              const allPicked = pickedCount === items.length && items.length > 0;
+              const canPick = installedCount > 0;
+              return '<div class="inj-family' + (open ? ' open' : '') + '">' +
+                '<div class="inj-family-head">' +
+                  '<button type="button" class="inj-family-toggle" data-inject-family="' + esc(key) + '" aria-expanded="' + open + '">' +
+                    '<span class="cr-name">' + esc(skillSourceLabel(key)) + '</span>' +
+                    '<span class="cr-id">' + items.length + ' skill' + (items.length === 1 ? '' : 's') +
+                      ' · ' + installedCount + '/' + items.length + ' on device' +
+                      (pickedCount ? ' · ' + pickedCount + ' picked' : '') + '</span>' +
+                    '<span class="inj-caret">' + svg('chevRight', 12) + '</span>' +
+                  '</button>' +
+                  '<button type="button" class="btn btn-sm' + (allPicked ? ' btn-ghost' : '') + '" data-inject-family-pick="' + esc(key) + '"' +
+                    (canPick ? '' : ' disabled title="Install a skill in this family first"') + '>' +
+                    (allPicked ? 'Clear' : 'Pick all') + '</button>' +
+                '</div>' +
+                (open ? '<div class="inj-family-body">' + items.map(rowFor).join('') + '</div>' : '') +
+              '</div>';
+            }).join('');
+          }
         }
 
         updateInjectCounter();
@@ -5911,10 +6211,10 @@
           });
           const data = await readJson(res);
           if (!res.ok || !data.ok) throw new Error(data.message || 'Update failed');
-          // Re-check right away so the Update button disappears once the skill
-          // matches its source again.
-          await refreshSkillUpdateStates(true);
-          await loadLiveData();
+          // The update rewrote the manifest; refetch data and force a fresh state
+          // check in one pass, so the badge clears instead of being restored from
+          // the 10-minute cache that still says "outdated".
+          await loadLiveData({ forceUpdates: true });
           renderAll();
           toast(data.updated
             ? ('Updated ' + (s ? s.name : skillId) + ' (' + (data.updatedCount || 0) + ' files)')
@@ -5953,6 +6253,145 @@
         }
       }
 
+      /**
+       * Groups skills by the repository they came from.
+       *
+       * A repo shipping 13 skills (three.js) produced 13 identical-looking cards
+       * and pushed the real source across 7 pages of pagination. Grouping is a
+       * view concern only: every manifest stays individual, installs individually
+       * and updates from its own upstream file.
+       * @param {Array<Object>} skills
+       * @returns {Array<{ key: string, label: string, author: string, items: Object[], installed: number, onDevice: number, files: number }>}
+       */
+      function groupSkillsByFamily(skills) {
+        const groups = new Map();
+        for (const s of skills) {
+          const key = s.repo || (s.author ? s.author + '/*' : '-');
+          if (!groups.has(key)) {
+            groups.set(key, { key, label: s.repo || (s.author ? s.author : 'No recorded source'), author: s.author || '', items: [] });
+          }
+          groups.get(key).items.push(s);
+        }
+        const out = [];
+        for (const g of groups.values()) {
+          out.push({
+            ...g,
+            installed: g.items.filter((s) => projectsUsingSkill(s.id).length > 0).length,
+            onDevice: g.items.filter((s) => s.on_device !== false).length,
+            files: g.items.reduce((n, s) => n + (Number(s.files_count) || 0), 0)
+          });
+        }
+        return out.sort((a, b) => b.items.length - a.items.length || a.label.localeCompare(b.label));
+      }
+
+      /**
+       * Compact row used by the sectioned Skills view (Composio-style).
+       */
+      function skillRowHtml(s, opts = {}) {
+        const onDevice = s.on_device !== false;
+        const count = projectsUsingSkill(s.id).length;
+        const fileCnt = Number(s.files_count) || 0;
+        const upd = state.skillUpdates[s.id];
+        const hasUpdate = upd === 'outdated';
+        // One line, no repetition. "not cached" only matters when projects already
+        // reference the skill — otherwise it just is not installed yet.
+        const bits = [];
+        if (!onDevice && count) bits.push('not cached here');
+        else if (!onDevice) bits.push('not installed');
+        else bits.push(fileCnt ? fileCnt + ' files' : 'prompt only');
+        if (count) bits.push(count + (count === 1 ? ' project' : ' projects'));
+        const sub = bits.join(' · ');
+
+        return '<div class="sr-row' + (opts.indent ? ' sr-indent' : '') + '" data-open-row="' + esc(s.id) + '">' +
+          '<span class="sr-ico">' + renderSkillThumbHtml(s, 26, false) + '</span>' +
+          '<div class="sr-main">' +
+            '<div class="sr-title">' + esc(s.name) +
+              (count ? '<span class="sr-dot" title="In a project"></span>' : '') +
+              // Update notice belongs on the row: it is the one place the user
+              // looks when deciding whether to act on a skill. A stale catalog
+              // snapshot is a maintainer signal — it gets no badge, because the
+              // user cannot act on it, and 9 unactionable badges are noise.
+              (hasUpdate
+                ? '<span class="sr-badge" title="A newer version exists in the author’s repo">update</span>'
+                : '') +
+            '</div>' +
+            '<div class="sr-sub">' + esc(sub) + '</div>' +
+          '</div>' +
+          '<div class="sr-actions">' +
+            // A row flagged "update" must offer the update, not just Details.
+            (hasUpdate
+              ? '<button type="button" class="btn btn-sm btn-warn" data-update-skill="' + esc(s.id) + '">Update</button>'
+              : '') +
+            (onDevice
+              ? '<button type="button" class="btn btn-sm btn-ghost" data-docs-skill="' + esc(s.id) + '">Details</button>'
+              : '<button type="button" class="btn btn-sm btn-primary" data-install-skill="' + esc(s.id) + '">Install</button>') +
+          '</div>' +
+        '</div>';
+      }
+
+      /**
+       * Sectioned, container-first view modelled on Composio's app catalog:
+       * a Popular strip, then one collapsible section per repository, then
+       * "Everything else". No pagination — the whole catalog is on one scroll,
+       * because 14 sections read faster than 7 pages of cards.
+       */
+      function renderSkillSections(list, grid) {
+        const families = groupSkillsByFamily(list);
+        const byUsage = (a, b) => projectsUsingSkill(b.id).length - projectsUsingSkill(a.id).length;
+        const prominent = families.filter((f) => f.items.length >= 4).slice(0, 6);
+        const others = families.filter((f) => f.items.length < 4);
+
+        // Popular: most-deployed skills. Indented inside a family so a skill never
+        // appears twice with two different "update" badges.
+        const inFamily = new Set(prominent.flatMap((f) => f.items.map((s) => s.id)));
+        const popular = list.slice()
+          .filter((s) => !inFamily.has(s.id))
+          .sort(byUsage)
+          .slice(0, 6);
+
+        let html = '';
+
+        html += '<div class="sec-head"><span class="sec-title">' +
+          svg('activity', 13) + ' Popular</span>' +
+          '<span class="sec-sub">most used in your projects</span></div>';
+        html += '<div class="sr-block">' + popular.map((s) => skillRowHtml(s)).join('') + '</div>';
+
+        for (const f of prominent) {
+          const isOpen = state.familyOpen === f.key;
+          html += '<div class="sec-head"><span class="sec-title">' + esc(f.label) + '</span>' +
+            '<span class="sec-sub">' + f.items.length + ' skills' + (f.author ? ' · ' + esc(f.author) : '') +
+              ' · ' + f.onDevice + '/' + f.items.length + ' on device</span>' +
+            '<span class="spacer"></span>' +
+            '<button type="button" class="card-link" data-family-toggle="' + esc(f.key) + '">' +
+              (isOpen ? 'Collapse' : 'See all ' + f.items.length) + '</button></div>' +
+            '<div class="sr-block">' +
+              (isOpen
+                ? f.items.map((s) => skillRowHtml(s, { indent: true })).join('')
+                : f.items.slice(0, 3).map((s) => skillRowHtml(s, { indent: true })).join('') +
+                  '<button type="button" class="sr-more" data-family-toggle="' + esc(f.key) + '">' +
+                    '+' + (f.items.length - 3) + ' more in this family</button>') +
+            '</div>';
+        }
+
+        if (others.length) {
+          const total = others.reduce((n, f) => n + f.items.length, 0);
+          const isOpen = state.familyOpen === '__others';
+          html += '<div class="sec-head"><span class="sec-title">Everything else</span>' +
+            '<span class="sec-sub">' + others.length + ' families · ' + total + ' skills</span>' +
+            '<span class="spacer"></span>' +
+            '<button type="button" class="card-link" data-family-toggle="__others">' +
+              (isOpen ? 'Collapse' : 'See ' + others.length) + '</button></div>' +
+            '<div class="sr-block">' +
+              (isOpen
+                ? others.map((f) => '<div class="belt-label">' + esc(f.label) + '</div>' +
+                    f.items.map((s) => skillRowHtml(s, { indent: true })).join('')).join('')
+                : others.map((f) => skillRowHtml(f.items[0])).join('')) +
+            '</div>';
+        }
+
+        grid.innerHTML = html;
+      }
+
       function renderSkills() {
         const usage = getUsageCounts();
         const catCounts = {};
@@ -5966,7 +6405,7 @@
           if (s.token_saver) tokenSaverCount++;
         });
 
-        const saversLabel = 'Token Savers';
+        const saversLabel = 'Cuts tokens';
         const customCount = Object.keys(state.settings).length;
 
         // Only the three high-signal filters stay as pills; categories move to a
@@ -5983,16 +6422,33 @@
           '</button>'
         ).join('');
 
-        const catSel = document.getElementById('skillCatFilter');
-        if (catSel) {
+        // Right rail: category rows with counts, mirroring the select above so
+        // either control filters the same list.
+        const railCats = document.getElementById('railCategories');
+        if (railCats) {
           const activeCat = SKILL_CATEGORIES.some((c) => c.id === state.skillCat) ? state.skillCat : 'all';
-          const wanted = '<option value="all">All categories</option>' +
-            SKILL_CATEGORIES
-              .filter((c) => catCounts[c.id] > 0)
-              .map((c) => '<option value="' + c.id + '">' + esc(c.label) + ' (' + catCounts[c.id] + ')</option>')
-              .join('');
-          if (catSel.innerHTML !== wanted) catSel.innerHTML = wanted;
-          if (catSel.value !== activeCat) catSel.value = activeCat;
+          railCats.innerHTML = '<button type="button" class="rail-cat" data-rail-cat="all" aria-pressed="' + (activeCat === 'all') + '">' +
+              '<span>All categories</span><span class="rc-count">' + state.skills.length + '</span></button>' +
+            SKILL_CATEGORIES.filter((c) => catCounts[c.id] > 0).map((c) =>
+              '<button type="button" class="rail-cat" data-rail-cat="' + c.id + '" aria-pressed="' + (activeCat === c.id) + '">' +
+                '<span>' + esc(c.label) + '</span><span class="rc-count">' + catCounts[c.id] + '</span></button>'
+            ).join('');
+        }
+
+        const railDevice = document.getElementById('railOnlyDevice');
+        if (railDevice) railDevice.checked = state.skillCat === 'device';
+        const railToken = document.getElementById('railOnlyTokenSaver');
+        if (railToken) railToken.checked = state.skillCat === 'token';
+
+        // "Update all" reflects the real count of on-device skills that are behind.
+        const updBtn = document.getElementById('railUpdateAllBtn');
+        const updNote = document.getElementById('railUpdateAllNote');
+        const behindCount = state.skills.filter((s) => s.on_device !== false && state.skillUpdates[s.id] === 'outdated').length;
+        if (updBtn) updBtn.disabled = behindCount === 0;
+        if (updNote) {
+          updNote.textContent = behindCount
+            ? behindCount + ' on-device skill' + (behindCount === 1 ? '' : 's') + ' behind the author’s repo'
+            : 'All on-device skills are current';
         }
 
         const q = state.skillQuery.trim().toLowerCase();
@@ -6000,6 +6456,7 @@
           if (state.skillCat === 'token' && !s.token_saver) return false;
           if (state.skillCat === 'device' && s.on_device === false) return false;
           if (state.skillCat === 'custom' && !isCustom(s.id)) return false;
+          if (state.skillOnlyUpdates && !['outdated', 'catalog-outdated'].includes(state.skillUpdates[s.id])) return false;
           if (SKILL_CATEGORIES.some((c) => c.id === state.skillCat) && skillCategory(s) !== state.skillCat) return false;
           if (!q) return true;
           // Searchable by author and repo too, so "mattpocock" surfaces every skill
@@ -6026,11 +6483,26 @@
         var _sm = document.getElementById('skillsMeta'); if (_sm) _sm.textContent = state.skills.length + ' catalog skills · ~/.contextrig/';
         const grid = document.getElementById('skillsGrid');
 
+        // View toggle: Cards (each skill) or Families (one row per repository).
+        const vCards = document.getElementById('skillsViewCards');
+        const vFams = document.getElementById('skillsViewFamilies');
+        if (vCards) vCards.setAttribute('aria-pressed', String(state.skillView !== 'families'));
+        if (vFams) vFams.setAttribute('aria-pressed', String(state.skillView === 'families'));
+
         if (!list.length) {
           grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><strong>No skills match</strong>Clear the search or pick another category.</div>';
           renderPager('skillsPager', 'skillPage', { totalPages: 1, total: 0 });
           return;
         }
+
+        if (state.skillView === 'families') {
+          grid.classList.add('families-mode');
+          renderSkillSections(list, grid);
+          const pager = document.getElementById('skillsPager');
+          if (pager) pager.innerHTML = '';
+          return;
+        }
+        grid.classList.remove('families-mode');
 
         const pgSkills = paginateItems(list, 'skillPage', 9);
         grid.innerHTML = pgSkills.slice.map((s) => {
@@ -6088,7 +6560,7 @@
             '<div class="skill-card-tags">' +
               '<span class="tag mono">' + esc(categoryLabel(cat)) + '</span>' +
               upstreamBadge +
-              (s.token_saver ? '<span class="tag mono tag-saver" title="Cuts token spend">Token saver</span>' : '') +
+              (s.token_saver ? '<span class="tag mono tag-saver" title="Using this skill reduces context size: shorter output, stripped markup, or a graph lookup instead of reading files">Cuts tokens</span>' : '') +
               '<span class="tag mono">' + fileCnt + ' files</span>' +
               (npm ? '<span class="tag mono">npm ' + npm + '</span>' : '') +
               (pip ? '<span class="tag mono">pip ' + pip + '</span>' : '') +
@@ -6838,6 +7310,39 @@
         const skCat = e.target.closest('[data-skill-cat]');
         if (skCat) { state.skillCat = skCat.getAttribute('data-skill-cat'); state.skillPage = 1; renderSkills(); return; }
 
+        const skView = e.target.closest('[data-skills-view]');
+        if (skView) {
+          state.skillView = skView.getAttribute('data-skills-view');
+          state.skillPage = 1;
+          // Re-open state resets when the mode changes, so a collapsed family
+          // never looks like a filtering bug later.
+          state.familyOpen = null;
+          renderSkills();
+          return;
+        }
+
+        const railCat = e.target.closest('[data-rail-cat]');
+        if (railCat) {
+          state.skillCat = railCat.getAttribute('data-rail-cat');
+          state.skillPage = 1;
+          renderSkills();
+          return;
+        }
+
+        const famToggle = e.target.closest('[data-family-toggle]');
+        if (famToggle) {
+          const key = famToggle.getAttribute('data-family-toggle');
+          state.familyOpen = state.familyOpen === key ? null : key;
+          renderSkills();
+          return;
+        }
+
+        const row = e.target.closest('[data-open-row]');
+        if (row && !e.target.closest('button')) {
+          openSkillDocs(row.getAttribute('data-open-row'));
+          return;
+        }
+
         const pagerBtn = e.target.closest('[data-page-key]');
         if (pagerBtn && !pagerBtn.disabled) {
           const key = pagerBtn.getAttribute('data-page-key');
@@ -7130,6 +7635,34 @@
        * is not on this device installs first and then ticks itself.
        */
       document.getElementById('injectSkillList').addEventListener('click', async (e) => {
+        // Family header: expand/collapse.
+        const famToggle = e.target.closest('[data-inject-family]');
+        if (famToggle) {
+          const key = famToggle.getAttribute('data-inject-family');
+          state.injectFamilyOpen = state.injectFamilyOpen === key ? null : key;
+          renderInjectSkillList();
+          return;
+        }
+
+        // "Pick all" / "Clear" for one family. Only installed skills are ticked,
+        // because a not-installed skill has nothing to inject yet.
+        const famPick = e.target.closest('[data-inject-family-pick]');
+        if (famPick) {
+          const key = famPick.getAttribute('data-inject-family-pick');
+          const items = injectVisibleSkills().filter((s) => skillSourceKey(s) === key);
+          const installed = items.filter((s) => s.on_device !== false);
+          if (!installed.length) { toast('Install a skill in this family first', 'warn'); return; }
+          const picked = new Set(state.injectSelected);
+          const allPicked = installed.every((s) => picked.has(s.id));
+          if (allPicked) installed.forEach((s) => picked.delete(s.id));
+          else installed.forEach((s) => picked.add(s.id));
+          state.injectSelected = Array.from(picked);
+          renderInjectSkillList();
+          scheduleInjectDiff();
+          toast((allPicked ? 'Cleared ' : 'Selected ') + installed.length + ' skill(s) from ' + skillSourceLabel(key));
+          return;
+        }
+
         const btn = e.target.closest('[data-install-and-select]');
         if (!btn) return;
         e.preventDefault();
@@ -7155,6 +7688,17 @@
       });
       document.getElementById('injectSkillSource').addEventListener('change', (e) => {
         state.injectSource = e.target.value;
+        renderInjectSkillList();
+      });
+
+      // Families groups the inject list by source repo, matching the Skills tab.
+      document.getElementById('injectGroupFamilies').addEventListener('click', () => {
+        state.injectGroup = 'families';
+        state.injectFamilyOpen = null;
+        renderInjectSkillList();
+      });
+      document.getElementById('injectGroupFlat').addEventListener('click', () => {
+        state.injectGroup = 'flat';
         renderInjectSkillList();
       });
       document.getElementById('injectFilterClear').addEventListener('click', () => {
@@ -7242,7 +7786,56 @@
       document.getElementById('projectSearch').addEventListener('input', (e) => { state.projectQuery = e.target.value; state.projectPage = 1; renderProjects(); });
       document.getElementById('skillSearch').addEventListener('input', (e) => { state.skillQuery = e.target.value; state.skillPage = 1; renderSkills(); });
       document.getElementById('skillSort').addEventListener('change', (e) => { state.skillSort = e.target.value; state.skillPage = 1; renderSkills(); });
-      document.getElementById('skillCatFilter').addEventListener('change', (e) => { state.skillCat = e.target.value; state.skillPage = 1; renderSkills(); });
+      document.getElementById('railOnlyUpdates').addEventListener('change', (e) => {
+        state.skillOnlyUpdates = e.target.checked;
+        state.skillPage = 1;
+        renderSkills();
+      });
+
+      document.getElementById('railUpdateAllBtn').addEventListener('click', async (e) => {
+        const btn = e.currentTarget;
+        const behind = state.skills.filter((s) => s.on_device !== false && state.skillUpdates[s.id] === 'outdated');
+        if (!behind.length) return;
+        const ok = await confirmDialog({
+          title: 'Update ' + behind.length + ' skill' + (behind.length === 1 ? '' : 's') + '?',
+          body: 'Each one is re-read from the author’s repository and written to <span class="mono">~/.contextrig/</span>.' +
+            '<div style="margin-top:8px;color:var(--text-3)">Projects keep their current files until you sync them.</div>',
+          okLabel: 'Update all',
+          danger: false
+        });
+        if (!ok) return;
+        btn.disabled = true;
+        const orig = btn.textContent;
+        btn.textContent = 'Updating…';
+        try {
+          const res = await fetch('/api/skills/update-all', { method: 'POST' });
+          const data = await readJson(res);
+          if (!res.ok || !data.ok) throw new Error(data.message || 'Update failed');
+          const changed = data.results.filter((r) => r.updated).length;
+          const failed = data.results.filter((r) => r.error || r.failed);
+          await loadLiveData({ forceUpdates: true });
+          renderAll();
+          toast('Updated ' + changed + ' of ' + data.attempted + ' skill(s)' +
+            (failed.length ? ' — ' + failed.length + ' failed' : ''), failed.length ? 'warn' : 'ok');
+        } catch (err) {
+          toast('Update all failed: ' + err.message, 'err');
+        } finally {
+          btn.textContent = orig;
+          renderSkills();
+        }
+      });
+      // Right-rail checkboxes map onto the same skillCat value, so the rail and
+      // the pills never disagree about what is filtered.
+      document.getElementById('railOnlyDevice').addEventListener('change', (e) => {
+        state.skillCat = e.target.checked ? 'device' : 'all';
+        state.skillPage = 1;
+        renderSkills();
+      });
+      document.getElementById('railOnlyTokenSaver').addEventListener('change', (e) => {
+        state.skillCat = e.target.checked ? 'token' : 'all';
+        state.skillPage = 1;
+        renderSkills();
+      });
       document.getElementById('matrixCatFilter').addEventListener('change', (e) => { state.matrixCat = e.target.value; state.matrixPage = 1; renderMatrix(); });
       document.getElementById('settingsSearch').addEventListener('input', (e) => { state.settingsQuery = e.target.value; renderSettingsList(); });
       document.getElementById('cmdInput').addEventListener('input', (e) => { state.cmdQuery = e.target.value; state.cmdIdx = 0; renderCmd(); });
@@ -7319,7 +7912,7 @@
         return Object.assign({}, s, { mcp_servers: mcpList });
       }
 
-      async function loadLiveData() {
+      async function loadLiveData({ forceUpdates = false } = {}) {
         const res = await Promise.all([
           fetch('/api/projects').then((r) => r.json()),
           fetch('/api/skills').then((r) => r.json()),
@@ -7331,7 +7924,9 @@
         state.settings = (res[2].settings && typeof res[2].settings === 'object') ? res[2].settings : {};
         state.snapshotAt = new Date().toISOString();
         if (!state.selectedSkillId && state.skills.length) state.selectedSkillId = state.skills[0].id;
-        await refreshSkillUpdateStates();
+        // Callers that just changed a skill's source state must force the check;
+        // the cached map would otherwise restore the stale "outdated" flag.
+        await refreshSkillUpdateStates(forceUpdates);
       }
 
       /* ---------- Update notice (sidebar) ---------- */

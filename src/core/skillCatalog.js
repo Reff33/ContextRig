@@ -394,13 +394,14 @@ export async function removeSkillFromDevice(skillId) {
  * stale, but the original repo is always the source of truth.
  * @param {Object} manifest  device manifest (has upstream_files / upstream_base)
  * @param {Object} headers
- * @returns {Promise<{ updatedCount: number, failedFiles: string[] }>}
+ * @returns {Promise<{ updatedCount: number, failedFiles: string[], refreshedSha: string }>}
  */
 async function syncFromUpstream(manifest, headers) {
   const deviceDir = getDeviceDir();
   const items = Array.isArray(manifest.upstream_files) ? manifest.upstream_files : [];
   let updatedCount = 0;
   const failedFiles = [];
+  let refreshedSha = '';
 
   await runConcurrent(items, FETCH_CONCURRENCY, async (item) => {
     const url = item.url || (manifest.upstream_base ? manifest.upstream_base + item.rel : null);
@@ -440,10 +441,22 @@ async function syncFromUpstream(manifest, headers) {
       // Record what was just pulled, so the skill reads as current afterwards
       // instead of staying flagged as outdated forever.
       manifest.upstream_sha = sha256(raw);
+      refreshedSha = manifest.upstream_sha;
     }
   }
 
-  return { updatedCount, failedFiles };
+  // A composed pack (grill_me) keeps its own instruction text but its source
+  // files still come from upstream. It must record the upstream baseline too,
+  // or every update re-reports it as behind and the badge never clears.
+  if (!manifest.refresh_instructions && manifest.upstream_skill_url) {
+    const raw = await fetchTextWithCandidates([manifest.upstream_skill_url], headers);
+    if (raw) {
+      manifest.upstream_sha = sha256(raw);
+      refreshedSha = manifest.upstream_sha;
+    }
+  }
+
+  return { updatedCount, failedFiles, refreshedSha };
 }
 
 export async function updateSkillOnDevice(skillId) {
@@ -536,7 +549,10 @@ export async function updateSkillOnDevice(skillId) {
     const up = await syncFromUpstream(nextManifest, headers);
     upstreamFiles = up.updatedCount;
     upstreamFailed = up.failedFiles;
-    if (up.updatedCount > 0 || up.failedFiles.length === 0) {
+    // Persist whenever the baseline moved, even with zero file changes: a pack
+    // whose body we author ourselves still needs its recorded sha refreshed, or
+    // the next check reports it as behind again.
+    if (up.updatedCount > 0 || up.refreshedSha || up.failedFiles.length === 0) {
       nextManifest.upstream_checked_at = new Date().toISOString();
       await fs.writeFile(manifestPath, `${JSON.stringify(nextManifest, null, 2)}\n`, 'utf8');
     }
@@ -557,7 +573,7 @@ export async function updateSkillOnDevice(skillId) {
  * Asks each tracked skill's own source whether it moved. Cached briefly so opening
  * the Skills tab does not hammer GitHub, and `force` skips the cache.
  * @param {{ force?: boolean }} [opts]
- * @returns {Promise<Record<string, 'current'|'outdated'|'none'|'unknown'>>}
+ * @returns {Promise<Record<string, 'current'|'outdated'|'catalog-outdated'|'none'|'unknown'>>}
  */
 let updateCache = { at: 0, states: {} };
 
@@ -576,23 +592,27 @@ export async function getSkillUpdateStates({ force = false } = {}) {
 
   await runConcurrent(catalog, FETCH_CONCURRENCY, async (entry) => {
     const local = deviceById.get(entry.id);
-    if (!local) { states[entry.id] = 'none'; return; }
-
-    const sourceUrl = local.upstream_skill_url || entry.upstream_skill_url;
-    const baseline = local.upstream_sha || entry.upstream_sha || '';
+    const sourceUrl = (local && local.upstream_skill_url) || entry.upstream_skill_url;
+    // A skill not on this device still has a packaged baseline in the catalog.
+    // Comparing it reports "upstream moved since we packaged it", which is what
+    // the user needs before installing — the same signal, different prefix.
+    const baseline = (local && local.upstream_sha) || entry.upstream_sha || '';
+    const prefix = local ? '' : 'catalog-';
+    if (!baseline && !sourceUrl) { states[entry.id] = local ? 'current' : 'none'; return; }
 
     if (!sourceUrl) {
-      // First-party skill: compare the installed manifest against the release mirror.
+      // First-party skill: compare against the release mirror.
       const mirrorUrl = `https://raw.githubusercontent.com/Reff33/ContextRig/main/skills_library/${entry.id}.json`;
       const raw = await fetchTextWithCandidates([mirrorUrl], headers);
       if (raw === null) { states[entry.id] = 'unknown'; return; }
-      states[entry.id] = baseline && baseline !== sha256(raw) ? 'outdated' : 'current';
+      states[entry.id] = baseline && baseline !== sha256(raw) ? prefix + 'outdated' : (local ? 'current' : 'none');
       return;
     }
 
     const raw = await fetchTextWithCandidates([sourceUrl], headers);
     if (raw === null) { states[entry.id] = 'unknown'; return; }
-    states[entry.id] = baseline && baseline !== sha256(raw) ? 'outdated' : 'current';
+    if (baseline && baseline !== sha256(raw)) states[entry.id] = prefix + 'outdated';
+    else states[entry.id] = local ? 'current' : 'none';
   });
 
   updateCache = { at: Date.now(), states };

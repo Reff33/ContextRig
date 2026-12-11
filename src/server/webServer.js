@@ -13,6 +13,7 @@ import {
   updateSkillOnDevice,
   checkUpstreamSkill,
   getSkillUpdateStates,
+  loadDeviceSkills,
   ensureSkillInstalled
 } from '../core/skillCatalog.js';
 import { getCurrentVersionSync, checkForUpdates } from '../core/updateChecker.js';
@@ -720,6 +721,34 @@ export function startWebServer({ port = DEFAULT_PORT, host = 'localhost', onShut
       return;
     }
 
+    if (url.pathname === '/api/skills/update-all' && req.method === 'POST') {
+      // Pull every device skill whose own source moved. Only device skills are
+      // touched: a skill that is not installed here has nothing to update.
+      try {
+        const states = await getSkillUpdateStates({ force: true });
+        const deviceSkills = await loadDeviceSkills();
+        const behind = deviceSkills
+          .filter((s) => states[s.id] === 'outdated')
+          .map((s) => s.id);
+
+        const results = [];
+        for (const id of behind) {
+          try {
+            const r = await updateSkillOnDevice(id);
+            results.push({ id, updated: Boolean(r.updated), updatedCount: r.updatedCount || 0, failed: (r.failedFiles || []).length });
+          } catch (err) {
+            results.push({ id, updated: false, error: err.message });
+          }
+        }
+        // Re-check so the caller sees the post-update truth, not the pre-update map.
+        await getSkillUpdateStates({ force: true });
+        sendJson(200, { ok: true, attempted: behind.length, results });
+      } catch (err) {
+        sendJson(400, { ok: false, message: err.message });
+      }
+      return;
+    }
+
     if (url.pathname === '/api/skills/upstream-check' && req.method === 'POST') {
       // Ask the author's own repo whether their skill moved, so a stale mirror
       // here is visible instead of silently drifting.
@@ -962,6 +991,7 @@ export function startWebServer({ port = DEFAULT_PORT, host = 'localhost', onShut
           'skills/update',
           'skills/upstream-check',
           'skills/updates',
+          'skills/update-all',
           'skills/uninstall',
           'sync',
           'inject',
