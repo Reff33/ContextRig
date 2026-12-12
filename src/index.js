@@ -30,7 +30,7 @@ import {
   resetSkillSettings
 } from './core/skillSettings.js';
 import { printSkillsTable } from './utils/table.js';
-import { printUpdateBanner, runSelfUpdate, getCurrentVersionSync, getGitState, switchReleaseChannel } from './core/updateChecker.js';
+import { printUpdateBanner, runSelfUpdate, getCurrentVersionSync, getGitState, getChannelState, switchReleaseChannel } from './core/updateChecker.js';
 import { ensureWebServer, openBrowser, DEFAULT_PORT, stopStaleServer } from './server/webServer.js';
 
 const execAsync = promisify(exec);
@@ -1504,7 +1504,18 @@ async function runCli(argv) {
     const result = await runSelfUpdate();
     if (result.ok) {
       logger.success(result.message);
-      logger.info(`Update method: ${result.method === 'npm' ? 'npm global package' : 'git checkout'}. Restart ContextRig to use v${before ? 'the new build' : 'it'}.`);
+      const after = getCurrentVersionSync();
+      logger.info(`Update method: ${result.method === 'npm' ? 'npm global package' : 'git checkout'}. Restart ContextRig to use v${after || before || 'the new build'}.`);
+      // Release notices only compare against main, so a dev branch that is level
+      // with main still looks "up to date" while its own upstream may be ahead.
+      // Report the git numbers too, or a testing checkout cannot tell.
+      const channel = await getChannelState();
+      if (channel && channel.branch !== 'main') {
+        const rel = channel.behind > 0
+          ? `${channel.behind} commit(s) behind origin/${channel.branch} — run 'rig --update' again after fetching`
+          : `level with origin/${channel.branch}${channel.ahead > 0 ? `, ${channel.ahead} local commit(s) ahead` : ''}`;
+        logger.info(`Channel ${channel.branch}: ${rel}.`);
+      }
     } else {
       logger.error(result.message);
       process.exitCode = 1;

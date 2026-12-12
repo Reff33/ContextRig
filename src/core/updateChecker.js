@@ -4,6 +4,9 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+// Release notices ship from main only. Channel switching is a separate feature;
+// a checkout parked on `testing` tracks its own branch through `git pull`, not
+// through this comparison.
 const UPDATE_BRANCHES = ['main'];
 const CACHE_TTL_MS = 24 * 60 * 60 * 1000;
 const REQUEST_TIMEOUT_MS = 4000;
@@ -112,6 +115,22 @@ async function fetchLatestVersion() {
     }
   }
   return null;
+}
+
+/**
+ * Git state for the CLI's update output. A dev checkout tracks its own branch,
+ * so the release comparison can legitimately say "no update" while commits are
+ * still available upstream — the git numbers are the honest answer there.
+ * @returns {Promise<{ branch: string, behind: number, ahead: number, dirty: boolean } | null>}
+ */
+export async function getChannelState() {
+  try {
+    const state = await getGitState();
+    if (!state) return null;
+    return { branch: state.branch, behind: state.behind, ahead: state.ahead, dirty: state.dirty };
+  } catch {
+    return null;
+  }
 }
 
 /**
@@ -295,10 +314,17 @@ export async function runSelfUpdate() {
       return { ok: true, method, message: (stdout || '').trim() || 'Updated to the latest npm release.' };
     } catch (err) {
       const detail = (err.stderr || err.message || '').toString().trim();
+      // `contextrig` is not on the registry yet, so this path fails for everyone.
+      // Say which case it is instead of a bare npm error.
+      const unpublished = /404|E404/i.test(detail);
       return {
         ok: false,
         method,
-        message: `${detail}\nRetry manually: npm install -g contextrig@latest`
+        message: unpublished
+          ? 'ContextRig is not published to npm yet, so there is nothing to install.\n'
+            + 'If this is a git checkout, update it instead:\n'
+            + `  git -C "${repoRoot}" pull --ff-only`
+          : `${detail}\nRetry manually: npm install -g contextrig@latest`
       };
     }
   }
